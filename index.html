@@ -944,6 +944,26 @@ tbody tr:last-child td{border-bottom:none;}
     <button class="exec-tab-btn" id="etab-Dispatch" onclick="switchExecTab('Dispatch')" style="background:#eff6ff;color:#1d4ed8;border:2px solid #1d4ed8;padding:8px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">🚚 Dispatch</button>
   </div>
 
+  <!-- DAILY SUMMARY — what happened on selected date -->
+  <div id="exec-daily-summary" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;"></div>
+
+  <!-- EDITABLE ENTRIES FOR SELECTED DATE -->
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-head" style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>📝 Entries on <span id="exec-day-entries-label" style="color:#e85d14;"></span></h3>
+      <span style="font-size:11px;color:#94a3b8;">Click ✏️ Edit to correct any entry</span>
+    </div>
+    <div class="card-body tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Customer</th><th>Component</th><th>Process</th><th>Machine</th>
+          <th>Planned</th><th>Produced</th><th>Rejected</th><th>Good</th><th>Operator</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-exec-day"><tr><td colspan="10"><div class="empty-state"><div class="icon">📅</div><p>No entries for this date yet</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
   <!-- COMPANY-WISE EXECUTION VIEW -->
   <div id="exec-company-panel" style="margin-bottom:16px;">
     <div id="exec-company-list"></div>
@@ -5825,6 +5845,37 @@ async function autoFillFromMission() {
   toast('Mission details loaded into execution!','success');
 }
 
+
+// ══════════════════════════════════════
+// ORDER STATUS — AUTO UPDATE
+// ══════════════════════════════════════
+
+function refreshExecPagePanels() {
+  const execPage = document.getElementById('page-execution');
+  if(execPage && execPage.classList.contains('active')) {
+    if(typeof loadExecDailySummary === 'function') loadExecDailySummary();
+    if(typeof loadExecCompanyView === 'function') loadExecCompanyView(typeof currentExecTab!=='undefined'?currentExecTab:'all');
+    if(typeof loadExecOrderProgress === 'function') loadExecOrderProgress(typeof currentExecTab!=='undefined'?currentExecTab:'all');
+    if(typeof loadExecMissionsPanel === 'function') loadExecMissionsPanel(typeof currentExecTab!=='undefined'?currentExecTab:'all');
+  }
+}
+
+async function updateOrderStatus(orderId) {
+  const o = await db.orders.get(Number(orderId));
+  if(!o) return;
+  const dispatched = o.dispQty || 0;
+  const ordered    = o.schedQty || 0;
+  let newStatus;
+  if (dispatched <= 0)               newStatus = 'Open';
+  else if (dispatched < ordered)     newStatus = 'In Progress';
+  else                                newStatus = 'Completed';
+  // Respect manual "On Hold" — don't override it
+  if (o.status === 'On Hold') return;
+  if (o.status !== newStatus) {
+    await db.orders.update(Number(orderId), { status: newStatus });
+  }
+}
+
 async function saveExecution() {
   // Check if editing existing entry
   const editId = parseInt(document.getElementById('ex-edit-id')?.value)||0;
@@ -5884,6 +5935,22 @@ async function saveExecution() {
     // should be handled by deleting and re-adding.
     await db.executions.update(editId, execRecord);
 
+    // Recompute order quantities from scratch (since edit may have changed qty/process)
+    try {
+      const allExecsForThisOrder = await db.executions.toArray();
+      const orderExecs = allExecsForThisOrder.filter(e => Number(e.orderId) === Number(oid));
+      const cutQty   = orderExecs.filter(e=>e.process==='Cutting').reduce((s,e)=>s+(e.good||0),0);
+      const forgeQty = orderExecs.filter(e=>e.process==='Forging').reduce((s,e)=>s+(e.good||0),0);
+      const machQty  = orderExecs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+      const dispQty  = orderExecs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      const rejQty   = orderExecs.reduce((s,e)=>s+(e.rejected||0),0);
+      await db.orders.update(Number(oid), {
+        cutQty, forgeQty, machQty, dispQty, rejQty,
+        balance: (o.schedQty||0) - dispQty
+      });
+      await updateOrderStatus(oid);
+    } catch(e) { console.error('Order recompute on edit failed:', e); }
+
     // Re-evaluate mission status in case produced/rejected was edited
     try {
       const allMissions = await db.missions.toArray();
@@ -5905,7 +5972,7 @@ async function saveExecution() {
       }
     } catch (e) { console.error('Mission auto-update failed:', e); }
 
-    closeModal('modal-exec'); loadExecutions(); refreshDashboard();
+    closeModal('modal-exec'); loadExecutions(); refreshDashboard(); refreshExecPagePanels();
     if (typeof loadMissions === 'function') loadMissions();
     toast('✅ Execution entry updated');
     return;
@@ -5921,6 +5988,7 @@ async function saveExecution() {
   if (proc==='Dispatch') { upd.dispQty = (o.dispQty||0) + good; upd.balance = o.schedQty - ((o.dispQty||0)+good); }
   upd.rejQty = (o.rejQty||0) + rej;
   if (Object.keys(upd).length) await db.orders.update(Number(oid), upd);
+  await updateOrderStatus(oid);
 
   // ════════════════════════════════════
   // AUTO-UPDATE MISSION STATUS
@@ -6054,12 +6122,12 @@ async function saveExecution() {
             });
           }
 
-          closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); if(typeof loadRawMats==='function') loadRawMats(); if(typeof loadRawMatTxns==='function') loadRawMatTxns(); refreshDashboard();
+          closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); if(typeof loadRawMats==='function') loadRawMats(); if(typeof loadRawMatTxns==='function') loadRawMatTxns(); refreshDashboard(); refreshExecPagePanels();
           toast(`✅ Cutting saved! RM ↓${totalDeduct.toFixed(3)}kg (Pieces:${piecesWt.toFixed(3)} + Kerf:${totalKerfKg.toFixed(3)} + EndBit:${endBitKg.toFixed(3)} + Burr:${cutBurrKg.toFixed(3)}) | Slugs ↑${good}pcs`);
           return;
       }
       // No RM linked — entry still saved, but no auto-deduction
-      closeModal('modal-exec'); loadExecutions(); refreshDashboard();
+      closeModal('modal-exec'); loadExecutions(); refreshDashboard(); refreshExecPagePanels();
       toast('⚠️ Entry saved, but RM not deducted. Link component to a Raw Material (Master → Components → Edit) for auto stock deduction.','error');
 
     } else if (proc === 'Forging' && good > 0) {
@@ -6072,10 +6140,10 @@ async function saveExecution() {
           forgedQty: (slugEntry.forgedQty||0) + good,
           lastUpdated: date
         });
-        closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard();
+        closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard(); refreshExecPagePanels();
         toast(`✅ Forging saved! Slugs ↓${good} | Forged ↑${good} pcs`);
       } else {
-        closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard();
+        closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard(); refreshExecPagePanels();
         const available = slugEntry?.qty||0;
         toast(`⚠️ Forging saved! (Warning: Only ${available} slugs available in inventory)`);
       }
@@ -6090,7 +6158,7 @@ async function saveExecution() {
           lastUpdated: date
         });
       }
-      closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard();
+      closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard(); refreshExecPagePanels();
       toast(`✅ Machining saved! Machined ↑${good} pcs`);
 
     } else if (proc === 'Inspection' && good > 0) {
@@ -6103,7 +6171,7 @@ async function saveExecution() {
           lastUpdated: date
         });
       }
-      closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard();
+      closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard(); refreshExecPagePanels();
       toast(`✅ Inspection saved! Inspected ↑${good} pcs`);
 
     } else if (proc === 'Dispatch' && good > 0) {
@@ -6116,17 +6184,17 @@ async function saveExecution() {
           lastUpdated: date
         });
       }
-      closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard();
+      closeModal('modal-exec'); loadExecutions(); if(document.getElementById('page-cutslug').classList.contains('active')) loadCutSlugPage(); refreshDashboard(); refreshExecPagePanels();
       toast(`✅ Dispatch saved! ${good} pcs dispatched to customer`);
 
     } else {
-      closeModal('modal-exec'); loadExecutions();
+      closeModal('modal-exec'); loadExecutions(); refreshExecPagePanels();
       toast('Entry saved!');
     }
 
   } catch(err) {
     console.error(err);
-    closeModal('modal-exec'); loadExecutions();
+    closeModal('modal-exec'); loadExecutions(); refreshExecPagePanels();
     toast('Entry saved! (Inventory update error: '+err.message+')');
   }
 }
@@ -6181,8 +6249,34 @@ async function editExecution(id) {
 
 async function deleteExecution(id) {
   if (!confirm('Delete this execution entry? Cannot be undone.')) return;
+  const e = await db.executions.get(id);
   await db.executions.delete(id);
+
+  // Recompute order quantities and status after delete
+  if(e && e.orderId) {
+    try {
+      const allExecsForThisOrder = await db.executions.toArray();
+      const orderExecs = allExecsForThisOrder.filter(ex => Number(ex.orderId) === Number(e.orderId));
+      const cutQty   = orderExecs.filter(ex=>ex.process==='Cutting').reduce((s,ex)=>s+(ex.good||0),0);
+      const forgeQty = orderExecs.filter(ex=>ex.process==='Forging').reduce((s,ex)=>s+(ex.good||0),0);
+      const machQty  = orderExecs.filter(ex=>ex.process==='Machining').reduce((s,ex)=>s+(ex.good||0),0);
+      const dispQty  = orderExecs.filter(ex=>ex.process==='Dispatch').reduce((s,ex)=>s+(ex.good||0),0);
+      const rejQty   = orderExecs.reduce((s,ex)=>s+(ex.rejected||0),0);
+      const o = await db.orders.get(Number(e.orderId));
+      if(o) {
+        await db.orders.update(Number(e.orderId), {
+          cutQty, forgeQty, machQty, dispQty, rejQty,
+          balance: (o.schedQty||0) - dispQty
+        });
+        await updateOrderStatus(e.orderId);
+      }
+    } catch(err) { console.error('Order recompute on delete failed:', err); }
+  }
+
   loadExecutions();
+  if(typeof loadExecDailySummary === 'function') loadExecDailySummary();
+  if(typeof loadExecCompanyView === 'function') loadExecCompanyView(typeof currentExecTab!=='undefined'?currentExecTab:'all');
+  refreshDashboard();
   toast('Execution entry deleted');
 }
 
@@ -8490,6 +8584,67 @@ async function onExecDateChange() {
     label.style.color = isToday ? '#16a34a' : '#e85d14';
   }
   await loadExecMissionsPanel(currentExecTab);
+  await loadExecDailySummary();
+}
+
+
+// ══════════════════════════════════════
+// DAILY SUMMARY + EDITABLE DAY ENTRIES
+// ══════════════════════════════════════
+async function loadExecDailySummary() {
+  const viewDate = getExecViewDate();
+  const summaryPanel = document.getElementById('exec-daily-summary');
+  const dayLabel = document.getElementById('exec-day-entries-label');
+  const tbody = document.getElementById('tbody-exec-day');
+  if(!summaryPanel || !tbody) return;
+
+  const allExecs = await db.executions.toArray();
+  const dayExecs = allExecs.filter(e => e.date === viewDate);
+
+  const isToday = viewDate === today();
+  if(dayLabel) dayLabel.textContent = (isToday ? 'Today — ' : '') + formatDateNice(viewDate);
+
+  // ── Daily Summary Cards ──
+  const procs = ['Cutting','Forging','Machining','Dispatch'];
+  const colors = {Cutting:'#7c3aed',Forging:'#e85d14',Machining:'#16a34a',Dispatch:'#1d4ed8'};
+  const icons  = {Cutting:'✂️',Forging:'🔨',Machining:'⚙️',Dispatch:'🚚'};
+
+  summaryPanel.innerHTML = procs.map(p => {
+    const pExecs = dayExecs.filter(e => e.process === p);
+    const good = pExecs.reduce((s,e)=>s+(e.good||0),0);
+    const rej  = pExecs.reduce((s,e)=>s+(e.rejected||0),0);
+    const col  = colors[p];
+    return `<div class="stat-card" style="border-left-color:${col};text-align:center;">
+      <div style="font-size:12px;font-weight:700;color:${col};margin-bottom:4px;">${icons[p]} ${p}</div>
+      <div style="font-size:22px;font-weight:800;color:#1e293b;">${good}</div>
+      <div style="font-size:11px;color:${rej>0?'#dc2626':'#94a3b8'};">${rej>0?rej+' rejected':'no rejects'}</div>
+    </div>`;
+  }).join('');
+
+  // ── Editable Day Entries Table ──
+  if(!dayExecs.length) {
+    tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state"><div class="icon">📅</div><p>No entries for ' + formatDateNice(viewDate) + ' yet — click + Add Entry above</p></div></td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = dayExecs.map(e => {
+    const col = colors[e.process] || '#64748b';
+    return `<tr style="border-bottom:1px solid #f1f5f9;">
+      <td style="padding:8px 12px;font-size:12px;font-weight:600;">${e.companyName||'—'}</td>
+      <td style="padding:8px;font-size:12px;">${e.compName||'—'}<br><span style="color:#64748b;font-size:10px;">${e.compNo||''}</span></td>
+      <td style="padding:8px;text-align:center;"><span style="background:${col}20;color:${col};padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">${e.process}</span></td>
+      <td style="padding:8px;font-size:12px;text-align:center;">${e.machineName||'—'}</td>
+      <td style="padding:8px;text-align:center;font-size:12px;">${e.planned||0}</td>
+      <td style="padding:8px;text-align:center;font-size:12px;font-weight:700;">${e.produced||0}</td>
+      <td style="padding:8px;text-align:center;font-size:12px;color:${e.rejected?'#dc2626':'#94a3b8'};">${e.rejected||0}</td>
+      <td style="padding:8px;text-align:center;font-size:12px;font-weight:700;color:#16a34a;">${e.good||0}</td>
+      <td style="padding:8px;font-size:12px;text-align:center;">${e.operator||'—'}</td>
+      <td style="padding:8px;text-align:center;">
+        <button onclick="editExecution(${e.id})" style="background:#0369a1;color:#fff;border:none;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;">✏️ Edit</button>
+        <button onclick="deleteExecution(${e.id})" style="background:#fee2e2;color:#dc2626;border:1px solid #fecaca;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
 }
 
 async function switchExecTab(tab) {
@@ -8509,6 +8664,7 @@ async function switchExecTab(tab) {
   await loadExecMissionsPanel(tab);
   await loadExecOrderProgress(tab);
   await loadExecutions();
+  await loadExecDailySummary();
 }
 
 
