@@ -441,7 +441,7 @@ tbody tr:last-child td{border-bottom:none;}
     <div><div class="page-title">Dashboard — Thirumala Engineering Works</div><div class="page-sub" id="dashDate"></div></div>
     <button class="btn btn-outline" onclick="refreshDashboard()">🔄 Refresh</button>
   </div>
-  <div class="stats-grid" style="grid-template-columns:repeat(7,1fr);" id="dashStats">
+  <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);" id="dashStats">
     <div class="stat-card" style="cursor:pointer;" onclick="showDashboardDrill('orders')" title="Click for active order details">
       <div class="stat-val" id="ds-orders">0</div><div class="stat-label">Active Orders <span style="font-size:10px;color:#94a3b8;">(click)</span></div>
     </div>
@@ -463,8 +463,17 @@ tbody tr:last-child td{border-bottom:none;}
     <div class="stat-card" style="border-left-color:#16a34a;cursor:pointer;" onclick="showDashboardDrill('scrap')" title="Click for scrap breakdown">
       <div class="stat-val" id="ds-scrap" style="color:#16a34a;font-size:18px;">0 kg</div><div class="stat-label">♻️ Total Scrap <span style="font-size:10px;color:#94a3b8;">(click)</span></div>
     </div>
+    <div class="stat-card" style="border-left-color:#e85d14;cursor:pointer;" onclick="goPage('orders')" title="Total pending qty across all orders">
+      <div class="stat-val" id="ds-pending" style="color:#e85d14;">0</div><div class="stat-label">⏳ Total Pending Qty</div>
+    </div>
   </div>
 
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="card" style="grid-column:1/-1;">
+      <div class="card-head"><h3>⏳ Customer-wise Pending Qty</h3><button class="btn btn-sm btn-outline" onclick="goPage('orders')">View All Orders</button></div>
+      <div id="dash-customer-pending"></div>
+    </div>
+  </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
     <div class="card">
       <div class="card-head"><h3>Recent Production Orders</h3><button class="btn btn-sm btn-outline" onclick="goPage('orders')">View All</button></div>
@@ -509,61 +518,61 @@ tbody tr:last-child td{border-bottom:none;}
   <div class="page-header">
     <div>
       <div class="page-title">📊 In-Process Inventory</div>
-      <div class="page-sub">Track pieces at each production stage — Cut → Forged → Machined → Inspected → Dispatch</div>
+      <div class="page-sub">Company-wise WIP tracking — Cut → Forged → Machined → Dispatched</div>
     </div>
     <button class="btn btn-outline" onclick="loadCutSlugPage()">🔄 Refresh</button>
   </div>
 
-  <!-- Process Stage Summary Cards -->
+  <!-- Stage Summary Cards -->
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
     <div class="stat-card" style="border-left-color:#7c3aed;text-align:center;">
-      <div style="font-size:13px;font-weight:700;color:#7c3aed;margin-bottom:6px;">✂ In-Process Ready</div>
+      <div style="font-size:13px;font-weight:700;color:#7c3aed;margin-bottom:6px;">✂ Cut Stock</div>
       <div class="stat-val" id="wip-cut" style="color:#7c3aed;">0</div>
-      <div class="stat-label">Pieces cut, waiting for forging</div>
+      <div class="stat-label">Waiting for Forging</div>
     </div>
     <div class="stat-card" style="border-left-color:#ea580c;text-align:center;">
-      <div style="font-size:13px;font-weight:700;color:#ea580c;margin-bottom:6px;">🔨 Forged Ready</div>
+      <div style="font-size:13px;font-weight:700;color:#ea580c;margin-bottom:6px;">🔨 Forged Stock</div>
       <div class="stat-val" id="wip-forge" style="color:#ea580c;">0</div>
-      <div class="stat-label">Forged, waiting for machining</div>
+      <div class="stat-label">Waiting for Machining</div>
     </div>
     <div class="stat-card" style="border-left-color:#16a34a;text-align:center;">
-      <div style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:6px;">⚙️ Machined Ready</div>
+      <div style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:6px;">⚙️ Machined Stock</div>
       <div class="stat-val" id="wip-mach" style="color:#16a34a;">0</div>
-      <div class="stat-label">Machined, waiting for inspection</div>
+      <div class="stat-label">Ready for Dispatch</div>
     </div>
     <div class="stat-card" style="border-left-color:#1d4ed8;text-align:center;">
-      <div style="font-size:13px;font-weight:700;color:#1d4ed8;margin-bottom:6px;">🔍 Inspected Ready</div>
-      <div class="stat-val" id="wip-insp" style="color:#1d4ed8;">0</div>
-      <div class="stat-label">Inspected, ready for dispatch</div>
-    </div>
-  </div>
-
-  <!-- Diameter Summary -->
-  <div class="card" style="margin-bottom:14px;">
-    <div class="card-head"><h3>📐 Stock by Diameter — All Processes</h3></div>
-    <div class="card-body">
-      <div id="wip-dia-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;"></div>
+      <div style="font-size:13px;font-weight:700;color:#1d4ed8;margin-bottom:6px;">🚚 Total Dispatched</div>
+      <div class="stat-val" id="wip-disp" style="color:#1d4ed8;">0</div>
+      <div class="stat-label">Sent to Customer</div>
     </div>
   </div>
 
   <!-- Process Stage Tabs -->
   <div class="sub-tabs">
-    <div class="sub-tab active" onclick="subTab(this,'wip-cut-tab')">✂ In-Process</div>
+    <div class="sub-tab active" onclick="subTab(this,'wip-company-tab')">🏢 Company-wise</div>
+    <div class="sub-tab" onclick="subTab(this,'wip-cut-tab')">✂ Cut Stock</div>
     <div class="sub-tab" onclick="subTab(this,'wip-forge-tab')">🔨 Forged</div>
     <div class="sub-tab" onclick="subTab(this,'wip-mach-tab')">⚙️ Machined</div>
-    <div class="sub-tab" onclick="subTab(this,'wip-insp-tab')">🔍 Inspected</div>
     <div class="sub-tab" onclick="subTab(this,'wip-all-tab')">📋 All WIP</div>
   </div>
 
-  <!-- In-Process Tab -->
-  <div id="wip-cut-tab" class="sub-tab-content active">
+  <!-- Company-wise Tab (default) -->
+  <div id="wip-company-tab" class="sub-tab-content active">
+    <div id="wip-company-view"></div>
+  </div>
+
+  <!-- Cut Stock Tab -->
+  <div id="wip-cut-tab" class="sub-tab-content">
     <div class="card"><div class="card-head">
-      <h3>✂ In-Process Inventory — Ready for Forging</h3>
-      <div style="font-size:12px;color:#64748b;">These pieces are cut and waiting to go into forging press</div>
+      <h3>✂ Cut Stock — Waiting for Forging</h3>
     </div>
     <div class="card-body tbl-wrap">
-      <table><thead><tr><th>Comp No.</th><th>Component</th><th>Company</th><th>⌀ Dia</th><th>Grade</th><th>Cut Length</th><th>Wt/Piece</th><th style="color:#7c3aed">Pieces in Stock</th><th>Stock (kg)</th><th>Status</th></tr></thead>
-      <tbody id="tbody-wip-cut"><tr><td colspan="10"><div class="empty-state"><div class="icon">✂</div><p>No in-processs — record Cutting in Execution</p></div></td></tr></tbody>
+      <table><thead><tr>
+        <th>Company</th><th>Component</th><th>Comp No.</th>
+        <th>⌀ Dia</th><th>Grade</th>
+        <th style="color:#7c3aed">Cut Stock</th><th>Status</th>
+      </tr></thead>
+      <tbody id="tbody-wip-cut"><tr><td colspan="7"><div class="empty-state"><div class="icon">✂</div><p>No cut stock — record Cutting in Execution</p></div></td></tr></tbody>
       </table>
     </div></div>
   </div>
@@ -571,12 +580,15 @@ tbody tr:last-child td{border-bottom:none;}
   <!-- Forged Tab -->
   <div id="wip-forge-tab" class="sub-tab-content">
     <div class="card"><div class="card-head">
-      <h3>🔨 Forged Stock — Ready for Machining</h3>
-      <div style="font-size:12px;color:#64748b;">These pieces are forged and waiting for machining</div>
+      <h3>🔨 Forged Stock — Waiting for Machining</h3>
     </div>
     <div class="card-body tbl-wrap">
-      <table><thead><tr><th>Comp No.</th><th>Component</th><th>Company</th><th>⌀ Dia</th><th>Grade</th><th style="color:#ea580c">Forged in Stock</th><th>Stock (kg)</th><th>Status</th></tr></thead>
-      <tbody id="tbody-wip-forge"><tr><td colspan="8"><div class="empty-state"><div class="icon">🔨</div><p>No forged stock — record Forging in Execution</p></div></td></tr></tbody>
+      <table><thead><tr>
+        <th>Company</th><th>Component</th><th>Comp No.</th>
+        <th>⌀ Dia</th><th>Grade</th>
+        <th style="color:#ea580c">Forged Stock</th><th>Status</th>
+      </tr></thead>
+      <tbody id="tbody-wip-forge"><tr><td colspan="7"><div class="empty-state"><div class="icon">🔨</div><p>No forged stock — record Forging in Execution</p></div></td></tr></tbody>
       </table>
     </div></div>
   </div>
@@ -584,25 +596,16 @@ tbody tr:last-child td{border-bottom:none;}
   <!-- Machined Tab -->
   <div id="wip-mach-tab" class="sub-tab-content">
     <div class="card"><div class="card-head">
-      <h3>⚙️ Machined Stock — Ready for Inspection</h3>
-      <div style="font-size:12px;color:#64748b;">These pieces are machined and waiting for final inspection</div>
+      <h3>⚙️ Machined Stock — Ready for Dispatch</h3>
     </div>
     <div class="card-body tbl-wrap">
-      <table><thead><tr><th>Comp No.</th><th>Component</th><th>Company</th><th>⌀ Dia</th><th>Grade</th><th style="color:#16a34a">Machined in Stock</th><th>Stock (kg)</th><th>Status</th></tr></thead>
-      <tbody id="tbody-wip-mach"><tr><td colspan="8"><div class="empty-state"><div class="icon">⚙️</div><p>No machined stock — record Machining in Execution</p></div></td></tr></tbody>
-      </table>
-    </div></div>
-  </div>
-
-  <!-- Inspected Tab -->
-  <div id="wip-insp-tab" class="sub-tab-content">
-    <div class="card"><div class="card-head">
-      <h3>🔍 Inspected Stock — Ready for Dispatch</h3>
-      <div style="font-size:12px;color:#64748b;">These pieces passed inspection and are ready to dispatch to customer</div>
-    </div>
-    <div class="card-body tbl-wrap">
-      <table><thead><tr><th>Comp No.</th><th>Component</th><th>Company</th><th>⌀ Dia</th><th>Grade</th><th style="color:#1d4ed8">Inspected in Stock</th><th>Stock (kg)</th><th>Status</th></tr></thead>
-      <tbody id="tbody-wip-insp"><tr><td colspan="8"><div class="empty-state"><div class="icon">🔍</div><p>No inspected stock — record Inspection in Execution</p></div></td></tr></tbody>
+      <table><thead><tr>
+        <th>Company</th><th>Component</th><th>Comp No.</th>
+        <th>⌀ Dia</th><th>Grade</th>
+        <th style="color:#16a34a">Machined Stock</th><th>Dispatched</th>
+        <th style="color:#e85d14">Good Stock</th><th>Status</th>
+      </tr></thead>
+      <tbody id="tbody-wip-mach"><tr><td colspan="9"><div class="empty-state"><div class="icon">⚙️</div><p>No machined stock — record Machining in Execution</p></div></td></tr></tbody>
       </table>
     </div></div>
   </div>
@@ -610,59 +613,43 @@ tbody tr:last-child td{border-bottom:none;}
   <!-- All WIP Tab -->
   <div id="wip-all-tab" class="sub-tab-content">
     <div class="card"><div class="card-head">
-      <h3>📋 Complete WIP Summary — All Components</h3>
+      <h3>📋 Complete WIP — All Components</h3>
     </div>
     <div class="card-body tbl-wrap">
       <table id="tbl-wip-all">
-        <thead><tr><th>Comp No.</th><th>Component</th><th>Company</th><th>⌀ Dia</th><th>Grade</th><th style="color:#7c3aed">✂ Cut</th><th style="color:#ea580c">🔨 Forged</th><th style="color:#16a34a">⚙️ Machined</th><th style="color:#1d4ed8">🔍 Inspected</th><th>Dispatch</th></tr></thead>
-        <tbody id="tbody-wip-all"><tr><td colspan="10"><div class="empty-state"><div class="icon">📋</div><p>No WIP data yet</p></div></td></tr></tbody>
+        <thead><tr>
+          <th>Company</th><th>Component</th><th>Ordered</th>
+          <th style="color:#7c3aed">✂ Cut</th>
+          <th style="color:#ea580c">🔨 Forged</th>
+          <th style="color:#16a34a">⚙ Machined</th>
+          <th style="color:#1d4ed8">🚚 Dispatched</th>
+          <th style="color:#dc2626">❌ Rejected</th>
+          <th style="color:#e85d14">⏳ Pending</th>
+        </tr></thead>
+        <tbody id="tbody-wip-all"><tr><td colspan="9"><div class="empty-state"><div class="icon">📋</div><p>No WIP data yet</p></div></td></tr></tbody>
       </table>
     </div></div>
   </div>
 
   <!-- Loss Summary -->
   <div class="card" style="margin-top:14px;">
-    <div class="card-head"><h3>📉 Process Loss Summary</h3>
-      <div style="font-size:12px;color:#64748b;">Cutting loss reduces RM stock | Forging flash & Machining scrap are yield losses only</div>
-    </div>
+    <div class="card-head"><h3>📉 Process Loss Summary</h3></div>
     <div class="card-body">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;" id="wip-loss-summary">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;" id="wip-loss-summary">
         <div style="background:#fff5f0;border:1px solid #fdd9bb;border-radius:6px;padding:14px;">
           <div style="font-size:13px;font-weight:700;color:#e85d14;margin-bottom:8px;">✂ Cutting Scrap</div>
-          <div style="font-size:13px;font-weight:700;color:#dc2626;" id="loss-cut-total">0 kg</div>
-          <div style="font-size:11px;color:#64748b;margin-top:4px;">
-            • Kerf loss (blade width × cuts)<br>
-            • Burr from cut edges<br>
-            • End bit (10% per rod)<br>
-            <b style="color:#dc2626;">Deducted from RM Stock ✓</b>
-          </div>
+          <div style="font-size:18px;font-weight:700;color:#dc2626;" id="loss-cut-total">0 kg</div>
         </div>
         <div style="background:#fff8f0;border:1px solid #fed7aa;border-radius:6px;padding:14px;">
           <div style="font-size:13px;font-weight:700;color:#ea580c;margin-bottom:8px;">🔨 Forging Scrap</div>
-          <div style="font-size:13px;font-weight:700;color:#ea580c;" id="loss-forge-total">0 kg</div>
-          <div style="font-size:11px;color:#64748b;margin-top:4px;">
-            • Flash trimmed after forging<br>
-            • Flash = excess material squeezed out<br>
-            • Typically 5-15% of billet weight<br>
-            <b>Yield tracking only</b>
-          </div>
+          <div style="font-size:18px;font-weight:700;color:#ea580c;" id="loss-forge-total">0 kg</div>
         </div>
         <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:14px;">
-          <div style="font-size:13px;font-weight:700;color:#15803d;margin-bottom:8px;">⚙️ Machining Scrap</div>
-          <div style="font-size:13px;font-weight:700;color:#15803d;" id="loss-mach-total">0 kg</div>
-          <div style="font-size:11px;color:#64748b;margin-top:4px;">
-            • Chips / Turnings from CNC/VMC<br>
-            • Machining Burr removed<br>
-            • Metal removed to get final shape<br>
-            <b>Yield tracking only</b>
-          </div>
+          <div style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:8px;">⚙️ Machining Scrap</div>
+          <div style="font-size:18px;font-weight:700;color:#16a34a;" id="loss-mach-total">0 kg</div>
         </div>
       </div>
-      <!-- Grand Total -->
-      <div style="background:#1e293b;border-radius:6px;padding:14px;text-align:center;">
-        <div style="font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:6px;">📊 GRAND TOTAL SCRAP — All Processes</div>
-        <div id="loss-grand-total" style="color:#fca5a5;">0 kg — record executions to see scrap summary</div>
-      </div>
+      <div id="loss-grand-total" style="margin-top:10px;font-size:13px;font-weight:700;color:#dc2626;">0 kg total scrap</div>
     </div>
   </div>
 </div>
@@ -689,20 +676,34 @@ tbody tr:last-child td{border-bottom:none;}
 <!-- ═══════════════ COMPONENTS ═══════════════ -->
 <div id="page-components" class="page">
   <div class="page-header">
-    <div><div class="page-title">Components / Products</div><div class="page-sub">Define components per company with raw material & process flow</div></div>
-    <button class="btn btn-primary" onclick="openModal('modal-component')">+ Add Component</button>
+    <div>
+      <div class="page-title">🔩 Components / Products</div>
+      <div class="page-sub">Company-wise component master — material specs, drawings & process flow</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-outline" onclick="exportCSV('tbl-components','Components')">⬇ Export</button>
+      <button class="btn btn-primary" onclick="openModal('modal-component')">+ Add Component</button>
+    </div>
   </div>
-  <div class="toolbar">
-    <input class="search-box" type="text" placeholder="Search component..." oninput="filterTable('tbl-components',this.value)">
-    <div class="spacer"></div>
-    <button class="btn btn-outline" onclick="exportCSV('tbl-components','Components')">⬇ Export CSV</button>
+
+  <!-- Search & Filter -->
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+    <input class="search-box" type="text" placeholder="🔍 Search components..." id="comp-search"
+      oninput="filterComponentsView(this.value)" style="max-width:260px;">
+    <select id="comp-company-filter" onchange="filterComponentsView(document.getElementById('comp-search').value)"
+      style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;">
+      <option value="">All Companies</option>
+    </select>
   </div>
-  <div class="card"><div class="card-body tbl-wrap">
-    <table id="tbl-components">
-      <thead><tr><th>#</th><th>Component No.</th><th>Component Name</th><th>Company</th><th>Material Grade</th><th>Dia (mm)</th><th>Cut Length (mm)</th><th>Wt/Piece (kg)</th><th>Process Flow</th><th>Actions</th></tr></thead>
-      <tbody id="tbody-components"><tr><td colspan="10"><div class="empty-state"><div class="icon">🔩</div><p>No components added yet</p></div></td></tr></tbody>
-    </table>
-  </div></div>
+
+  <!-- Company-wise view -->
+  <div id="components-company-view"></div>
+
+  <!-- Hidden table for CSV export -->
+  <table id="tbl-components" style="display:none;">
+    <thead><tr><th>Comp No</th><th>Name</th><th>Company</th><th>Grade</th><th>Dia</th><th>Cut Length</th><th>Wt/Piece</th></tr></thead>
+    <tbody id="tbody-components"></tbody>
+  </table>
 </div>
 
 <!-- ═══════════════ MACHINES ═══════════════ -->
@@ -844,20 +845,39 @@ tbody tr:last-child td{border-bottom:none;}
 <!-- ═══════════════ ORDERS ═══════════════ -->
 <div id="page-orders" class="page">
   <div class="page-header">
-    <div><div class="page-title">Production Orders</div><div class="page-sub">Customer requirements & monthly schedule</div></div>
-    <button class="btn btn-primary" onclick="openModal('modal-order')">+ New Order</button>
+    <div>
+      <div class="page-title">📋 Production Orders</div>
+      <div class="page-sub">Customer-wise order tracking — all stages in one view</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-outline" onclick="exportCSV('tbl-orders','Orders')">⬇ Export</button>
+      <button class="btn btn-primary" onclick="openModal('modal-order')">+ New Order</button>
+    </div>
   </div>
-  <div class="toolbar">
-    <input class="search-box" type="text" placeholder="Search order..." oninput="filterTable('tbl-orders',this.value)">
-    <div class="spacer"></div>
-    <button class="btn btn-outline" onclick="exportCSV('tbl-orders','Orders')">⬇ Export CSV</button>
+
+  <!-- Filter Bar -->
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+    <input class="search-box" type="text" placeholder="🔍 Search orders..." id="order-search" oninput="filterOrdersView(this.value)" style="max-width:260px;">
+    <select id="order-status-filter" onchange="filterOrdersView(document.getElementById('order-search').value)" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;">
+      <option value="">All Status</option>
+      <option value="Open">Open</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+      <option value="On Hold">On Hold</option>
+    </select>
+    <select id="order-company-filter" onchange="filterOrdersView(document.getElementById('order-search').value)" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;">
+      <option value="">All Companies</option>
+    </select>
   </div>
-  <div class="card"><div class="card-body tbl-wrap">
-    <table id="tbl-orders">
-      <thead><tr><th>#</th><th>Order No.</th><th>Company</th><th>Component</th><th>Month</th><th>Sched.Qty</th><th>Cut Qty</th><th>Forge Qty</th><th>Machine Qty</th><th>Insp.Qty</th><th>Dispatch Qty</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody id="tbody-orders"><tr><td colspan="14"><div class="empty-state"><div class="icon">📋</div><p>No orders yet</p></div></td></tr></tbody>
-    </table>
-  </div></div>
+
+  <!-- Company-wise Orders View -->
+  <div id="orders-company-view"></div>
+
+  <!-- Hidden table for CSV export -->
+  <table id="tbl-orders" style="display:none;">
+    <thead><tr><th>Order No</th><th>Company</th><th>Component</th><th>Month</th><th>Ordered</th><th>Cut</th><th>Forged</th><th>Machined</th><th>Dispatched</th><th>Pending</th><th>Status</th></tr></thead>
+    <tbody id="tbody-orders"></tbody>
+  </table>
 </div>
 
 <!-- ═══════════════ PLANNING ═══════════════ -->
@@ -900,106 +920,60 @@ tbody tr:last-child td{border-bottom:none;}
 <!-- ═══════════════ EXECUTION ═══════════════ -->
 <div id="page-execution" class="page">
   <div class="page-header">
-    <div><div class="page-title">Execution / Daily Production Log</div>
-    <div class="page-sub">Record actual quantities produced at each process stage — updates In-Process Inventory automatically</div></div>
-    <button class="btn btn-primary" onclick="openModal('modal-exec')">+ Add Production Entry</button>
+    <div><div class="page-title">⚙️ Production Execution</div>
+    <div class="page-sub">Track production across all stages — fully linked to Orders and Planning</div></div>
+    <button class="btn btn-primary" onclick="openModal('modal-exec')">+ Add Entry</button>
   </div>
 
-  <!-- DAILY GUIDE -->
-  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:16px;">
-    <div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:12px;">
-      📋 How to fill Daily Production Entry — Step by Step
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;">
-      <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:6px;padding:10px;text-align:center;">
-        <div style="font-size:20px;">1️⃣</div>
-        <div style="font-size:12px;font-weight:700;color:#7c3aed;margin-top:4px;">Select Order</div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px;">Pick the customer order you are working on today</div>
-      </div>
-      <div style="background:#fff5f0;border:1px solid #fdd9bb;border-radius:6px;padding:10px;text-align:center;">
-        <div style="font-size:20px;">2️⃣</div>
-        <div style="font-size:12px;font-weight:700;color:#e85d14;margin-top:4px;">Select Process</div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px;">Cutting / Forging / Machining / Inspection / Dispatch</div>
-      </div>
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:10px;text-align:center;">
-        <div style="font-size:20px;">3️⃣</div>
-        <div style="font-size:12px;font-weight:700;color:#15803d;margin-top:4px;">Enter Quantities</div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px;">Planned Qty → Produced Qty → Rejected Qty → Good Qty auto-fills</div>
-      </div>
-      <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:6px;padding:10px;text-align:center;">
-        <div style="font-size:20px;">4️⃣</div>
-        <div style="font-size:12px;font-weight:700;color:#854d0e;margin-top:4px;">Enter Loss (Cutting only)</div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px;">Blade mm + End bit % → only for Cutting process</div>
-      </div>
-      <div style="background:#dbeafe;border:1px solid #bfdbfe;border-radius:6px;padding:10px;text-align:center;">
-        <div style="font-size:20px;">5️⃣</div>
-        <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-top:4px;">Save</div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px;">In-Process Inventory & Raw Material Stock update automatically ✅</div>
-      </div>
-    </div>
+  <!-- DATE SELECTOR -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;flex-wrap:wrap;">
+    <span style="font-size:13px;font-weight:700;color:#1e293b;">📅 Viewing Date:</span>
+    <button onclick="execDateShift(-1)" style="background:#f1f5f9;border:1px solid #e2e8f0;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700;font-family:inherit;">◀</button>
+    <input type="date" id="exec-view-date" onchange="onExecDateChange()" style="padding:7px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;">
+    <button onclick="execDateShift(1)" style="background:#f1f5f9;border:1px solid #e2e8f0;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700;font-family:inherit;">▶</button>
+    <button onclick="setExecDateToday()" style="background:#e85d14;color:#fff;border:none;padding:7px 16px;border-radius:6px;cursor:pointer;font-weight:700;font-size:12px;font-family:inherit;">Today</button>
+    <span id="exec-date-label" style="font-size:12px;color:#64748b;margin-left:6px;"></span>
+  </div>
 
-    <!-- Process flow visual -->
-    <div style="background:#f8fafc;border-radius:6px;padding:12px;">
-      <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:8px;">PRODUCTION FLOW — What each process entry does:</div>
-      <div style="display:flex;align-items:center;gap:0;flex-wrap:wrap;gap:4px;">
-        <div style="background:#7c3aed;color:#fff;padding:6px 12px;border-radius:5px;font-size:11.5px;font-weight:600;text-align:center;">
-          ✂ CUTTING<br><span style="font-size:10px;font-weight:400;">Raw Material → Cut Slugs<br>RM Stock reduces</span>
-        </div>
-        <div style="color:#94a3b8;font-size:18px;font-weight:700;">→</div>
-        <div style="background:#ea580c;color:#fff;padding:6px 12px;border-radius:5px;font-size:11.5px;font-weight:600;text-align:center;">
-          🔨 FORGING<br><span style="font-size:10px;font-weight:400;">Cut Slugs → Forged Parts<br>Slug stock reduces</span>
-        </div>
-        <div style="color:#94a3b8;font-size:18px;font-weight:700;">→</div>
-        <div style="background:#0284c7;color:#fff;padding:6px 12px;border-radius:5px;font-size:11.5px;font-weight:600;text-align:center;">
-          🌡️ HEAT TREATMENT<br><span style="font-size:10px;font-weight:400;">Optional process<br>Yield tracking only</span>
-        </div>
-        <div style="color:#94a3b8;font-size:18px;font-weight:700;">→</div>
-        <div style="background:#16a34a;color:#fff;padding:6px 12px;border-radius:5px;font-size:11.5px;font-weight:600;text-align:center;">
-          ⚙️ MACHINING<br><span style="font-size:10px;font-weight:400;">Forged → Machined<br>Yield tracking only</span>
-        </div>
-        <div style="color:#94a3b8;font-size:18px;font-weight:700;">→</div>
-        <div style="background:#0891b2;color:#fff;padding:6px 12px;border-radius:5px;font-size:11.5px;font-weight:600;text-align:center;">
-          🔍 INSPECTION<br><span style="font-size:10px;font-weight:400;">Machined → Inspected<br>Good/Reject tracked</span>
-        </div>
-        <div style="color:#94a3b8;font-size:18px;font-weight:700;">→</div>
-        <div style="background:#15803d;color:#fff;padding:6px 12px;border-radius:5px;font-size:11.5px;font-weight:600;text-align:center;">
-          🚚 DISPATCH<br><span style="font-size:10px;font-weight:400;">Inspected → Customer<br>Order balance reduces</span>
-        </div>
-      </div>
-    </div>
+  <!-- PROCESS TABS -->
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+    <button class="exec-tab-btn active" id="etab-all" onclick="switchExecTab('all')" style="background:#1e293b;color:#fff;border:none;padding:8px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">📋 All</button>
+    <button class="exec-tab-btn" id="etab-Cutting" onclick="switchExecTab('Cutting')" style="background:#f5f3ff;color:#7c3aed;border:2px solid #7c3aed;padding:8px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">✂️ Cutting</button>
+    <button class="exec-tab-btn" id="etab-Forging" onclick="switchExecTab('Forging')" style="background:#fff5f0;color:#e85d14;border:2px solid #e85d14;padding:8px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">🔨 Forging</button>
+    <button class="exec-tab-btn" id="etab-Machining" onclick="switchExecTab('Machining')" style="background:#f0fdf4;color:#16a34a;border:2px solid #16a34a;padding:8px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">⚙️ Machining</button>
+    <button class="exec-tab-btn" id="etab-Dispatch" onclick="switchExecTab('Dispatch')" style="background:#eff6ff;color:#1d4ed8;border:2px solid #1d4ed8;padding:8px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">🚚 Dispatch</button>
+  </div>
 
-    <!-- Quick reference -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:5px;padding:10px;font-size:11.5px;">
-        <div style="font-weight:700;color:#15803d;margin-bottom:6px;">✅ What updates automatically when you Save:</div>
-        <div style="color:#374151;line-height:1.8;">
-          • Raw Material stock (Cutting only)<br>
-          • In-Process Inventory (all stages)<br>
-          • Order quantities (Cut/Forge/Machine/Inspect/Dispatch)<br>
-          • Order balance (remaining to produce)
-        </div>
-      </div>
-      <div style="background:#fff5f0;border:1px solid #fdd9bb;border-radius:5px;padding:10px;font-size:11.5px;">
-        <div style="font-weight:700;color:#e85d14;margin-bottom:6px;">⚠️ Important rules:</div>
-        <div style="color:#374151;line-height:1.8;">
-          • Enter <b>Good Qty only</b> (rejected pieces entered separately)<br>
-          • Cutting loss = Blade mm + End bit 10%<br>
-          • Forging flash & Machining scrap = yield tracking only<br>
-          • One entry per process per shift per machine
-        </div>
-      </div>
-    </div>
+  <!-- COMPANY-WISE EXECUTION VIEW -->
+  <div id="exec-company-panel" style="margin-bottom:16px;">
+    <div id="exec-company-list"></div>
+  </div>
+
+  <!-- TODAY MISSIONS FOR SELECTED PROCESS -->
+  <div id="exec-missions-panel" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px;">
+    <div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:12px;">📅 Planned Missions <span id="exec-date-display" style="color:#e85d14;"></span> <span id="exec-tab-label" style="color:#e85d14;"></span></div>
+    <div id="exec-missions-list"><div class="empty-state"><div class="icon">📋</div><p>No missions planned for today — go to Planning to add missions</p></div></div>
+  </div>
+
+  <!-- ORDER WISE PROGRESS -->
+  <div id="exec-order-progress" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px;">
+    <div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:12px;">📊 Order-wise Progress</div>
+    <div id="exec-progress-list"></div>
   </div>
 
   <div class="toolbar">
-    <input class="search-box" type="text" placeholder="Search logs..." oninput="filterTable('tbl-exec',this.value)">
+    <input class="search-box" type="text" placeholder="Search logs..." oninput="filterExecTable(this.value)">
     <div class="spacer"></div>
     <button class="btn btn-outline" onclick="exportCSV('tbl-exec','ProductionLog')">⬇ Export CSV</button>
   </div>
   <div class="card"><div class="card-body tbl-wrap">
     <table id="tbl-exec">
-      <thead><tr><th>#</th><th>Date</th><th>Order No.</th><th>Component</th><th>Process</th><th>Op No.</th><th>Machine</th><th>Plan Qty</th><th>Produced</th><th>Rejected</th><th>Good Qty</th><th>Reject Reason</th><th>Operator</th><th>Shift</th><th>Actions</th></tr></thead>
-      <tbody id="tbody-exec"><tr><td colspan="15"><div class="empty-state"><div class="icon">▶️</div><p>No production entries yet — click "+ Add Production Entry" to start</p></div></td></tr></tbody>
+      <thead><tr>
+        <th>#</th><th>Date</th><th>Order No.</th><th>Customer</th><th>Component</th>
+        <th>Process</th><th>Machine</th><th>Planned</th><th>Produced</th>
+        <th>Rejected</th><th>Good Qty</th><th>Operator</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="tbody-exec"><tr><td colspan="13"><div class="empty-state"><div class="icon">▶️</div><p>No production entries yet</p></div></td></tr></tbody>
     </table>
   </div></div>
 </div>
@@ -1212,6 +1186,67 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
     </div>
 
+    <div class="card" style="grid-column:span 3;border:2px solid #0369a1;">
+      <div class="card-head" style="background:linear-gradient(90deg,#eff6ff,#dbeafe);">
+        <h3>📅 Execution Report — Date-wise</h3>
+      </div>
+      <div class="card-body">
+        <p style="font-size:12px;color:#64748b;margin-bottom:12px;">
+          Branded <b>Excel</b> report of all production execution entries, grouped by date with daily subtotals — filter by date range and/or company.
+        </p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div>
+            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:3px;">From Date</label>
+            <input type="date" id="exec-report-from" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;">
+          </div>
+          <div>
+            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:3px;">To Date</label>
+            <input type="date" id="exec-report-to" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;">
+          </div>
+          <div>
+            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:3px;">Company</label>
+            <select id="exec-report-company" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;min-width:180px;">
+              <option value="">— All Companies —</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px;color:#64748b;display:block;margin-bottom:3px;">Process</label>
+            <select id="exec-report-process" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;">
+              <option value="">All Processes</option>
+              <option value="Cutting">✂ Cutting</option>
+              <option value="Forging">🔨 Forging</option>
+              <option value="Machining">⚙ Machining</option>
+              <option value="Dispatch">🚚 Dispatch</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="align-self:flex-end;" onclick="exportDatewiseExecutionReport()">⬇ Export (XLSX)</button>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:#94a3b8;">
+          📌 Leave dates empty to include all records. Each date section shows a subtotal; report ends with a grand total. Date plays the lead role — entries are sorted and grouped chronologically.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column:span 3;border:2px solid #e85d14;">
+      <div class="card-head" style="background:linear-gradient(90deg,#fff7ed,#ffedd5);">
+        <h3>⏳ Company-wise Pending List Report</h3>
+      </div>
+      <div class="card-body">
+        <p style="font-size:12px;color:#64748b;margin-bottom:12px;">
+          Branded <b>Excel</b> report showing pending quantity by component for one company or all companies — grouped, with totals.
+        </p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <select id="pending-report-company" style="padding:9px 14px;border:1px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:13px;min-width:220px;">
+            <option value="">— All Companies —</option>
+          </select>
+          <button class="btn btn-primary" onclick="exportCompanyPendingReport()">⬇ Export Pending List (XLSX)</button>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:#94a3b8;">
+          📌 Select a specific company to export just that customer's pending list, or leave as "All Companies" for the full pending report grouped by customer.
+        </div>
+      </div>
+    </div>
+
     <div class="card" style="grid-column:span 3;border:2px solid #7c3aed;">
       <div class="card-head" style="background:linear-gradient(90deg,#faf5ff,#ede9fe);">
         <h3>🏢 Master Data Reports</h3>
@@ -1293,6 +1328,24 @@ tbody tr:last-child td{border-bottom:none;}
         <div class="fg"><label>Component Name *</label><input id="comp-name" type="text" placeholder="e.g., Crankshaft Pin"></div>
         <div class="fg"><label>Company *</label><select id="comp-company"><option value="">-- Select Company --</option></select></div>
         <div class="fg"><label>Drawing No.</label><input id="comp-drawing" type="text" placeholder="DRG-XXXX"></div>
+      </div>
+      <hr class="divider">
+      <div style="font-weight:600;font-size:13px;margin-bottom:10px;color:#374151;">📁 Drawing Uploads</div>
+      <div class="form-grid-2" style="margin-bottom:10px;">
+        <div class="fg">
+          <label>✂️ Cutting Slug Drawing <span style="font-weight:400;color:#64748b;">(PDF or Image)</span></label>
+          <input type="file" id="comp-slug-drawing" accept=".pdf,.jpg,.jpeg,.png" onchange="previewDrawing('comp-slug-drawing','comp-slug-preview')">
+          <div id="comp-slug-preview" style="margin-top:6px;"></div>
+        </div>
+        <div class="fg">
+          <label>🔩 Final Component Drawing <span style="font-weight:400;color:#64748b;">(PDF or Image)</span></label>
+          <input type="file" id="comp-final-drawing" accept=".pdf,.jpg,.jpeg,.png" onchange="previewDrawing('comp-final-drawing','comp-final-preview')">
+          <div id="comp-final-preview" style="margin-top:6px;"></div>
+        </div>
+      </div>
+      <div id="comp-drawing-existing" style="display:none;background:#f0f6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:10px;">
+        <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:8px;">📎 Existing Drawings</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;" id="comp-drawing-links"></div>
       </div>
       <hr class="divider">
       <div style="font-weight:600;font-size:13px;margin-bottom:10px;color:#374151;">Raw Material Specification</div>
@@ -1852,7 +1905,10 @@ tbody tr:last-child td{border-bottom:none;}
     <div class="modal-body">
       <div class="form-grid-2">
         <div class="fg"><label>Date *</label><input id="ex-date" type="date"></div>
-        <div class="fg"><label>Production Order *</label><select id="ex-order" onchange="autoFillExec(); setTimeout(updateExLossFields,200);"><option value="">-- Select Order --</option></select></div>
+        <div class="fg"><label>Production Order *</label><select id="ex-order" onchange="autoFillExec(); loadMissionsForExec(); setTimeout(updateExLossFields,200);"><option value="">-- Select Order --</option></select></div>
+        <div class="fg"><label>📋 Select Mission (from Planning) <span style="color:#64748b;font-weight:400;">optional — links execution to plan</span></label>
+          <select id="ex-mission" onchange="autoFillFromMission()"><option value="">-- Select Mission (optional) --</option></select>
+        </div>
         <div class="fg"><label>Component</label><input id="ex-comp-display" type="text" readonly style="background:#f8fafc;"></div>
         <div id="ex-avail-info"></div>
         <div class="fg"><label>Process Step *</label><select id="ex-process" onchange="updateExLossFields(); calcCuttingLossAuto();">
@@ -2071,12 +2127,13 @@ function goPage(id) {
   if (id === 'dashboard') refreshDashboard();
   if (id === 'companies') loadCompanies();
   if (id === 'components') { loadComponentCompanySelect(); loadComponents(); }
+  if (id === 'reports') { populatePendingReportCompanyDropdown(); populateExecReportCompanyDropdown(); }
   if (id === 'machines') loadMachines();
   if (id === 'rawmat') { loadRawMats(); loadRawMatTxns(); }
   if (id === 'orders') loadOrders();
   if (id === 'planning') { loadMissions(); renderPlanBoard(); }
   if (id === 'execution') loadExecutions();
-  if (id === 'cutslug') loadCutSlugPage();
+  if (id === 'cutslug') { loadCutSlugPage(); setTimeout(loadWipCompanyView, 500); }
 }
 
 function subTab(el, id) {
@@ -2197,7 +2254,8 @@ function openModal(id) {
     populateMachineSelect('plan-machine');
   }
   if (id === 'modal-exec') {
-    document.getElementById('ex-date').value = today();
+    const execViewEl = document.getElementById('exec-view-date');
+    document.getElementById('ex-date').value = (execViewEl && execViewEl.value) ? execViewEl.value : today();
     document.getElementById('ex-comp-display').value = '';
     document.getElementById('ex-rejected').value = 0;
     document.getElementById('ex-good').value = '';
@@ -2565,6 +2623,27 @@ async function saveComponent() {
   const matSel = document.getElementById('comp-mat-select');
   const rmId = matSel?.value ? Number(matSel.value) : null;
 
+  // Read drawings as base64
+  const slugFile  = document.getElementById('comp-slug-drawing')?.files[0];
+  const finalFile = document.getElementById('comp-final-drawing')?.files[0];
+  
+  async function fileToBase64(file) {
+    return new Promise((res,rej) => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  const existingId = document.getElementById('comp-id').value;
+  let existingRec = existingId ? await db.components.get(Number(existingId)) : {};
+  
+  const slugDrawing  = slugFile  ? await fileToBase64(slugFile)  : (existingRec?.slugDrawing  || null);
+  const finalDrawing = finalFile ? await fileToBase64(finalFile) : (existingRec?.finalDrawing || null);
+  const slugDrawingName  = slugFile  ? slugFile.name  : (existingRec?.slugDrawingName  || null);
+  const finalDrawingName = finalFile ? finalFile.name : (existingRec?.finalDrawingName || null);
+
   const rec = {
     compNo, name, companyId: Number(companyId), companyName: company.name,
     drawing: document.getElementById('comp-drawing').value,
@@ -2581,6 +2660,8 @@ async function saveComponent() {
     lossEndBitPct: parseFloat(document.getElementById('loss-endbit')?.value)||10,
     lossForgeP: parseFloat(document.getElementById('loss-forge-pct')?.value)||0,
     lossMachP: parseFloat(document.getElementById('loss-mach-pct')?.value)||0,
+    slugDrawing, slugDrawingName,
+    finalDrawing, finalDrawingName,
   };
   const id = document.getElementById('comp-id').value;
   if (id) await db.components.update(Number(id), rec);
@@ -2588,23 +2669,178 @@ async function saveComponent() {
   closeModal('modal-component'); loadComponents(); toast('Component saved!');
 }
 
+// Preview drawing file before save
+function previewDrawing(inputId, previewId) {
+  const file = document.getElementById(inputId)?.files[0];
+  const prev = document.getElementById(previewId);
+  if(!file || !prev) return;
+  const isImg = file.type.startsWith('image/');
+  const isPdf = file.type === 'application/pdf';
+  if(isImg) {
+    const url = URL.createObjectURL(file);
+    prev.innerHTML = `<img src="${url}" style="max-width:100%;max-height:120px;border-radius:4px;border:1px solid #e2e8f0;">`;
+  } else if(isPdf) {
+    prev.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:8px;font-size:12px;color:#dc2626;">📄 ${file.name} (PDF)</div>`;
+  }
+}
+
+// View drawing in new tab
+function viewDrawing(dataUrl, name) {
+  const win = window.open();
+  if(dataUrl.startsWith('data:image')) {
+    win.document.write(`<img src="${dataUrl}" style="max-width:100%;">`);
+  } else {
+    win.document.write(`<iframe src="${dataUrl}" style="width:100%;height:100vh;border:none;"></iframe>`);
+  }
+  win.document.title = name || 'Drawing';
+}
+
 async function loadComponents() {
   const list = await db.components.toArray();
+
+  // Populate company filter
+  const cf = document.getElementById('comp-company-filter');
+  if(cf) {
+    const companies = [...new Set(list.map(c=>c.companyName).filter(Boolean))].sort();
+    const cur = cf.value;
+    cf.innerHTML = '<option value="">All Companies</option>' +
+      companies.map(c=>`<option value="${c}"${c===cur?' selected':''}>${c}</option>`).join('');
+  }
+
+  // Hidden CSV table
   const tbody = document.getElementById('tbody-components');
-  if (!list.length) { tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state"><div class="icon">🔩</div><p>No components added yet</p></div></td></tr>'; return; }
-  tbody.innerHTML = list.map((c,i) => {
-    const procs = (c.processes||[]).map((p,j,a) => `<span class="process-step">${p}</span>${j<a.length-1?'<span class="process-arrow">→</span>':''}`).join('');
-    return `<tr>
-      <td>${i+1}</td><td><b>${c.compNo}</b></td><td>${c.name}</td>
-      <td>${c.companyName||'—'}</td><td>${c.grade||'—'}</td>
-      <td>${c.dia||'—'}</td><td>${c.cutLen||'—'}</td><td>${c.wtPiece||'—'}</td>
-      <td><div class="process-flow">${procs||'<span style="color:#94a3b8">Not defined</span>'}</div></td>
-      <td>
-        <button class="btn btn-sm btn-outline" onclick="editComponent(${c.id})">Edit</button>
-        <button class="btn btn-sm btn-danger" onclick="deleteRec('components',${c.id},'component',loadComponents)">Del</button>
-      </td>
-    </tr>`;
+  if(tbody) {
+    tbody.innerHTML = list.map(c=>`<tr>
+      <td>${c.compNo}</td><td>${c.name}</td><td>${c.companyName||''}</td>
+      <td>${c.grade||''}</td><td>${c.dia||''}</td><td>${c.cutLen||''}</td><td>${c.wtPiece||''}</td>
+    </tr>`).join('');
+  }
+
+  renderComponentsCompanyView(list);
+}
+
+function filterComponentsView(query) {
+  db.components.toArray().then(list => {
+    const q = (query||'').toLowerCase();
+    const company = document.getElementById('comp-company-filter')?.value || '';
+    let filtered = list;
+    if(q) filtered = filtered.filter(c =>
+      (c.compNo||'').toLowerCase().includes(q) ||
+      (c.name||'').toLowerCase().includes(q) ||
+      (c.companyName||'').toLowerCase().includes(q) ||
+      (c.grade||'').toLowerCase().includes(q)
+    );
+    if(company) filtered = filtered.filter(c => c.companyName === company);
+    renderComponentsCompanyView(filtered);
+  });
+}
+
+function renderComponentsCompanyView(list) {
+  const panel = document.getElementById('components-company-view');
+  if(!panel) return;
+
+  if(!list.length) {
+    panel.innerHTML = '<div class="empty-state"><div class="icon">🔩</div><p>No components found</p></div>';
+    return;
+  }
+
+  // Group by company
+  const companyMap = {};
+  list.forEach(c => {
+    const cust = c.companyName || 'Unknown';
+    if(!companyMap[cust]) companyMap[cust] = [];
+    companyMap[cust].push(c);
+  });
+
+  panel.innerHTML = Object.entries(companyMap).map(([cust, comps], idx) => {
+    const rows = comps.map((c,i) => {
+      const procs = (c.processes||[]).map(p => {
+        const colors = {Cutting:'#7c3aed',Forging:'#e85d14',Machining:'#16a34a',Dispatch:'#1d4ed8'};
+        const icons  = {Cutting:'✂',Forging:'🔨',Machining:'⚙',Dispatch:'🚚'};
+        const col = colors[p]||'#64748b';
+        return `<span style="background:${col}15;color:${col};padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap;">${icons[p]||'🔧'} ${p}</span>`;
+      }).join(' → ');
+
+      const slugBtn  = c.slugDrawing  ? `<button onclick="viewDrawing('${c.slugDrawing}','${c.slugDrawingName||'Slug Drawing'}')" style="background:#7c3aed20;color:#7c3aed;border:1px solid #7c3aed;padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;font-family:inherit;">✂ Slug Drg</button>` : '';
+      const finalBtn = c.finalDrawing ? `<button onclick="viewDrawing('${c.finalDrawing}','${c.finalDrawingName||'Final Drawing'}')" style="background:#0369a120;color:#0369a1;border:1px solid #0369a1;padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;font-family:inherit;">🔩 Final Drg</button>` : '';
+
+      return `<tr style="border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+        <td style="padding:10px 14px;">
+          <div style="font-weight:700;color:#e85d14;font-size:13px;">${c.compNo||'—'}</div>
+          <div style="font-size:11px;color:#64748b;">${c.drawing||''}</div>
+        </td>
+        <td style="padding:10px 8px;">
+          <div style="font-weight:600;font-size:13px;">${c.name||'—'}</div>
+          <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${slugBtn}${finalBtn}</div>
+        </td>
+        <td style="padding:10px 8px;font-size:12px;">
+          <div style="font-weight:600;">${c.grade||'—'}</div>
+          <div style="color:#64748b;font-size:11px;">${c.family||''}</div>
+        </td>
+        <td style="padding:10px 8px;text-align:center;font-size:12px;font-weight:600;">${c.dia||'—'}</td>
+        <td style="padding:10px 8px;text-align:center;font-size:12px;">${c.cutLen||'—'}</td>
+        <td style="padding:10px 8px;text-align:center;font-size:12px;">${c.wtPiece||'—'}</td>
+        <td style="padding:10px 8px;">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">${procs||'<span style="color:#94a3b8;font-size:11px;">Not defined</span>'}</div>
+        </td>
+        <td style="padding:10px 8px;text-align:center;">
+          <div style="display:flex;gap:5px;justify-content:center;">
+            <button onclick="editComponent(${c.id})" style="background:#0369a1;color:#fff;border:none;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;">✏ Edit</button>
+            <button onclick="deleteRec('components',${c.id},'component',loadComponents)" style="background:#fee2e2;color:#dc2626;border:1px solid #fecaca;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;">🗑</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    return `<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+      <!-- Company Header -->
+      <div style="background:#1e293b;color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
+           onclick="var b=this.nextElementSibling;b.style.display=b.style.display==='none'?'':' none';this.querySelector('.arr').textContent=b.style.display==='none'?'▶':'▼'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="arr">▼</span>
+          <span style="font-size:20px;">🏢</span>
+          <b style="font-size:15px;">${cust}</b>
+          <span style="font-size:12px;color:#94a3b8;">${comps.length} component(s)</span>
+        </div>
+        <button onclick="event.stopPropagation();openModalForCompany('${cust}')" 
+          style="background:#e85d14;color:#fff;border:none;padding:6px 14px;border-radius:5px;cursor:pointer;font-weight:700;font-size:12px;font-family:inherit;">
+          + Add Component
+        </button>
+      </div>
+      <!-- Components Table -->
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+              <th style="padding:9px 14px;text-align:left;font-size:11px;color:#64748b;">Comp No.</th>
+              <th style="padding:9px 8px;text-align:left;font-size:11px;color:#64748b;">Name / Drawing</th>
+              <th style="padding:9px 8px;text-align:left;font-size:11px;color:#64748b;">Material</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Dia (mm)</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Cut Len</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Wt/Pc</th>
+              <th style="padding:9px 8px;text-align:left;font-size:11px;color:#64748b;">Process Flow</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
   }).join('');
+}
+
+// Open component modal pre-filled with company
+async function openModalForCompany(companyName) {
+  openModal('modal-component');
+  await loadComponentCompanySelect();
+  await populateCompMatSelect2();
+  // Find company id
+  const companies = await db.companies.toArray();
+  const comp = companies.find(c => c.name === companyName);
+  if(comp) {
+    const sel = document.getElementById('comp-company');
+    if(sel) sel.value = comp.id;
+  }
 }
 
 async function editComponent(id) {
@@ -2754,6 +2990,8 @@ async function editMachine(id) {
 const DENSITY_DB = {
   'Carbon Steel': [
     {grade:'C10 / SAE1010', density:7.87},
+    {grade:'C15', density:7.87},
+    {grade:'SAE 1018', density:7.87},
     {grade:'C20 / SAE1020', density:7.87},
     {grade:'C40 / SAE1040', density:7.85},
     {grade:'C45 / SAE1045', density:7.85},
@@ -4464,6 +4702,81 @@ async function exportRawMaterialTxnsReport(typeFilter) {
 // ════════════════════════════════════════
 // PRODUCTION ORDERS REPORT
 // ════════════════════════════════════════
+// ════════════════════════════════════════
+// COMPANY-WISE PENDING LIST REPORT
+// ════════════════════════════════════════
+async function populatePendingReportCompanyDropdown() {
+  const sel = document.getElementById('pending-report-company');
+  if(!sel) return;
+  const orders = await db.orders.toArray();
+  const companies = [...new Set(orders.map(o=>o.companyName).filter(Boolean))].sort();
+  const current = sel.value;
+  sel.innerHTML = '<option value="">— All Companies —</option>' +
+    companies.map(c => `<option value="${c}"${c===current?' selected':''}>${c}</option>`).join('');
+}
+
+async function exportCompanyPendingReport() {
+  const selectedCompany = document.getElementById('pending-report-company')?.value || '';
+  const orders     = await db.orders.toArray();
+  const executions = await db.executions.toArray();
+
+  let rows = orders.map(o => {
+    const orderExecs = executions.filter(e => Number(e.orderId) === Number(o.id));
+    const dispatched  = orderExecs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+    const produced    = orderExecs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+    const rejected    = orderExecs.reduce((s,e)=>s+(e.rejected||0),0);
+    const pending      = Math.max(0,(o.schedQty||0)-dispatched);
+    return {...o, dispatched, produced, rejected, pending};
+  }).filter(o => o.pending > 0);
+
+  if(selectedCompany) rows = rows.filter(o => o.companyName === selectedCompany);
+
+  if(!rows.length) { toast('No pending orders found' + (selectedCompany?' for '+selectedCompany:''), 'error'); return; }
+
+  rows.sort((a,b) => (a.companyName||'').localeCompare(b.companyName||'') || (b.pending - a.pending));
+
+  const summary = [
+    ['Report Scope', selectedCompany || 'All Companies'],
+    ['Total Pending Orders', rows.length],
+    ['Total Ordered Qty', rows.reduce((s,o)=>s+(o.schedQty||0),0)],
+    ['Total Dispatched Qty', rows.reduce((s,o)=>s+o.dispatched,0)],
+    ['Total Pending Qty', rows.reduce((s,o)=>s+o.pending,0)],
+    ['Unique Customers', new Set(rows.map(o=>o.companyName)).size]
+  ];
+
+  const cols = [
+    { h: 'S.No',              v: (o,i) => i+1,                hint: 'num',     w: 6  },
+    { h: 'Customer',          v: o => o.companyName || '',    hint: 'text',    w: 22 },
+    { h: 'Order No.',         v: o => o.ordNo || '',          hint: 'text',    w: 12 },
+    { h: 'Component No.',     v: o => o.compNo || '',         hint: 'text',    w: 14 },
+    { h: 'Component Name',    v: o => o.compName || '',       hint: 'text',    w: 24 },
+    { h: 'Month',             v: o => o.month || '',          hint: 'text',    w: 10 },
+    { h: 'Ordered\n(pcs)',   v: o => o.schedQty || 0,        hint: 'num',     w: 10, sumKey: 'ord'  },
+    { h: 'Produced\n(pcs)',  v: o => o.produced || 0,        hint: 'num',     w: 10, sumKey: 'prod' },
+    { h: 'Dispatched\n(pcs)',v: o => o.dispatched || 0,      hint: 'numGreen',w: 11, sumKey: 'disp' },
+    { h: 'Rejected\n(pcs)',  v: o => o.rejected || 0,        hint: 'numRed',  w: 9,  sumKey: 'rej'  },
+    { h: 'Pending\n(pcs)',   v: o => o.pending || 0,         hint: 'numRed',  w: 10, sumKey: 'pend' },
+    { h: '% Complete',        v: o => o.schedQty>0?Math.round(o.dispatched/o.schedQty*100)+'%':'0%', hint: 'text', w: 10 },
+    { h: 'Status',            v: o => o.status || 'Open',     hint: 'text',    w: 12 }
+  ];
+
+  const fname = selectedCompany
+    ? `TEW_Pending_List_${selectedCompany.replace(/[^a-zA-Z0-9]/g,'_')}_${today()}`
+    : `TEW_Pending_List_AllCompanies_${today()}`;
+
+  _buildBrandedReport(
+    selectedCompany ? `Pending List — ${selectedCompany}` : 'Pending List — All Companies',
+    cols, rows, {
+      groupBy:   o => o.companyName || 'Unknown',
+      groupIcon: '🏢',
+      summary,
+      sheetName: 'Pending List',
+      fname
+    }
+  );
+  toast('✅ Pending list exported!', 'success');
+}
+
 async function exportProductionOrdersReport() {
   const rows = await db.orders.toArray();
   if (!rows.length) { toast('No orders to export', 'error'); return; }
@@ -4547,6 +4860,80 @@ async function exportMissionPlanReport() {
 // ════════════════════════════════════════
 // PRODUCTION LOG (all executions, not process-filtered)
 // ════════════════════════════════════════
+// ════════════════════════════════════════
+// DATE-WISE EXECUTION REPORT
+// ════════════════════════════════════════
+async function populateExecReportCompanyDropdown() {
+  const sel = document.getElementById('exec-report-company');
+  if(!sel) return;
+  const execs = await db.executions.toArray();
+  const companies = [...new Set(execs.map(e=>e.companyName).filter(Boolean))].sort();
+  const current = sel.value;
+  sel.innerHTML = '<option value="">— All Companies —</option>' +
+    companies.map(c => `<option value="${c}"${c===current?' selected':''}>${c}</option>`).join('');
+}
+
+async function exportDatewiseExecutionReport() {
+  const fromDate = document.getElementById('exec-report-from')?.value || '';
+  const toDate   = document.getElementById('exec-report-to')?.value || '';
+  const company  = document.getElementById('exec-report-company')?.value || '';
+  const process  = document.getElementById('exec-report-process')?.value || '';
+
+  let rows = await db.executions.toArray();
+
+  if(fromDate) rows = rows.filter(e => (e.date||'') >= fromDate);
+  if(toDate)   rows = rows.filter(e => (e.date||'') <= toDate);
+  if(company)  rows = rows.filter(e => e.companyName === company);
+  if(process)  rows = rows.filter(e => e.process === process);
+
+  if(!rows.length) { toast('No execution entries found for the selected filters', 'error'); return; }
+
+  rows.sort((a,b) => (a.date||'').localeCompare(b.date||''));
+
+  const summary = [
+    ['Date Range', (fromDate||'Start') + ' to ' + (toDate||'Today')],
+    ['Company Filter', company || 'All Companies'],
+    ['Process Filter', process || 'All Processes'],
+    ['Total Entries', rows.length],
+    ['Total Planned', rows.reduce((s,e)=>s+(e.planned||0),0)],
+    ['Total Produced', rows.reduce((s,e)=>s+(e.produced||0),0)],
+    ['Total Rejected', rows.reduce((s,e)=>s+(e.rejected||0),0)],
+    ['Total Good Qty', rows.reduce((s,e)=>s+(e.good||0),0)],
+    ['Unique Dates', new Set(rows.map(e=>e.date)).size]
+  ];
+
+  const cols = [
+    { h: 'S.No',          v: (e,i) => i+1,                       hint: 'num',      w: 6  },
+    { h: 'Date',           v: e => e.date || '',                  hint: 'text',     w: 12 },
+    { h: 'Customer',       v: e => e.companyName || '',           hint: 'text',     w: 20 },
+    { h: 'Order No.',      v: e => e.orderNo || '',               hint: 'text',     w: 12 },
+    { h: 'Component',      v: e => `${e.compNo||''} – ${e.compName||''}`, hint: 'text', w: 24 },
+    { h: 'Process',        v: e => e.process || '',               hint: 'text',     w: 12 },
+    { h: 'Machine',        v: e => e.machineName || '—',          hint: 'text',     w: 14 },
+    { h: 'Operator',       v: e => e.operator || '—',             hint: 'text',     w: 14 },
+    { h: 'Shift',          v: e => e.shift || '—',                hint: 'text',     w: 16 },
+    { h: 'Planned\n(pcs)', v: e => e.planned || 0,               hint: 'num',      w: 9,  sumKey: 'planned' },
+    { h: 'Produced\n(pcs)', v: e => e.produced || 0,             hint: 'num',      w: 9,  sumKey: 'produced' },
+    { h: 'Rejected\n(pcs)', v: e => e.rejected || 0,             hint: 'numRed',   w: 9,  sumKey: 'rejected' },
+    { h: 'Good\n(pcs)',    v: e => e.good || 0,                  hint: 'numGreen', w: 9,  sumKey: 'good' },
+    { h: 'Reject Reason',  v: e => e.rejReason || '—',            hint: 'text',     w: 18 }
+  ];
+
+  const fname = `TEW_Execution_DateWise${company?'_'+company.replace(/[^a-zA-Z0-9]/g,'_'):''}${process?'_'+process:''}_${today()}`;
+
+  _buildBrandedReport(
+    'Execution Report — Date-wise' + (company?` (${company})`:'') + (process?` — ${process}`:''),
+    cols, rows, {
+      groupBy:   e => e.date || 'Unknown',
+      groupIcon: '📅',
+      summary,
+      sheetName: 'Execution Log',
+      fname
+    }
+  );
+  toast('✅ Date-wise execution report exported!', 'success');
+}
+
 async function exportProductionLogReport() {
   const rows = await db.executions.toArray();
   if (!rows.length) { toast('No production entries to export', 'error'); return; }
@@ -4912,24 +5299,171 @@ async function saveOrder() {
 
 async function loadOrders() {
   const list = await db.orders.reverse().toArray();
+  
+  // Populate company filter
+  const compFilter = document.getElementById('order-company-filter');
+  if(compFilter) {
+    const companies = [...new Set(list.map(o=>o.companyName).filter(Boolean))].sort();
+    const current = compFilter.value;
+    compFilter.innerHTML = '<option value="">All Companies</option>' +
+      companies.map(c=>`<option value="${c}"${c===current?' selected':''}>${c}</option>`).join('');
+  }
+
+  // Hidden table for CSV
   const tbody = document.getElementById('tbody-orders');
-  if (!list.length) { tbody.innerHTML = '<tr><td colspan="14"><div class="empty-state"><div class="icon">📋</div><p>No orders yet</p></div></td></tr>'; return; }
-  tbody.innerHTML = list.map((o,i) => {
-    const pct = o.schedQty > 0 ? Math.round((o.dispQty||0)/o.schedQty*100) : 0;
-    const bal = o.schedQty - (o.dispQty||0);
-    return `<tr>
-      <td>${i+1}</td><td><b>${o.ordNo}</b></td><td>${o.companyName}</td>
-      <td>${o.compNo} – ${o.compName}</td><td>${o.month}</td>
-      <td><b>${o.schedQty}</b></td>
-      <td>${o.cutQty||0}</td><td>${o.forgeQty||0}</td><td>${o.machQty||0}</td>
-      <td>${o.inspQty||0}</td><td>${o.dispQty||0}</td>
-      <td><b style="color:${bal>0?'var(--orange)':'var(--green)'}">${bal}</b></td>
-      <td>${statusBadge(o.status)}</td>
-      <td>
-        <button class="btn btn-sm btn-outline" onclick="editOrder(${o.id})">Edit</button>
-        <button class="btn btn-sm btn-danger" onclick="deleteRec('orders',${o.id},'order',loadOrders)">Del</button>
-      </td>
-    </tr>`;
+  if(tbody) {
+    tbody.innerHTML = list.map(o => {
+      const disp = o.dispQty||0;
+      const pending = Math.max(0,(o.schedQty||0)-disp);
+      return `<tr>
+        <td>${o.ordNo}</td><td>${o.companyName}</td><td>${o.compName}</td>
+        <td>${o.month}</td><td>${o.schedQty}</td>
+        <td>${o.cutQty||0}</td><td>${o.forgeQty||0}</td><td>${o.machQty||0}</td>
+        <td>${disp}</td><td>${pending}</td><td>${o.status}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  renderOrdersCompanyView(list);
+}
+
+function filterOrdersView(query) {
+  db.orders.reverse().toArray().then(list => {
+    const q = (query||'').toLowerCase();
+    const status = document.getElementById('order-status-filter')?.value || '';
+    const company = document.getElementById('order-company-filter')?.value || '';
+    
+    let filtered = list;
+    if(q) filtered = filtered.filter(o =>
+      (o.ordNo||'').toLowerCase().includes(q) ||
+      (o.companyName||'').toLowerCase().includes(q) ||
+      (o.compName||'').toLowerCase().includes(q) ||
+      (o.compNo||'').toLowerCase().includes(q)
+    );
+    if(status) filtered = filtered.filter(o => o.status === status);
+    if(company) filtered = filtered.filter(o => o.companyName === company);
+    
+    renderOrdersCompanyView(filtered);
+  });
+}
+
+function renderOrdersCompanyView(list) {
+  const panel = document.getElementById('orders-company-view');
+  if(!panel) return;
+
+  if(!list.length) {
+    panel.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>No orders found</p></div>';
+    return;
+  }
+
+  // Group by company
+  const companyMap = {};
+  list.forEach(o => {
+    const c = o.companyName || 'Unknown';
+    if(!companyMap[c]) companyMap[c] = [];
+    companyMap[c].push(o);
+  });
+
+  panel.innerHTML = Object.entries(companyMap).map(([cust, orders], idx) => {
+    const totalOrdered  = orders.reduce((s,o)=>s+(o.schedQty||0),0);
+    const totalDisp     = orders.reduce((s,o)=>s+(o.dispQty||0),0);
+    const totalPending  = Math.max(0, totalOrdered - totalDisp);
+    const openCount     = orders.filter(o=>o.status!=='Completed').length;
+
+    const rows = orders.map(o => {
+      const disp    = o.dispQty||0;
+      const cut     = o.cutQty||0;
+      const forge   = o.forgeQty||0;
+      const mach    = o.machQty||0;
+      const pending = Math.max(0,(o.schedQty||0)-disp);
+      const pct     = o.schedQty>0?Math.min(100,Math.round(disp/o.schedQty*100)):0;
+      const statusColors = {
+        'Open':'#64748b','In Progress':'#e85d14','Completed':'#16a34a','On Hold':'#dc2626'
+      };
+      const scol = statusColors[o.status] || '#64748b';
+
+      return `<tr style="border-bottom:1px solid #f1f5f9;transition:background 0.15s;"
+              onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+        <td style="padding:10px 14px;">
+          <div style="font-weight:700;color:#e85d14;font-size:13px;">${o.ordNo}</div>
+          <div style="font-size:11px;color:#64748b;">${o.month||'—'}</div>
+        </td>
+        <td style="padding:10px 8px;">
+          <div style="font-weight:600;font-size:13px;">${o.compName||'—'}</div>
+          <div style="font-size:11px;color:#64748b;">${o.compNo||''}</div>
+        </td>
+        <td style="padding:10px 8px;text-align:center;font-weight:700;font-size:14px;">${(o.schedQty||0).toLocaleString('en-IN')}</td>
+        <td style="padding:10px 8px;text-align:center;color:#7c3aed;font-weight:600;">${cut.toLocaleString('en-IN')}</td>
+        <td style="padding:10px 8px;text-align:center;color:#e85d14;font-weight:600;">${forge.toLocaleString('en-IN')}</td>
+        <td style="padding:10px 8px;text-align:center;color:#16a34a;font-weight:600;">${mach.toLocaleString('en-IN')}</td>
+        <td style="padding:10px 8px;text-align:center;color:#1d4ed8;font-weight:600;">${disp.toLocaleString('en-IN')}</td>
+        <td style="padding:10px 8px;text-align:center;">
+          <div style="font-weight:700;font-size:14px;color:${pending>0?'#e85d14':'#16a34a'};">${pending.toLocaleString('en-IN')}</div>
+          <div style="background:#f1f5f9;border-radius:99px;height:5px;margin:3px auto;width:70px;overflow:hidden;">
+            <div style="background:${pct>=100?'#16a34a':'#e85d14'};width:${pct}%;height:100%;"></div>
+          </div>
+          <div style="font-size:10px;color:#64748b;">${pct}%</div>
+        </td>
+        <td style="padding:10px 8px;text-align:center;">
+          <span style="background:${scol}20;color:${scol};padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;">${o.status||'Open'}</span>
+        </td>
+        <td style="padding:10px 8px;text-align:center;">
+          <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+            <button onclick="editOrder(${o.id})" style="background:#0369a1;color:#fff;border:none;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;">✏ Edit</button>
+            <button onclick="openExecForOrder(${o.id})" style="background:#16a34a;color:#fff;border:none;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;">▶ Execute</button>
+            <button onclick="deleteRec('orders',${o.id},'order',loadOrders)" style="background:#fee2e2;color:#dc2626;border:1px solid #fecaca;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;">🗑</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    return `<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+      <!-- Company Header -->
+      <div style="background:#1e293b;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
+           onclick="var b=this.nextElementSibling;b.style.display=b.style.display==='none'?'':' none';this.querySelector('.arr').textContent=b.style.display==='none'?'▶':'▼'">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="arr">▼</span>
+          <span style="font-size:20px;">🏢</span>
+          <div>
+            <div style="font-weight:700;font-size:16px;">${cust}</div>
+            <div style="font-size:11px;color:#94a3b8;">${orders.length} order(s) | ${openCount} active</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:#94a3b8;">Total Ordered</div>
+            <div style="font-weight:700;font-size:15px;">${totalOrdered.toLocaleString('en-IN')} pcs</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:#94a3b8;">Dispatched</div>
+            <div style="font-weight:700;font-size:15px;color:#16a34a;">${totalDisp.toLocaleString('en-IN')} pcs</div>
+          </div>
+          <span style="background:#e85d14;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;">
+            ⏳ ${totalPending.toLocaleString('en-IN')} pending
+          </span>
+        </div>
+      </div>
+      <!-- Orders Table -->
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+              <th style="padding:9px 14px;text-align:left;font-size:11px;color:#64748b;">Order No</th>
+              <th style="padding:9px 8px;text-align:left;font-size:11px;color:#64748b;">Component</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Ordered</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#7c3aed;">✂ Cut</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#e85d14;">🔨 Forged</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#16a34a;">⚙ Machined</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#1d4ed8;">🚚 Dispatched</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#e85d14;">⏳ Pending</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Status</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
   }).join('');
 }
 
@@ -5250,6 +5784,47 @@ function loadRejectBreakdown(breakdown) {
   updateRejectTotals();
 }
 
+// Load missions for selected order into execution modal
+async function loadMissionsForExec() {
+  const oid = document.getElementById('ex-order').value;
+  const sel = document.getElementById('ex-mission');
+  if(!sel) return;
+  sel.innerHTML = '<option value="">-- Select Mission (optional) --</option>';
+  if(!oid) return;
+  const missions = await db.missions.toArray();
+  const orderMissions = missions.filter(m => 
+    Number(m.orderId) === Number(oid) && 
+    m.status !== 'Completed' && 
+    m.status !== 'Cancelled'
+  );
+  orderMissions.forEach(m => {
+    sel.innerHTML += `<option value="${m.id}">${m.date} | ${m.process} | Planned: ${m.planQty} | ${m.status}</option>`;
+  });
+}
+
+// Auto-fill execution fields from selected mission
+async function autoFillFromMission() {
+  const mid = document.getElementById('ex-mission').value;
+  if(!mid) return;
+  const m = await db.missions.get(Number(mid));
+  if(!m) return;
+  // Fill process
+  const procEl = document.getElementById('ex-process');
+  if(procEl) { procEl.value = m.process || ''; updateExLossFields(); }
+  // Fill planned qty
+  const planEl = document.getElementById('ex-planned');
+  if(planEl) planEl.value = m.planQty || '';
+  // Fill machine
+  if(m.machineId) {
+    const machEl = document.getElementById('ex-machine');
+    if(machEl) machEl.value = m.machineId;
+  }
+  // Fill operator
+  const opEl = document.getElementById('ex-operator');
+  if(opEl && m.operator) opEl.value = m.operator;
+  toast('Mission details loaded into execution!','success');
+}
+
 async function saveExecution() {
   // Check if editing existing entry
   const editId = parseInt(document.getElementById('ex-edit-id')?.value)||0;
@@ -5277,6 +5852,7 @@ async function saveExecution() {
   const machFinalWt  = parseFloat(document.getElementById('ex-mach-final-wt')?.value)||0;
   const totalMachScrap = machChipsKg + machBurrKg;
 
+  const missionId = parseInt(document.getElementById('ex-mission')?.value)||0;
   const execRecord = {
     date, orderId: Number(oid), orderNo: o.ordNo,
     compId: Number(o.compId), compName: o.compName, compNo: o.compNo,
@@ -5288,6 +5864,7 @@ async function saveExecution() {
     opNo: document.getElementById('ex-opno')?.value || '',
     planned: parseFloat(document.getElementById('ex-planned').value)||0,
     produced, rejected: rej, good,
+    missionId: missionId || null,
     rejReason: document.getElementById('ex-rej-reason').value,
     rejBreakdown: readRejectBreakdown(),
     remarks: document.getElementById('ex-remarks').value,
@@ -6137,11 +6714,122 @@ async function refreshDashboard() {
   const todayStr = today();
   const weekRejects = executions.filter(e => e.date >= weekAgoStr && e.date <= todayStr).reduce((s,e) => s + (e.rejected||0), 0);
 
+  // Pending qty = total scheduled qty - total dispatched qty across all active orders
+  const allOrders = await db.orders.toArray();
+  const allExecsForStock = await db.executions.toArray();
+  const pendingQty = allOrders.reduce((s,o) => s + Math.max(0,(o.schedQty||0)-(o.dispQty||0)), 0);
+  // Good stock = total machined - total dispatched
+  const totalMachined   = allExecsForStock.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+  const totalDispatched = allExecsForStock.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+  const goodStock = Math.max(0, totalMachined - totalDispatched);
+  
   document.getElementById('ds-orders').textContent = activeOrders;
   document.getElementById('ds-stock').textContent = (totalKg/1000).toFixed(3)+' T';
   document.getElementById('ds-today').textContent = todayMissions;
   document.getElementById('ds-low').textContent = lowStock;
   const rejEl = document.getElementById('ds-rejects'); if (rejEl) rejEl.textContent = weekRejects;
+  const pendEl = document.getElementById('ds-pending'); if(pendEl) pendEl.textContent = pendingQty.toLocaleString('en-IN');
+  const gsEl = document.getElementById('ds-goodstock'); if(gsEl) gsEl.textContent = goodStock.toLocaleString('en-IN');
+
+  // Customer-wise pending — component level detail
+  const custDiv = document.getElementById('dash-customer-pending');
+  if(custDiv) {
+    const allExecs = await db.executions.toArray();
+    
+    // Group orders by customer
+    const custMap = {};
+    allOrders.forEach(o => {
+      const cust = o.companyName || 'Unknown';
+      if(!custMap[cust]) custMap[cust] = {orders:[], totalOrdered:0, totalDispatched:0, totalPending:0};
+      
+      // Get executions for this order
+      const orderExecs = allExecs.filter(e => Number(e.orderId) === Number(o.id));
+      const dispatched = orderExecs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      const produced   = orderExecs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+      const rejected   = orderExecs.reduce((s,e)=>s+(e.rejected||0),0);
+      const pending    = Math.max(0,(o.schedQty||0)-dispatched);
+      
+      custMap[cust].orders.push({...o, dispatched, produced, rejected, pending});
+      custMap[cust].totalOrdered    += (o.schedQty||0);
+      custMap[cust].totalDispatched += dispatched;
+      custMap[cust].totalPending    += pending;
+    });
+
+    // Build HTML
+    const custEntries = Object.entries(custMap)
+      .filter(([,v])=>v.totalPending>0)
+      .sort((a,b)=>b[1].totalPending-a[1].totalPending);
+
+    if(!custEntries.length) {
+      custDiv.innerHTML = '<div class="empty-state"><div class="icon">✅</div><p>No pending orders!</p></div>';
+    } else {
+      custDiv.innerHTML = custEntries.map(([cust,cv]) => {
+        const pct = cv.totalOrdered>0?Math.round(cv.totalDispatched/cv.totalOrdered*100):0;
+        const compRows = cv.orders.filter(o=>o.pending>0).map(o => {
+          const opct = o.schedQty>0?Math.round(o.dispatched/o.schedQty*100):0;
+          return `<tr style="background:#fafafa;cursor:pointer;transition:background 0.15s;"
+            onmouseover="this.style.background='#eff6ff'"
+            onmouseout="this.style.background='#fafafa'"
+            onclick="goToSpecificOrder(${o.id},'${o.companyName||''}')"
+            title="Click to go to this order">
+            <td style="padding-left:24px;font-size:12px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <b style="color:#1e293b;">${o.compName||'—'}</b>
+                <span style="background:#3b82f6;color:#fff;font-size:9px;padding:1px 5px;border-radius:3px;font-weight:700;">↗ GO</span>
+              </div>
+              <span style="color:#64748b;font-size:11px;">${o.compNo||''} | <span style="color:#e85d14;font-weight:600;">${o.ordNo||''}</span></span>
+            </td>
+            <td style="text-align:right;font-size:12px;">${(o.schedQty||0).toLocaleString('en-IN')}</td>
+            <td style="text-align:right;font-size:12px;">${o.produced.toLocaleString('en-IN')}</td>
+            <td style="text-align:right;font-size:12px;">${o.dispatched.toLocaleString('en-IN')}</td>
+            <td style="text-align:right;font-size:12px;"><b style="color:#e85d14;">${o.pending.toLocaleString('en-IN')}</b></td>
+            <td style="font-size:11px;">
+              <div style="background:#f1f5f9;border-radius:99px;height:6px;overflow:hidden;min-width:60px;">
+                <div style="background:#16a34a;height:100%;width:${opct}%;"></div>
+              </div>
+              <span style="color:#64748b;">${opct}%</span>
+            </td>
+          </tr>`;
+        }).join('');
+
+        return `<div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:12px;">
+          <div style="background:#1e293b;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <div style="cursor:pointer;flex:1;" onclick="this.parentElement.nextElementSibling.style.display=this.parentElement.nextElementSibling.style.display==='none'?'':' none'">
+              <span style="font-weight:700;font-size:14px;">🏢 ${cust}</span>
+              <span style="font-size:11px;color:#94a3b8;margin-left:12px;">${cv.orders.filter(o=>o.pending>0).length} order(s) pending</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button onclick="goToCompanyOrders('${cust}')" style="background:#3b82f6;color:#fff;border:none;padding:4px 12px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;font-family:inherit;">
+                View Orders ↗
+              </button>
+              <span style="background:#e85d14;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;">⏳ ${cv.totalPending.toLocaleString('en-IN')} pcs pending</span>
+            </div>
+          </div>
+          <div>
+            <table style="width:100%;border-collapse:collapse;">
+              <thead><tr style="background:#f8fafc;">
+                <th style="padding:8px 16px;text-align:left;font-size:11px;color:#64748b;">Component</th>
+                <th style="padding:8px;text-align:right;font-size:11px;color:#64748b;">Ordered</th>
+                <th style="padding:8px;text-align:right;font-size:11px;color:#64748b;">Produced</th>
+                <th style="padding:8px;text-align:right;font-size:11px;color:#64748b;">Dispatched</th>
+                <th style="padding:8px;text-align:right;font-size:11px;color:#64748b;">Pending</th>
+                <th style="padding:8px;text-align:right;font-size:11px;color:#64748b;">Progress</th>
+              </tr></thead>
+              <tbody>${compRows}</tbody>
+              <tfoot><tr style="background:#f0fdf4;font-weight:700;">
+                <td style="padding:8px 16px;font-size:12px;">TOTAL</td>
+                <td style="text-align:right;padding:8px;font-size:12px;">${cv.totalOrdered.toLocaleString('en-IN')}</td>
+                <td style="text-align:right;padding:8px;font-size:12px;">—</td>
+                <td style="text-align:right;padding:8px;font-size:12px;">${cv.totalDispatched.toLocaleString('en-IN')}</td>
+                <td style="text-align:right;padding:8px;font-size:12px;color:#e85d14;"><b>${cv.totalPending.toLocaleString('en-IN')}</b></td>
+                <td style="text-align:right;padding:8px;font-size:12px;">${pct}%</td>
+              </tfoot>
+            </table>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
 
   // Recent orders
   const recentOrds = orders.slice(-5).reverse();
@@ -6972,6 +7660,8 @@ function calcCuttingLossInfo() {
 // CUT SLUG INVENTORY
 // ════════════════════════════════════════
 async function loadCutSlugPage() {
+  // Load company view first
+  loadWipCompanyView();
   const [executions, orders, components] = await Promise.all([
     db.executions.toArray(),
     db.orders.toArray(),
@@ -7507,6 +8197,694 @@ function patchDB() {
   console.log('✅ TEW v61: All DB operations patched');
 }
 
+
+// ══════════════════════════════════════════
+// EXECUTION PAGE — NEW FUNCTIONS
+// ══════════════════════════════════════════
+
+let currentExecTab = 'all';
+
+
+// ══════════════════════════════════════
+// COMPANY-WISE EXECUTION VIEW
+// ══════════════════════════════════════
+async function loadExecCompanyView(tab) {
+  const panel = document.getElementById('exec-company-list');
+  if(!panel) return;
+
+  const orders     = await db.orders.toArray();
+  const executions = await db.executions.toArray();
+  const components = await db.components.toArray();
+
+  if(!orders.length) {
+    panel.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>No orders found — add orders first</p></div>';
+    return;
+  }
+
+  const procColors = {Cutting:'#7c3aed',Forging:'#e85d14',Machining:'#16a34a',Dispatch:'#1d4ed8'};
+  const procIcons  = {Cutting:'✂️',Forging:'🔨',Machining:'⚙️',Dispatch:'🚚'};
+  const processes  = tab === 'all' ? ['Cutting','Forging','Machining','Dispatch'] : [tab];
+
+  // Group by company
+  const companyMap = {};
+  orders.forEach(o => {
+    const cust = o.companyName || 'Unknown';
+    if(!companyMap[cust]) companyMap[cust] = [];
+    companyMap[cust].push(o);
+  });
+
+  panel.innerHTML = Object.entries(companyMap).map(([cust, custOrders], cidx) => {
+    const compRows = custOrders.map(o => {
+      const comp = components.find(c => Number(c.id) === Number(o.compId));
+      const orderExecs = executions.filter(e => Number(e.orderId) === Number(o.id));
+
+      const stageData = processes.map(proc => {
+        const procExecs = orderExecs.filter(e => e.process === proc);
+        const good = procExecs.reduce((s,e)=>s+(e.good||0),0);
+        const rej  = procExecs.reduce((s,e)=>s+(e.rejected||0),0);
+        const col  = procColors[proc] || '#64748b';
+        return `<td style="padding:8px;text-align:center;border-right:1px solid #f1f5f9;">
+          <div style="font-weight:700;font-size:15px;color:${col};">${good}</div>
+          ${rej>0?`<div style="font-size:10px;color:#dc2626;">-${rej} rej</div>`:''}
+        </td>`;
+      }).join('');
+
+      const dispatched = orderExecs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      const pending = Math.max(0,(o.schedQty||0)-dispatched);
+      const pct = o.schedQty>0?Math.min(100,Math.round(dispatched/o.schedQty*100)):0;
+
+      const slugBtn  = comp?.slugDrawing  ? `<button onclick="viewDrawing('${comp.slugDrawing}','Slug Drawing')" style="background:#7c3aed20;color:#7c3aed;border:1px solid #7c3aed;padding:2px 7px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;">✂ Slug</button> ` : '';
+      const finalBtn = comp?.finalDrawing ? `<button onclick="viewDrawing('${comp.finalDrawing}','Final Drawing')" style="background:#0369a120;color:#0369a1;border:1px solid #0369a1;padding:2px 7px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;">🔩 Final</button>` : '';
+
+      return `<tr style="border-bottom:1px solid #f1f5f9;transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+        <td style="padding:10px 14px;">
+          <div style="font-weight:700;font-size:13px;color:#1e293b;">${o.compName||'—'}</div>
+          <div style="font-size:11px;color:#64748b;margin-top:1px;">${o.compNo||''} | <span style="color:#e85d14;">${o.ordNo||''}</span></div>
+          ${(slugBtn||finalBtn) ? `<div style="margin-top:5px;display:flex;gap:5px;">${slugBtn}${finalBtn}</div>` : ''}
+        </td>
+        <td style="padding:8px;text-align:center;font-size:13px;font-weight:700;">${(o.schedQty||0).toLocaleString('en-IN')}</td>
+        ${stageData}
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;font-size:14px;color:${pending>0?'#e85d14':'#16a34a'};">${pending.toLocaleString('en-IN')}</div>
+          <div style="background:#f1f5f9;border-radius:99px;height:5px;margin:3px auto;width:60px;overflow:hidden;">
+            <div style="background:${pct>=100?'#16a34a':'#e85d14'};width:${pct}%;height:100%;"></div>
+          </div>
+          <div style="font-size:10px;color:#64748b;">${pct}%</div>
+        </td>
+        <td style="padding:8px;text-align:center;">
+          <button onclick="openExecForOrder(${o.id})" style="background:#e85d14;color:#fff;border:none;padding:7px 14px;border-radius:5px;cursor:pointer;font-weight:700;font-size:12px;font-family:inherit;">+ Add</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    const procHeaders = processes.map(p =>
+      `<th style="text-align:center;padding:8px;font-size:11px;color:${procColors[p]};min-width:80px;">${procIcons[p]} ${p}</th>`
+    ).join('');
+
+    const totalPending = custOrders.reduce((s,o) => {
+      const disp = executions.filter(e=>Number(e.orderId)===Number(o.id)&&e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      return s + Math.max(0,(o.schedQty||0)-disp);
+    },0);
+
+    const isOpen = cidx === 0; // first company open by default
+
+    return `<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+      <div style="background:#1e293b;color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
+           onclick="var b=this.nextElementSibling;b.style.display=b.style.display==='none'?'':'none';this.querySelector('.arr').textContent=b.style.display==='none'?'▶':'▼'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="arr" style="font-size:12px;">${isOpen?'▼':'▶'}</span>
+          <span style="font-size:18px;">🏢</span>
+          <b style="font-size:15px;">${cust}</b>
+          <span style="font-size:12px;color:#94a3b8;">${custOrders.length} order(s)</span>
+        </div>
+        <span style="background:#e85d14;padding:4px 14px;border-radius:99px;font-size:12px;font-weight:700;">
+          ⏳ ${totalPending.toLocaleString('en-IN')} pcs pending
+        </span>
+      </div>
+      <div style="overflow-x:auto;display:${isOpen?'':'none'};">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+              <th style="text-align:left;padding:9px 14px;font-size:11px;color:#64748b;">Component / Order</th>
+              <th style="text-align:center;padding:9px;font-size:11px;color:#64748b;">Ordered</th>
+              ${procHeaders}
+              <th style="text-align:center;padding:9px;font-size:11px;color:#e85d14;">Pending</th>
+              <th style="text-align:center;padding:9px;font-size:11px;color:#64748b;">Action</th>
+            </tr>
+          </thead>
+          <tbody>${compRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+
+// ── Company-wise WIP View ──
+async function loadWipCompanyView() {
+  const panel = document.getElementById('wip-company-view');
+  if(!panel) return;
+
+  const orders     = await db.orders.toArray();
+  const executions = await db.executions.toArray();
+
+  if(!orders.length) {
+    panel.innerHTML = '<div class="empty-state"><div class="icon">📊</div><p>No orders found</p></div>';
+    return;
+  }
+
+  // Group by company
+  const companyMap = {};
+  orders.forEach(o => {
+    const c = o.companyName || 'Unknown';
+    if(!companyMap[c]) companyMap[c] = [];
+    companyMap[c].push(o);
+  });
+
+  panel.innerHTML = Object.entries(companyMap).map(([cust, custOrders], idx) => {
+    const rows = custOrders.map(o => {
+      const execs = executions.filter(e => Number(e.orderId) === Number(o.id));
+      const cut  = execs.filter(e=>e.process==='Cutting').reduce((s,e)=>s+(e.good||0),0);
+      const forg = execs.filter(e=>e.process==='Forging').reduce((s,e)=>s+(e.good||0),0);
+      const mach = execs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+      const disp = execs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      const rej  = execs.reduce((s,e)=>s+(e.rejected||0),0);
+      // WIP at each stage = produced at that stage minus consumed by next
+      const cutStock  = Math.max(0, cut  - forg);
+      const forgStock = Math.max(0, forg - mach);
+      const machStock = Math.max(0, mach - disp);
+      const pending   = Math.max(0, (o.schedQty||0) - disp);
+      const pct = o.schedQty>0?Math.min(100,Math.round(disp/o.schedQty*100)):0;
+
+      return `<tr style="border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+        <td style="padding:10px 14px;">
+          <div style="font-weight:700;font-size:13px;">${o.compName||'—'}</div>
+          <div style="font-size:11px;color:#64748b;">${o.compNo||''} | ${o.ordNo||''}</div>
+        </td>
+        <td style="padding:8px;text-align:center;font-weight:700;">${(o.schedQty||0).toLocaleString('en-IN')}</td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#7c3aed;">${cutStock.toLocaleString('en-IN')}</div>
+          <div style="font-size:10px;color:#94a3b8;">of ${cut} cut</div>
+        </td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#ea580c;">${forgStock.toLocaleString('en-IN')}</div>
+          <div style="font-size:10px;color:#94a3b8;">of ${forg} forged</div>
+        </td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#16a34a;">${machStock.toLocaleString('en-IN')}</div>
+          <div style="font-size:10px;color:#94a3b8;">of ${mach} machined</div>
+        </td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#1d4ed8;">${disp.toLocaleString('en-IN')}</div>
+        </td>
+        ${rej>0?`<td style="padding:8px;text-align:center;"><div style="font-weight:700;color:#dc2626;">${rej}</div></td>`:'<td style="padding:8px;text-align:center;color:#94a3b8;">—</td>'}
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;font-size:13px;color:${pending>0?'#e85d14':'#16a34a'};">${pending.toLocaleString('en-IN')}</div>
+          <div style="background:#f1f5f9;border-radius:99px;height:5px;margin:3px auto;width:60px;overflow:hidden;">
+            <div style="background:${pct>=100?'#16a34a':'#e85d14'};width:${pct}%;height:100%;"></div>
+          </div>
+          <div style="font-size:10px;color:#64748b;">${pct}%</div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    const totalCutStock  = custOrders.reduce((s,o)=>{
+      const execs=executions.filter(e=>Number(e.orderId)===Number(o.id));
+      const cut=execs.filter(e=>e.process==='Cutting').reduce((s,e)=>s+(e.good||0),0);
+      const forg=execs.filter(e=>e.process==='Forging').reduce((s,e)=>s+(e.good||0),0);
+      return s+Math.max(0,cut-forg);
+    },0);
+    const totalMachStock = custOrders.reduce((s,o)=>{
+      const execs=executions.filter(e=>Number(e.orderId)===Number(o.id));
+      const mach=execs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+      const disp=execs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      return s+Math.max(0,mach-disp);
+    },0);
+
+    return `<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+      <div style="background:#1e293b;color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
+           onclick="var b=this.nextElementSibling;b.style.display=b.style.display==='none'?'':' none';this.querySelector('.arr').textContent=b.style.display==='none'?'▶':'▼'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="arr">▼</span>
+          <span style="font-size:18px;">🏢</span>
+          <b style="font-size:15px;">${cust}</b>
+          <span style="font-size:12px;color:#94a3b8;">${custOrders.length} component(s)</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <span style="font-size:12px;">✂ <b>${totalCutStock}</b> in cut</span>
+          <span style="font-size:12px;">⚙ <b>${totalMachStock}</b> in mach</span>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+              <th style="padding:9px 14px;text-align:left;font-size:11px;color:#64748b;">Component</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Ordered</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#7c3aed;">✂ Cut Stock</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#ea580c;">🔨 Forge Stock</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#16a34a;">⚙ Mach Stock</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#1d4ed8;">🚚 Dispatched</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#dc2626;">❌ Rejected</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#e85d14;">⏳ Pending</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function openExecForOrder(orderId) {
+  openModal('modal-exec');
+  await populateOrderSelect('ex-order');
+  setTimeout(async () => {
+    const el = document.getElementById('ex-order');
+    if(el) el.value = orderId;
+    await autoFillExec();
+    if(typeof loadMissionsForExec === 'function') await loadMissionsForExec();
+    if(typeof updateExLossFields === 'function') updateExLossFields();
+    toast('Order loaded — select process and enter quantities!','success');
+  }, 400);
+}
+
+
+
+// ══════════════════════════════════════
+// EXECUTION PAGE — DATE SELECTOR
+// ══════════════════════════════════════
+function getExecViewDate() {
+  const el = document.getElementById('exec-view-date');
+  if(el && el.value) return el.value;
+  return today();
+}
+
+function formatDateNice(dateStr) {
+  if(!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+}
+
+function setExecDateToday() {
+  const el = document.getElementById('exec-view-date');
+  if(el) el.value = today();
+  onExecDateChange();
+}
+
+function execDateShift(days) {
+  const el = document.getElementById('exec-view-date');
+  if(!el) return;
+  const cur = el.value ? new Date(el.value + 'T00:00:00') : new Date();
+  cur.setDate(cur.getDate() + days);
+  el.value = cur.toISOString().slice(0,10);
+  onExecDateChange();
+}
+
+async function onExecDateChange() {
+  const label = document.getElementById('exec-date-label');
+  const viewDate = getExecViewDate();
+  if(label) {
+    const isToday = viewDate === today();
+    label.textContent = isToday ? '✅ Showing today\'s plan' : '📌 Showing plan for ' + formatDateNice(viewDate);
+    label.style.color = isToday ? '#16a34a' : '#e85d14';
+  }
+  await loadExecMissionsPanel(currentExecTab);
+}
+
+async function switchExecTab(tab) {
+  currentExecTab = tab;
+  // Update tab buttons
+  document.querySelectorAll('.exec-tab-btn').forEach(b => {
+    b.style.fontWeight = '600';
+    b.style.opacity = '0.7';
+  });
+  const activeBtn = document.getElementById('etab-' + tab);
+  if(activeBtn) { activeBtn.style.opacity = '1'; activeBtn.style.fontWeight = '800'; }
+  
+  const label = document.getElementById('exec-tab-label');
+  if(label) label.textContent = tab === 'all' ? '' : '— ' + tab;
+  
+  await loadExecCompanyView(tab);
+  await loadExecMissionsPanel(tab);
+  await loadExecOrderProgress(tab);
+  await loadExecutions();
+}
+
+
+
+// ── Company-wise WIP View ──
+async function loadWipCompanyView() {
+  const panel = document.getElementById('wip-company-view');
+  if(!panel) return;
+
+  const orders     = await db.orders.toArray();
+  const executions = await db.executions.toArray();
+
+  if(!orders.length) {
+    panel.innerHTML = '<div class="empty-state"><div class="icon">📊</div><p>No orders found</p></div>';
+    return;
+  }
+
+  // Group by company
+  const companyMap = {};
+  orders.forEach(o => {
+    const c = o.companyName || 'Unknown';
+    if(!companyMap[c]) companyMap[c] = [];
+    companyMap[c].push(o);
+  });
+
+  panel.innerHTML = Object.entries(companyMap).map(([cust, custOrders], idx) => {
+    const rows = custOrders.map(o => {
+      const execs = executions.filter(e => Number(e.orderId) === Number(o.id));
+      const cut  = execs.filter(e=>e.process==='Cutting').reduce((s,e)=>s+(e.good||0),0);
+      const forg = execs.filter(e=>e.process==='Forging').reduce((s,e)=>s+(e.good||0),0);
+      const mach = execs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+      const disp = execs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      const rej  = execs.reduce((s,e)=>s+(e.rejected||0),0);
+      // WIP at each stage = produced at that stage minus consumed by next
+      const cutStock  = Math.max(0, cut  - forg);
+      const forgStock = Math.max(0, forg - mach);
+      const machStock = Math.max(0, mach - disp);
+      const pending   = Math.max(0, (o.schedQty||0) - disp);
+      const pct = o.schedQty>0?Math.min(100,Math.round(disp/o.schedQty*100)):0;
+
+      return `<tr style="border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+        <td style="padding:10px 14px;">
+          <div style="font-weight:700;font-size:13px;">${o.compName||'—'}</div>
+          <div style="font-size:11px;color:#64748b;">${o.compNo||''} | ${o.ordNo||''}</div>
+        </td>
+        <td style="padding:8px;text-align:center;font-weight:700;">${(o.schedQty||0).toLocaleString('en-IN')}</td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#7c3aed;">${cutStock.toLocaleString('en-IN')}</div>
+          <div style="font-size:10px;color:#94a3b8;">of ${cut} cut</div>
+        </td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#ea580c;">${forgStock.toLocaleString('en-IN')}</div>
+          <div style="font-size:10px;color:#94a3b8;">of ${forg} forged</div>
+        </td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#16a34a;">${machStock.toLocaleString('en-IN')}</div>
+          <div style="font-size:10px;color:#94a3b8;">of ${mach} machined</div>
+        </td>
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;color:#1d4ed8;">${disp.toLocaleString('en-IN')}</div>
+        </td>
+        ${rej>0?`<td style="padding:8px;text-align:center;"><div style="font-weight:700;color:#dc2626;">${rej}</div></td>`:'<td style="padding:8px;text-align:center;color:#94a3b8;">—</td>'}
+        <td style="padding:8px;text-align:center;">
+          <div style="font-weight:700;font-size:13px;color:${pending>0?'#e85d14':'#16a34a'};">${pending.toLocaleString('en-IN')}</div>
+          <div style="background:#f1f5f9;border-radius:99px;height:5px;margin:3px auto;width:60px;overflow:hidden;">
+            <div style="background:${pct>=100?'#16a34a':'#e85d14'};width:${pct}%;height:100%;"></div>
+          </div>
+          <div style="font-size:10px;color:#64748b;">${pct}%</div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    const totalCutStock  = custOrders.reduce((s,o)=>{
+      const execs=executions.filter(e=>Number(e.orderId)===Number(o.id));
+      const cut=execs.filter(e=>e.process==='Cutting').reduce((s,e)=>s+(e.good||0),0);
+      const forg=execs.filter(e=>e.process==='Forging').reduce((s,e)=>s+(e.good||0),0);
+      return s+Math.max(0,cut-forg);
+    },0);
+    const totalMachStock = custOrders.reduce((s,o)=>{
+      const execs=executions.filter(e=>Number(e.orderId)===Number(o.id));
+      const mach=execs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+      const disp=execs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+      return s+Math.max(0,mach-disp);
+    },0);
+
+    return `<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+      <div style="background:#1e293b;color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
+           onclick="var b=this.nextElementSibling;b.style.display=b.style.display==='none'?'':' none';this.querySelector('.arr').textContent=b.style.display==='none'?'▶':'▼'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="arr">▼</span>
+          <span style="font-size:18px;">🏢</span>
+          <b style="font-size:15px;">${cust}</b>
+          <span style="font-size:12px;color:#94a3b8;">${custOrders.length} component(s)</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <span style="font-size:12px;">✂ <b>${totalCutStock}</b> in cut</span>
+          <span style="font-size:12px;">⚙ <b>${totalMachStock}</b> in mach</span>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+              <th style="padding:9px 14px;text-align:left;font-size:11px;color:#64748b;">Component</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#64748b;">Ordered</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#7c3aed;">✂ Cut Stock</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#ea580c;">🔨 Forge Stock</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#16a34a;">⚙ Mach Stock</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#1d4ed8;">🚚 Dispatched</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#dc2626;">❌ Rejected</th>
+              <th style="padding:9px 8px;text-align:center;font-size:11px;color:#e85d14;">⏳ Pending</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function openExecForOrder(orderId) {
+  openModal('modal-exec');
+  await populateOrderSelect('ex-order');
+  setTimeout(async () => {
+    document.getElementById('ex-order').value = orderId;
+    await autoFillExec();
+    await loadMissionsForExec();
+    updateExLossFields();
+    toast('Order loaded — select process and enter quantities!','success');
+  }, 300);
+}
+
+async function loadExecMissionsPanel(tab) {
+  const panel = document.getElementById('exec-missions-list');
+  if(!panel) return;
+  
+  const viewDate = getExecViewDate();
+  const missions = await db.missions.toArray();
+  const orders = await db.orders.toArray();
+  const executions = await db.executions.toArray();
+  
+  let filtered = missions.filter(m => m.date === viewDate);
+  if(tab !== 'all') filtered = filtered.filter(m => m.process === tab);
+
+  const dateLabel = document.getElementById('exec-date-display');
+  if(dateLabel) {
+    const isToday = viewDate === today();
+    dateLabel.textContent = isToday ? '(Today)' : '(' + formatDateNice(viewDate) + ')';
+  }
+  
+  if(!filtered.length) {
+    panel.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>No missions planned for ' + (viewDate===today()?'today':formatDateNice(viewDate)) + ' in this process</p></div>';
+    return;
+  }
+  
+  const colors = {Cutting:'#7c3aed',Forging:'#e85d14',Machining:'#16a34a',Dispatch:'#1d4ed8'};
+  const icons  = {Cutting:'✂️',Forging:'🔨',Machining:'⚙️',Dispatch:'🚚'};
+  
+  panel.innerHTML = filtered.map(m => {
+    const order = orders.find(o => Number(o.id) === Number(m.orderId));
+    const execs = executions.filter(e => Number(e.orderId) === Number(m.orderId) && e.process === m.process);
+    const doneQty = execs.reduce((s,e) => s+(e.good||0), 0);
+    const pct = m.planQty > 0 ? Math.min(100, Math.round(doneQty/m.planQty*100)) : 0;
+    const col = colors[m.process] || '#64748b';
+    const statusCol = m.status==='Completed'?'#16a34a':m.status==='In Progress'?'#e85d14':'#64748b';
+    
+    return `<div style="border:1px solid #e2e8f0;border-left:4px solid ${col};border-radius:8px;padding:14px;margin-bottom:10px;background:#fff;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span style="font-size:18px;">${icons[m.process]||'🔧'}</span>
+          <b style="font-size:14px;color:#1e293b;margin-left:6px;">${m.compName||''}</b>
+          <span style="font-size:12px;color:#64748b;margin-left:8px;">${m.compNo||''}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="background:${statusCol}20;color:${statusCol};padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;">${m.status||'Scheduled'}</span>
+          <button onclick="openExecFromMission(${m.id})" style="background:${col};color:#fff;border:none;padding:6px 14px;border-radius:5px;cursor:pointer;font-weight:700;font-size:12px;font-family:inherit;">▶ Execute</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;">
+        <div style="font-size:12px;color:#64748b;">📦 Order: <b>${m.orderNo||''}</b></div>
+        <div style="font-size:12px;color:#64748b;">🏭 Machine: <b>${m.machineName||'—'}</b></div>
+        <div style="font-size:12px;color:#64748b;">👤 Operator: <b>${m.operator||'—'}</b></div>
+        <div style="font-size:12px;color:#64748b;">🕐 Time: <b>${m.startTime||''}–${m.endTime||''}</b></div>
+      </div>
+      <div style="margin-top:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-bottom:4px;">
+          <span>Progress: <b>${doneQty}</b> / ${m.planQty} pcs</span>
+          <span><b>${pct}%</b></span>
+        </div>
+        <div style="background:#f1f5f9;border-radius:99px;height:8px;overflow:hidden;">
+          <div style="background:${col};height:100%;width:${pct}%;border-radius:99px;transition:width 0.5s;"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function loadExecOrderProgress(tab) {
+  const panel = document.getElementById('exec-progress-list');
+  if(!panel) return;
+  
+  const orders = await db.orders.toArray();
+  const executions = await db.executions.toArray();
+  
+  const activeOrders = orders.filter(o => o.status !== 'Completed');
+  if(!activeOrders.length) {
+    panel.innerHTML = '<div class="empty-state"><div class="icon">✅</div><p>All orders completed!</p></div>';
+    return;
+  }
+
+  panel.innerHTML = activeOrders.map(o => {
+    const execs = executions.filter(e => Number(e.orderId) === Number(o.id));
+    const cut  = execs.filter(e=>e.process==='Cutting').reduce((s,e)=>s+(e.good||0),0);
+    const forg = execs.filter(e=>e.process==='Forging').reduce((s,e)=>s+(e.good||0),0);
+    const mach = execs.filter(e=>e.process==='Machining').reduce((s,e)=>s+(e.good||0),0);
+    const disp = execs.filter(e=>e.process==='Dispatch').reduce((s,e)=>s+(e.good||0),0);
+    const rej  = execs.reduce((s,e)=>s+(e.rejected||0),0);
+    const pending = Math.max(0,(o.schedQty||0)-disp);
+    const pct = o.schedQty > 0 ? Math.min(100,Math.round(disp/o.schedQty*100)) : 0;
+    
+    return `<div style="border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:10px;background:#fafafa;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <b style="font-size:14px;color:#1e293b;">${o.companyName||'—'}</b>
+          <span style="font-size:12px;color:#64748b;margin-left:8px;">${o.compName||''} | ${o.ordNo||''}</span>
+        </div>
+        <span style="background:${pending>0?'#fff7ed':'#f0fdf4'};color:${pending>0?'#e85d14':'#16a34a'};padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;">
+          ${pending>0?'⏳ Pending: '+pending+' pcs':'✅ Completed'}
+        </span>
+      </div>
+      <!-- Progress bar -->
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-bottom:4px;">
+          <span>Dispatched: <b>${disp}</b> / ${o.schedQty} pcs</span>
+          <span><b>${pct}%</b> complete</span>
+        </div>
+        <div style="background:#f1f5f9;border-radius:99px;height:10px;overflow:hidden;">
+          <div style="background:linear-gradient(90deg,#16a34a,#22c55e);height:100%;width:${pct}%;border-radius:99px;"></div>
+        </div>
+      </div>
+      <!-- Stage pills -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:#f5f3ff;color:#7c3aed;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;">✂ Cut: ${cut}</span>
+        <span style="background:#fff5f0;color:#e85d14;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;">🔨 Forged: ${forg}</span>
+        <span style="background:#f0fdf4;color:#16a34a;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;">⚙ Machined: ${mach}</span>
+        <span style="background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;">🚚 Dispatched: ${disp}</span>
+        ${rej>0?`<span style="background:#fef2f2;color:#dc2626;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;">❌ Rejected: ${rej}</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Open execution modal pre-filled from mission
+async function openExecFromMission(missionId) {
+  openModal('modal-exec');
+  await populateOrderSelect('ex-order');
+  const m = await db.missions.get(missionId);
+  if(!m) return;
+  setTimeout(async () => {
+    document.getElementById('ex-order').value = m.orderId;
+    await autoFillExec();
+    const procEl = document.getElementById('ex-process');
+    if(procEl) { procEl.value = m.process; updateExLossFields(); }
+    const planEl = document.getElementById('ex-planned');
+    if(planEl) planEl.value = m.planQty;
+    if(m.machineId) {
+      const machEl = document.getElementById('ex-machine');
+      if(machEl) machEl.value = m.machineId;
+    }
+    const opEl = document.getElementById('ex-operator');
+    if(opEl && m.operator) opEl.value = m.operator;
+    // Store mission id
+    const midEl = document.getElementById('ex-mission');
+    if(midEl) midEl.value = missionId;
+    toast('Mission loaded — enter produced qty and save!','success');
+  }, 300);
+}
+
+function filterExecTable(query) {
+  filterTable('tbl-exec', query);
+}
+
+// Override loadExecutions to use new table format
+const _origLoadExecutions = typeof loadExecutions === 'function' ? loadExecutions : null;
+
+
+
+// Navigate to Orders page and highlight/filter a specific order or company
+function goToOrder(orderId, companyName) {
+  goPage('orders');
+  setTimeout(() => {
+    // Set company filter
+    const cf = document.getElementById('order-company-filter');
+    if(cf && companyName) {
+      cf.value = companyName;
+      filterOrdersView('');
+    }
+    // Highlight the specific order row after render
+    if(orderId) {
+      setTimeout(() => {
+        const rows = document.querySelectorAll('#orders-company-view tr');
+        rows.forEach(row => {
+          if(row.textContent.includes('ORD-') || row.querySelector('b')) {
+            row.style.transition = 'background 0.3s';
+          }
+        });
+        // Flash highlight the order
+        const allText = document.querySelectorAll('#orders-company-view td b');
+        allText.forEach(el => {
+          if(el.closest('tr')) {
+            const tr = el.closest('tr');
+            if(tr.innerHTML.includes('ord_'+orderId) || tr.getAttribute('data-id')==orderId) {
+              tr.style.background = '#fef9c3';
+              tr.scrollIntoView({behavior:'smooth', block:'center'});
+              setTimeout(()=>tr.style.background='', 2000);
+            }
+          }
+        });
+      }, 400);
+    }
+  }, 300);
+}
+
+function goToCompanyOrders(companyName) {
+  goPage('orders');
+  setTimeout(() => {
+    const cf = document.getElementById('order-company-filter');
+    if(cf) {
+      cf.value = companyName;
+      filterOrdersView('');
+    }
+    toast('Showing orders for ' + companyName, 'success');
+  }, 300);
+}
+
+// Go to EXACT order — highlight and scroll to it
+function goToSpecificOrder(orderId, companyName) {
+  goPage('orders');
+  setTimeout(() => {
+    // 1. Clear all filters to show everything
+    const cf = document.getElementById('order-company-filter');
+    const sf = document.getElementById('order-status-filter');
+    const sq = document.getElementById('order-search');
+    if(cf) cf.value = companyName || '';
+    if(sf) sf.value = '';
+    if(sq) sq.value = '';
+    filterOrdersView('');
+
+    // 2. After render, find and highlight the exact order
+    setTimeout(() => {
+      // Find the order row by orderId stored in button onclick
+      const allBtns = document.querySelectorAll('#orders-company-view button');
+      let targetRow = null;
+      allBtns.forEach(btn => {
+        if(btn.getAttribute('onclick') && btn.getAttribute('onclick').includes('editOrder('+orderId+')')) {
+          targetRow = btn.closest('tr');
+        }
+      });
+
+      if(targetRow) {
+        // Scroll to it
+        targetRow.scrollIntoView({behavior:'smooth', block:'center'});
+        // Flash yellow highlight
+        targetRow.style.transition = 'background 0.3s';
+        targetRow.style.background = '#fef08a';
+        setTimeout(() => {
+          targetRow.style.background = '#fff7ed';
+          setTimeout(() => {
+            targetRow.style.background = '';
+          }, 1500);
+        }, 800);
+      }
+    }, 500);
+  }, 300);
+}
+
 window.addEventListener('load', () => {
   const d = new Date();
   document.getElementById('headerDate').textContent = d.toLocaleDateString('en-IN');
@@ -7516,10 +8894,25 @@ window.addEventListener('load', () => {
   if(el) el.value = mon.toISOString().slice(0,10);
 
   setTimeout(async () => {
-    patchDB();        // patch DB first
-    startListeners(); // start real-time listeners
-    await fullPull(); // load latest cloud data
+    patchDB();
+    startListeners();
+    await fullPull();
   }, 600);
+
+  // When execution page is opened, load missions panel
+  const origGoPage = window.goPage;
+  if(typeof origGoPage === 'function') {
+    window.goPage = function(id) {
+      origGoPage(id);
+      if(id === 'execution') {
+        setTimeout(() => {
+          const dEl = document.getElementById('exec-view-date');
+          if(dEl && !dEl.value) dEl.value = today();
+          switchExecTab('all');
+        }, 300);
+      }
+    };
+  }
 });
 </script>
 <div style="background:#fff;color:#555;text-align:center;padding:10px;font-size:11px;border-top:2px solid #e85d14;box-shadow:0 -2px 8px rgba(0,0,0,0.05);">
