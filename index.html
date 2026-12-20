@@ -347,6 +347,139 @@ tbody tr:last-child td{border-bottom:none;}
 #lock-err{color:#f87171;font-size:13px;font-weight:600;min-height:20px;}
 #lock-screen.shake #lock-box{animation:shk 0.4s;}
 @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+#lock-screen{overflow:auto;}
+#lock-box{max-width:460px;}
+.portal-cards{display:grid;gap:14px;margin:6px 0 4px;}
+.pcard{background:#0f172a;border:2px solid #334155;border-radius:12px;padding:18px 16px;color:#f1f5f9;cursor:pointer;text-align:left;font-family:inherit;display:flex;gap:14px;align-items:center;transition:all .15s;}
+.pcard:hover{border-color:#e85d14;transform:translateY(-2px);}
+.pcard .pi{font-size:34px;}
+.pcard .pt{font-weight:700;font-size:16px;}
+.pcard .ps{font-size:12px;color:#94a3b8;margin-top:2px;}
+.pback{background:none;border:none;color:#94a3b8;cursor:pointer;font-size:13px;margin-top:6px;font-family:inherit;}
+.pback:hover{color:#e85d14;}
+#calc-app{position:fixed;inset:0;z-index:99990;background:#f1f5f9;overflow:auto;display:none;color:#0f172a;font-family:'DM Sans',system-ui,sans-serif;}
+#calc-app *{box-sizing:border-box;}
+.mw-top{background:#0f172a;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #e85d14;position:sticky;top:0;z-index:2;flex-wrap:wrap;}
+.mw-top h1{font-size:17px;margin:0;flex:1;font-weight:700;}
+.mw-top button,.mw-btn{background:#e85d14;color:#fff;border:none;border-radius:6px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px;font-family:inherit;}
+.mw-btn.sec{background:#fff;color:#0f172a;border:1px solid #cbd5e1;}
+.mw-wrap{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:800px){.mw-wrap{grid-template-columns:1fr;}}
+.mw-card{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;}
+.mw-card h2{margin:0 0 12px;font-size:15px;}
+.mw-card label{display:block;font-size:12px;font-weight:600;color:#475569;margin:10px 0 4px;}
+.mw-card input,.mw-card select{width:100%;min-height:42px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;font-family:inherit;background:#fff;color:#0f172a;}
+.mw-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mw-res{background:#0f172a;color:#fff;border-radius:10px;padding:14px;margin-top:14px;}
+.mw-res .big{font-size:30px;font-weight:800;color:#fbbf24;}
+.mw-res .sm{font-size:13px;color:#cbd5e1;margin-top:4px;line-height:1.6;}
+.mw-bad{color:#b91c1c;font-size:13px;font-weight:600;margin-top:8px;}
+.mw-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.mw-tbl th,.mw-tbl td{padding:7px 6px;border-bottom:1px solid #e2e8f0;text-align:left;}
+.mw-tbl th{background:#f1f5f9;}
+.mw-tbl td.n,.mw-tbl th.n{text-align:right;white-space:nowrap;}
+.mw-toggle{display:flex;gap:6px;margin-bottom:6px;}
+.mw-toggle button{flex:1;padding:9px;border:1px solid #cbd5e1;background:#fff;border-radius:6px;font-weight:600;cursor:pointer;font-family:inherit;}
+.mw-toggle button.on{background:#e85d14;color:#fff;border-color:#e85d14;}
+
+/* ===== PORTAL ANIMATIONS ===== */
+#lock-screen{background:linear-gradient(135deg,#0f172a,#1e293b,#2a1a12,#0f172a);background-size:300% 300%;animation:bgflow 14s ease infinite;}
+@keyframes bgflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#lock-screen::before,#lock-screen::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.25;pointer-events:none;}
+#lock-screen::before{width:320px;height:320px;background:#e85d14;top:-80px;left:-80px;animation:float1 9s ease-in-out infinite;}
+#lock-screen::after{width:280px;height:280px;background:#0369a1;bottom:-80px;right:-60px;animation:float1 11s ease-in-out infinite reverse;}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+#lock-box{position:relative;z-index:1;animation:boxIn .7s cubic-bezier(.2,.9,.3,1.2) both;}
+@keyframes boxIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+#lock-box .ll{animation:fadeUp .6s .15s both;}
+#lock-box .ls{animation:fadeUp .6s .25s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pcard{opacity:0;animation:cardIn .6s cubic-bezier(.2,.9,.3,1.1) forwards;position:relative;overflow:hidden;}
+.pcard:nth-child(1){animation-delay:.35s}.pcard:nth-child(2){animation-delay:.5s}
+@keyframes cardIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.pcard::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg);transition:left .6s;}
+.pcard:hover::after{left:130%;}
+.pcard:hover{box-shadow:0 10px 28px rgba(232,93,20,.28);}
+.pcard:active{transform:scale(.97);}
+.pcard .pi{display:inline-block;transition:transform .3s;animation:bob 3s ease-in-out infinite;}
+.pcard:hover .pi{transform:scale(1.2) rotate(-8deg);}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+#portal-pick.anim-in,#portal-pad.anim-in{animation:slideIn .4s ease both;}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+#portal-pick.anim-back{animation:slideBack .4s ease both;}
+@keyframes slideBack{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.pd{transition:all .2s cubic-bezier(.3,1.6,.5,1);}
+.pd.on{transform:scale(1.35);box-shadow:0 0 12px rgba(232,93,20,.8);}
+.pb{position:relative;overflow:hidden;}
+.pb:active{background:#e85d14;box-shadow:0 0 16px rgba(232,93,20,.7);}
+#lock-err{transition:opacity .2s;}
+#lock-screen.unlock{animation:unlock .55s ease forwards;}
+@keyframes unlock{to{opacity:0;transform:scale(1.15);filter:blur(6px);}}
+#calc-app.show,body.tew-in .header{animation:appIn .6s ease both;}
+@keyframes appIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mw-card{animation:fadeUp .5s both;}
+.mw-wrap>*:nth-child(2) .mw-card:first-child{animation-delay:.12s}
+.mw-res .big{transition:transform .25s;}
+.mw-res .big.pop{animation:pop .35s ease;}
+@keyframes pop{0%{transform:scale(.92);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.mw-btn{transition:transform .15s,box-shadow .15s,background .15s;}
+.mw-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.18);}
+.mw-btn:active{transform:scale(.96);}
+.mw-toggle button{transition:all .2s;}
+#mw-list tr{animation:rowIn .35s ease both;}
+@keyframes rowIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.mw-card input:focus,.mw-card select:focus{outline:none;border-color:#e85d14;box-shadow:0 0 0 3px rgba(232,93,20,.2);transition:box-shadow .2s;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+
+/* ===== CALCULATOR APP FORMAT ===== */
+#calc-app{background:#eef2f7;padding-bottom:70px;}
+.mw-top{padding:10px 14px;}
+.mw-logo{width:38px;height:38px;border-radius:10px;background:#e85d14;display:flex;align-items:center;justify-content:center;font-size:20px;animation:bob 3s ease-in-out infinite;}
+.mw-top h1{display:flex;flex-direction:column;line-height:1.2;} .mw-top h1 small{font-size:11px;font-weight:500;color:#94a3b8;}
+.mw-tilebar{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 4px;max-width:1100px;margin:auto;scrollbar-width:none;}
+.mw-tilebar::-webkit-scrollbar{display:none;}
+.mw-tile{flex:0 0 auto;width:84px;background:#fff;border:2px solid #dbe3ee;border-radius:14px;padding:8px 4px 6px;text-align:center;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700;color:#334155;transition:all .25s cubic-bezier(.3,1.5,.5,1);animation:cardIn .5s both;}
+.mw-tile svg{width:44px;height:44px;display:block;margin:0 auto 4px;}
+.mw-tile svg *{fill:#cbd5e1;stroke:#64748b;stroke-width:2;transition:all .25s;}
+.mw-tile:hover{transform:translateY(-4px);border-color:#e85d14;}
+.mw-tile.on{background:#0f172a;color:#fff;border-color:#e85d14;transform:translateY(-4px) scale(1.06);box-shadow:0 8px 20px rgba(232,93,20,.35);}
+.mw-tile.on svg *{fill:#e85d14;stroke:#fbbf24;}
+.mw-wrap{grid-template-columns:1.05fr 1fr;align-items:start;}
+.mw-in{grid-column:1;grid-row:1/3;} .mw-out{grid-column:2;grid-row:1;} .mw-lst{grid-column:2;grid-row:2;}
+.mw-dims{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;}
+.mw-dims>div{animation:fadeUp .35s both;}
+.mw-draw{background:linear-gradient(160deg,#0b1d4a,#1b3cae);border-radius:12px;padding:6px;margin-bottom:12px;position:relative;overflow:hidden;}
+.mw-draw::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:20px 20px;animation:grid 6s linear infinite;}
+@keyframes grid{to{background-position:20px 20px}}
+.mw-draw svg{width:100%;height:210px;display:block;position:relative;}
+.dr .sh{stroke:#fbbf24;stroke-width:2.5;fill:rgba(251,191,36,.18);stroke-linejoin:round;}
+.dr.anim .sh{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease forwards,fillIn .6s .8s both;}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillIn{from{fill-opacity:0}}
+.dr .dm{stroke:#93c5fd;stroke-width:1.2;fill:none;}
+.dr text{fill:#e0ecff;font:600 12px 'DM Sans',sans-serif;}
+.dr .lbl{animation:fadeUp .5s .5s both;}
+.dr .spin{transform-origin:130px 90px;animation:rot 12s linear infinite;fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.5;stroke-dasharray:4 6;}
+@keyframes rot{to{transform:rotate(360deg)}}
+.dr .glow{animation:glow 2.4s ease-in-out infinite;}
+@keyframes glow{50%{filter:drop-shadow(0 0 7px #fbbf24)}}
+.dr .bar{fill:#64748b;stroke:#cbd5e1;stroke-width:1.5;}
+.dr .cube{animation:cubeSpin 6s ease-in-out infinite;transform-origin:130px 90px;}
+@keyframes cubeSpin{50%{transform:rotateY(0) scale(1.08) rotate(6deg)}}
+.mw-tabs{display:none;position:fixed;left:0;right:0;bottom:0;background:#0f172a;border-top:2px solid #e85d14;z-index:5;}
+.mw-tabs button{flex:1;background:none;border:none;color:#94a3b8;padding:9px 0;font-weight:700;font-size:12px;font-family:inherit;cursor:pointer;transition:color .2s;}
+.mw-tabs button span{display:block;font-size:20px;transition:transform .25s;}
+.mw-tabs button.on{color:#fbbf24;} .mw-tabs button.on span{transform:translateY(-3px) scale(1.2);}
+.mw-tabs b{background:#e85d14;color:#fff;border-radius:99px;padding:0 6px;font-size:11px;}
+@media(max-width:800px){
+ .mw-wrap{grid-template-columns:1fr;} .mw-in,.mw-out,.mw-lst{grid-column:1;grid-row:auto;}
+ .mw-tabs{display:flex;}
+ #calc-app[data-tab=calc] .mw-lst{display:none;}
+ #calc-app[data-tab=list] .mw-in,#calc-app[data-tab=list] .mw-out{display:none;}
+ .mw-out{order:-1;}
+ .mw-draw svg{height:170px;}
+}
 </style>
 </head>
 <body>
@@ -357,29 +490,70 @@ tbody tr:last-child td{border-bottom:none;}
 <div id="lock-screen">
   <div id="lock-box">
     <div class="ll">Thirumala Engineering Works</div>
-    <div class="ls">Production Management System</div>
-    <div style="font-size:48px;margin-bottom:16px;">🔒</div>
-    <h2>Enter Passcode</h2>
-    <div id="pin-dots">
-      <div class="pd" id="d0"></div><div class="pd" id="d1"></div>
-      <div class="pd" id="d2"></div><div class="pd" id="d3"></div>
+    <div class="ls">Select an application</div>
+    <div id="portal-pick">
+      <div class="portal-cards">
+        <button class="pcard" onclick="pickApp('tew')"><span class="pi">🏭</span><span><div class="pt">TEW Production Management System</div><div class="ps">Orders, execution, stock, reports</div></span></button>
+        <button class="pcard" onclick="pickApp('calc')"><span class="pi">⚖️</span><span><div class="pt">Material Weight Calculator</div><div class="ps">Bar, pipe, plate, billet weight &amp; cut length</div></span></button>
+      </div>
     </div>
-    <div id="pin-grid">
-      <button class="pb" onclick="pp('1')">1</button>
-      <button class="pb" onclick="pp('2')">2</button>
-      <button class="pb" onclick="pp('3')">3</button>
-      <button class="pb" onclick="pp('4')">4</button>
-      <button class="pb" onclick="pp('5')">5</button>
-      <button class="pb" onclick="pp('6')">6</button>
-      <button class="pb" onclick="pp('7')">7</button>
-      <button class="pb" onclick="pp('8')">8</button>
-      <button class="pb" onclick="pp('9')">9</button>
-      <button class="pb" onclick="pp('c')" style="font-size:13px;">CLR</button>
-      <button class="pb" onclick="pp('0')">0</button>
-      <button class="pb" onclick="pp('d')" style="font-size:18px;">⌫</button>
+    <div id="portal-pad" style="display:none;">
+      <div style="font-size:42px;margin-bottom:8px;">🔒</div>
+      <h2 id="pad-title">Enter Passcode</h2>
+      <div id="pin-dots">
+        <div class="pd" id="d0"></div><div class="pd" id="d1"></div>
+        <div class="pd" id="d2"></div><div class="pd" id="d3"></div>
+      </div>
+      <div id="pin-grid">
+        <button class="pb" onclick="pp('1')">1</button><button class="pb" onclick="pp('2')">2</button><button class="pb" onclick="pp('3')">3</button>
+        <button class="pb" onclick="pp('4')">4</button><button class="pb" onclick="pp('5')">5</button><button class="pb" onclick="pp('6')">6</button>
+        <button class="pb" onclick="pp('7')">7</button><button class="pb" onclick="pp('8')">8</button><button class="pb" onclick="pp('9')">9</button>
+        <button class="pb" onclick="pp('c')" style="font-size:13px;">CLR</button>
+        <button class="pb" onclick="pp('0')">0</button>
+        <button class="pb" onclick="pp('d')" style="font-size:18px;">⌫</button>
+      </div>
+      <div id="lock-err"></div>
+      <button class="pback" onclick="backToPick()">← Back</button>
     </div>
-    <div id="lock-err"></div>
   </div>
+</div>
+
+<div id="calc-app" data-tab="calc">
+  <div class="mw-top"><div class="mw-logo">⚖️</div><h1>Weight Calculator<small>Thirumala Engineering Works</small></h1>
+    <button onclick="lockAll()">🔒 Lock</button></div>
+  <div class="mw-tilebar" id="mw-tiles"></div>
+  <div class="mw-wrap">
+    <div class="mw-card mw-in" id="mw-p-in">
+      <h2>Input</h2>
+      <div class="mw-toggle"><button id="mw-m1" class="on" onclick="mwMode('w')">⚖ Find weight</button><button id="mw-m2" onclick="mwMode('l')">📏 Find cut length</button></div>
+      <select id="mw-shape" style="display:none" onchange="mwShapeChg(true)"></select>
+      <label>Material / Grade</label><select id="mw-mat" onchange="mwMatChg()"></select>
+      <div class="mw-row"><div><label>Density (g/cm³)</label><input id="mw-den" type="number" step="0.01" oninput="mwCalc()"></div>
+      <div><label>Dimension unit</label><select id="mw-unit" onchange="mwCalc()"><option value="1">mm</option><option value="25.4">inch</option></select></div></div>
+      <div id="mw-dims" class="mw-dims"></div>
+      <div id="mw-lenbox"><div class="mw-row"><div><label id="mw-lenlbl">Length of piece</label><input id="mw-len" type="number" step="any" value="100" oninput="mwCalc()"></div>
+      <div><label>Length unit</label><select id="mw-lu" onchange="mwCalc()"><option value="1">mm</option><option value="1000">m</option><option value="304.8">ft</option><option value="25.4">inch</option></select></div></div></div>
+      <div id="mw-wtbox" style="display:none"><label>Required weight per piece (kg)</label><input id="mw-wt" type="number" step="any" value="1" oninput="mwCalc()"></div>
+      <div class="mw-row"><div><label>Quantity (pcs)</label><input id="mw-qty" type="number" min="1" value="1" oninput="mwCalc()"></div>
+      <div><label>Cutting loss / cut (mm)</label><input id="mw-kerf" type="number" step="any" value="2" oninput="mwCalc()"></div></div>
+      <div class="mw-row"><div><label>Stock bar length (mm)</label><input id="mw-bar" type="number" value="3000" oninput="mwCalc()"></div>
+      <div><label>Rate ₹/kg (optional)</label><input id="mw-rate" type="number" step="any" oninput="mwCalc()"></div></div>
+      <div class="mw-bad" id="mw-err"></div>
+    </div>
+    <div class="mw-card mw-out" id="mw-p-out">
+      <div id="mw-draw" class="mw-draw"></div>
+      <div class="mw-res"><div class="big" id="mw-big">—</div><div class="sm" id="mw-sm"></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="mw-btn" style="flex:1" onclick="mwAdd()">＋ Add to list</button></div>
+      <p style="font-size:12px;color:#64748b;margin:10px 0 0">Theoretical weight from nominal size &amp; standard density. Forging flash/scale loss not included.</p>
+    </div>
+    <div class="mw-card mw-lst" id="mw-p-list"><h2>Cutting list</h2>
+      <div style="overflow-x:auto"><table class="mw-tbl"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Wt/pc</th><th class="n">Total kg</th><th></th></tr></thead><tbody id="mw-list"></tbody></table></div>
+      <div id="mw-tot" style="font-weight:700;margin-top:8px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="mw-btn sec" onclick="mwCopy()">📋 Copy for Excel</button><button class="mw-btn sec" onclick="mwClear()">Clear list</button></div>
+      <div id="mw-msg" style="font-size:12px;color:#15803d;margin-top:6px"></div>
+    </div>
+  </div>
+  <div class="mw-tabs"><button id="mwt-calc" class="on" onclick="mwTab('calc')"><span>🧮</span>Calculator</button><button id="mwt-list" onclick="mwTab('list')"><span>📋</span>List <b id="mw-cnt">0</b></button></div>
 </div>
 <div id="cloud-bar">
   <span class="cb-label">🔥 Live Sync</span>
@@ -387,6 +561,7 @@ tbody tr:last-child td{border-bottom:none;}
   <div id="sync-spin"></div>
   <span id="cloud-time"></span>
   <div style="flex:1"></div>
+  <button class="cb-btn2" style="background:#e85d14;color:#fff;" onclick="lockAll()">🔒 Lock / Switch App</button>
   <button class="cb-btn2" style="background:#16a34a;color:#fff;" onclick="fullPush()">⬆ Save All</button>
   <button class="cb-btn2" style="background:#0369a1;color:#fff;" onclick="fullPull()">⬇ Load All</button>
 </div>
@@ -8056,10 +8231,23 @@ async function refreshSlugDashboard() {
 }
 
 
-// ══════════════ PASSCODE ══════════════
-const PIN = '0183';
-let pe = '';
+// ══════════════ PORTAL + PASSCODES ══════════════
+// Change the two passcodes here (4 digits each)
+const PASS = { tew:'0183', calc:'2580' };
+let pe = '', target = null;
+function pickApp(t){
+  target=t; pe=''; ud();
+  document.getElementById('pad-title').textContent = t==='tew' ? 'TEW Production — Enter Passcode' : 'Weight Calculator — Enter Passcode';
+  document.getElementById('portal-pick').style.display='none';
+  const pd=document.getElementById('portal-pad');pd.style.display='block';pd.classList.remove('anim-in');void pd.offsetWidth;pd.classList.add('anim-in');
+}
+function backToPick(){
+  target=null; pe=''; ud();
+  document.getElementById('portal-pad').style.display='none';
+  const pk=document.getElementById('portal-pick');pk.style.display='block';pk.classList.remove('anim-back');void pk.offsetWidth;pk.classList.add('anim-back');
+}
 function pp(v) {
+  if(!target) return;
   if(v==='c'){pe='';ud();return;}
   if(v==='d'){pe=pe.slice(0,-1);ud();return;}
   if(pe.length>=4) return;
@@ -8071,10 +8259,22 @@ function ud(){
     document.getElementById(id).className='pd'+(i<pe.length?' on':'');
   });
 }
+function openApp(t){
+  const ls=document.getElementById('lock-screen');
+  const done=()=>{ls.style.display='none';ls.classList.remove('unlock');};
+  if(ls.style.display!=='none'&&(target)){ls.classList.add('unlock');setTimeout(done,520);} else done();
+  const ca=document.getElementById('calc-app');
+  ca.style.display = t==='calc' ? 'block' : 'none';
+  if(t==='calc'){ca.classList.remove('show');void ca.offsetWidth;ca.classList.add('show');}
+  document.body.classList.toggle('tew-in',t==='tew');
+  document.body.style.overflow = t==='calc' ? 'hidden' : '';
+  if(t==='calc') mwInit();
+}
 function cp(){
-  if(pe===PIN){
-    sessionStorage.setItem('tew_ok','1');
-    document.getElementById('lock-screen').style.display='none';
+  if(target && pe===PASS[target]){
+    sessionStorage.setItem('tew_app',target);
+    const t=target; pe=''; ud();
+    openApp(t);
   } else {
     document.getElementById('lock-err').textContent='❌ Wrong passcode!';
     document.getElementById('lock-screen').classList.add('shake');
@@ -8085,16 +8285,135 @@ function cp(){
     },600);
   }
 }
-if(sessionStorage.getItem('tew_ok')==='1'){
-  document.getElementById('lock-screen').style.display='none';
+function lockAll(){
+  sessionStorage.removeItem('tew_app'); sessionStorage.removeItem('tew_ok');
+  location.reload();
 }
 document.addEventListener('keydown',e=>{
   const ls=document.getElementById('lock-screen');
-  if(ls && ls.style.display==='none') return;
+  if(!ls || ls.style.display==='none' || !target) return;
   if(e.key>='0'&&e.key<='9') pp(e.key);
   if(e.key==='Backspace') pp('d');
   if(e.key==='Escape') pp('c');
 });
+
+// ══════════════ MATERIAL WEIGHT CALCULATOR ══════════════
+const MW_MATS=[["Mild Steel (IS 2062)",7.85],["SAE 1018",7.87],["EN8",7.85],["EN9",7.85],["EN19",7.85],["EN24",7.85],["EN31",7.81],["20MnCr5",7.85],["SS 304",7.93],["SS 316",8.0],["SS 410",7.74],["17-4 PH",7.78],["D2 Tool Steel",7.7],["H13 Tool Steel",7.8],["Cast Iron",7.2],["Aluminium (pure)",2.70],["Aluminium 6061",2.70],["Aluminium 7075",2.81],["Copper",8.96],["CuCr1",8.9],["Brass",8.5],["Bronze",8.8],["Titanium Gr2",4.51],["Inconel 625",8.44],["Inconel 718",8.19],["Custom density",7.85]];
+const MW_SH={
+ round:{t:"Round",n:"Round bar",f:[["d","Diameter (Ø)",25]],a:v=>Math.PI/4*v.d*v.d},
+ square:{t:"Square",n:"Square bar",f:[["a","Side",25]],a:v=>v.a*v.a},
+ hex:{t:"Hex",n:"Hex bar (across flats)",f:[["af","Across flats (A/F)",24]],a:v=>Math.sqrt(3)/2*v.af*v.af},
+ flat:{t:"Flat",n:"Flat / Plate",f:[["w","Width",50],["t","Thickness",10]],a:v=>v.w*v.t},
+ pipe:{t:"Pipe",n:"Pipe / Ring (OD + ID)",f:[["od","Outside dia (OD)",60.3],["id","Inside dia (ID)",52.48]],a:v=>Math.PI/4*(v.od*v.od-v.id*v.id),chk:v=>v.id>=v.od?"ID must be smaller than OD":""},
+ tube:{t:"Tube",n:"Square / Rect tube",f:[["w","Width",40],["h","Height",40],["t","Wall thickness",3]],a:v=>v.w*v.h-(v.w-2*v.t)*(v.h-2*v.t),chk:v=>(2*v.t>=Math.min(v.w,v.h))?"Wall too thick":""},
+ angle:{t:"Angle",n:"Angle",f:[["a","Leg A",50],["b","Leg B",50],["t","Thickness",5]],a:v=>v.t*(v.a+v.b-v.t)},
+ cad:{t:"Forging",n:"From CAD volume (forging)",f:[["vol","Volume (cm³)",100]],cad:true}
+};
+let mwAnim=true, mwModeV='w', mwItems=[], mwInited=false, mwLast=null;
+try{mwItems=JSON.parse(localStorage.getItem('mw_items')||'[]')}catch(e){}
+const mwQ=id=>document.getElementById(id);
+const mwN=(x,d=2)=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:d});
+function mwInit(){
+  if(mwInited){mwCalc();return;} mwInited=true;
+  mwQ('mw-mat').innerHTML=MW_MATS.map((m,i)=>`<option value="${i}">${m[0]} — ${m[1]}</option>`).join('');
+  mwQ('mw-shape').innerHTML=Object.keys(MW_SH).map(k=>`<option value="${k}">${MW_SH[k].n}</option>`).join('');
+  mwQ('mw-tiles').innerHTML=Object.keys(MW_SH).map((k,i)=>`<button class="mw-tile" id="tile-${k}" style="animation-delay:${i*0.06}s" onclick="mwPick('${k}')"><svg viewBox="0 0 44 44">${MW_ICON[k]}</svg>${MW_SH[k].t}</button>`).join('');
+  mwQ('mw-den').value=MW_MATS[0][1]; mwShapeChg(true); mwRenderList();
+}
+
+const MW_ICON={round:'<circle cx="22" cy="22" r="14"/>',square:'<rect x="9" y="9" width="26" height="26" rx="2"/>',hex:'<polygon points="36,22 29,34 15,34 8,22 15,10 29,10"/>',flat:'<rect x="4" y="16" width="36" height="12" rx="2"/>',pipe:'<path fill-rule="evenodd" d="M22 6a16 16 0 1 0 .01 0zM22 15a7 7 0 1 1-.01 0z"/>',tube:'<path fill-rule="evenodd" d="M8 10h28v24H8zM14 16v12h16V16z"/>',angle:'<polygon points="9,8 17,8 17,27 36,27 36,35 9,35"/>',cad:'<polygon points="22,6 37,14 37,30 22,38 7,30 7,14"/><polyline points="7,14 22,22 37,14 M22,22 22,38"/>'};
+function mwDraw(key,v,L,mode){
+  const s=MW_SH[key],W=260,cx=130,cy=78,M=108;let g='',lab='';
+  const an=mwAnim?' anim':'';
+  const P='pathLength="1" class="sh glow"';
+  const dimH=(x1,x2,y,t)=>`<g class="lbl"><line class="dm" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line class="dm" x1="${x1}" y1="${y-4}" x2="${x1}" y2="${y+4}"/><line class="dm" x1="${x2}" y1="${y-4}" x2="${x2}" y2="${y+4}"/><text x="${(x1+x2)/2}" y="${y+15}" text-anchor="middle">${t}</text></g>`;
+  const f=x=>mwN(x/ (+mwQ('mw-unit').value||1),2);
+  let bottom=cy+M/2+8;
+  if(key==='round'){const r=v.d*(M/v.d)/2;g=`<circle class="spin" cx="${cx}" cy="${cy}" r="${r+9}"/><circle ${P} cx="${cx}" cy="${cy}" r="${r}"/>`;lab=dimH(cx-r,cx+r,cy+r+10,'Ø '+f(v.d));}
+  else if(key==='square'){const a=M;g=`<rect ${P} x="${cx-a/2}" y="${cy-a/2}" width="${a}" height="${a}"/>`;lab=dimH(cx-a/2,cx+a/2,cy+a/2+10,f(v.a));}
+  else if(key==='hex'){const R=M/2,pts=[0,1,2,3,4,5].map(i=>[cx+R*Math.cos(i*Math.PI/3),cy+R*Math.sin(i*Math.PI/3)]);const h=R*Math.sqrt(3)/2;
+    g=`<circle class="spin" cx="${cx}" cy="${cy}" r="${R+9}"/><polygon ${P} points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    lab=`<g class="lbl"><line class="dm" x1="${cx+R*.35}" y1="${cy-h}" x2="${cx+R*.35}" y2="${cy+h}"/><text x="${cx+R*.35+6}" y="${cy+4}">A/F ${f(v.af)}</text></g>`;}
+  else if(key==='flat'){const k=Math.min(M*1.6/v.w,M/ v.t*.9,M*1.6/v.w);const sc=Math.min(190/v.w,100/v.t);const w=v.w*sc,h=Math.max(8,v.t*sc);
+    g=`<rect ${P} x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"/>`;lab=dimH(cx-w/2,cx+w/2,cy+h/2+10,'W '+f(v.w))+`<g class="lbl"><text x="${cx+w/2+6}" y="${cy+4}">T ${f(v.t)}</text></g>`;}
+  else if(key==='pipe'){const R=M/2,r=Math.max(2,R*v.id/v.od);g=`<circle class="spin" cx="${cx}" cy="${cy}" r="${R+9}"/><path ${P} fill-rule="evenodd" d="M${cx-R} ${cy}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0zM${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z"/>`;
+    lab=dimH(cx-R,cx+R,cy+R+10,'OD '+f(v.od))+`<g class="lbl"><text x="${cx}" y="${cy+4}" text-anchor="middle">ID ${f(v.id)}</text></g>`;}
+  else if(key==='tube'){const sc=Math.min(190/v.w,110/v.h),w=v.w*sc,h=v.h*sc,t=Math.max(3,v.t*sc);
+    g=`<path ${P} fill-rule="evenodd" d="M${cx-w/2} ${cy-h/2}h${w}v${h}h${-w}zM${cx-w/2+t} ${cy-h/2+t}v${Math.max(2,h-2*t)}h${Math.max(2,w-2*t)}v${-Math.max(2,h-2*t)}z"/>`;
+    lab=dimH(cx-w/2,cx+w/2,cy+h/2+10,f(v.w)+' × '+f(v.h)+' · t '+f(v.t));}
+  else if(key==='angle'){const sc=Math.min(150/v.a,110/v.b),a=v.a*sc,b=v.b*sc,t=Math.max(4,v.t*sc),x0=cx-a/2,y0=cy-b/2;
+    g=`<polygon ${P} points="${x0},${y0} ${x0+t},${y0} ${x0+t},${y0+b-t} ${x0+a},${y0+b-t} ${x0+a},${y0+b} ${x0},${y0+b}"/>`;
+    lab=dimH(x0,x0+a,y0+b+10,f(v.a)+' × '+f(v.b)+' × '+f(v.t));}
+  else{g=`<g class="cube"><polygon ${P} points="${cx},${cy-54} ${cx+52},${cy-26} ${cx+52},${cy+30} ${cx},${cy+58} ${cx-52},${cy+30} ${cx-52},${cy-26}"/><polyline class="dm" points="${cx-52},${cy-26} ${cx},${cy} ${cx+52},${cy-26} M${cx},${cy} ${cx},${cy+58}"/></g>`;
+    lab=`<g class="lbl"><text x="${cx}" y="${cy+82}" text-anchor="middle">Volume ${mwN(v.vol,2)} cm³</text></g>`;}
+  let bar='';
+  if(!s.cad&&L>0){bar=`<g class="lbl"><rect class="bar" x="${cx-70}" y="192" width="140" height="8" rx="3"/><text x="${cx}" y="187" text-anchor="middle">${mode==='l'?'Cut length':'L'} = ${mwN(L/(+mwQ('mw-lu').value>1&&mode!=='l'?1:1),1)} mm</text></g>`;}
+  mwQ('mw-draw').innerHTML=`<svg class="dr${an}" viewBox="0 0 ${W} 205">${g}${lab}${bar}</svg>`;
+  mwAnim=false;
+}
+function mwMode(m){mwModeV=m;mwQ('mw-m1').className=m==='w'?'on':'';mwQ('mw-m2').className=m==='l'?'on':'';
+  mwQ('mw-lenbox').style.display=m==='w'?'block':'none';mwQ('mw-wtbox').style.display=m==='l'?'block':'none';mwCalc();}
+function mwMatChg(){mwQ('mw-den').value=MW_MATS[mwQ('mw-mat').value][1];mwCalc();}
+function mwPick(k){mwQ('mw-shape').value=k;mwShapeChg(true);}
+function mwShapeChg(an){mwAnim=an===true||an===undefined;
+  document.querySelectorAll('.mw-tile').forEach(t=>t.classList.toggle('on',t.id==='tile-'+mwQ('mw-shape').value));const s=MW_SH[mwQ('mw-shape').value];
+  mwQ('mw-dims').innerHTML=s.f.map(f=>`<div><label>${f[1]}</label><input id="mw-f-${f[0]}" type="number" step="any" value="${f[2]}" oninput="mwCalc()"></div>`).join('');
+  mwQ('mw-unit').disabled=!!s.cad; mwCalc();}
+function mwCalc(){
+  if(!mwInited) return;
+  const key=mwQ('mw-shape').value,s=MW_SH[key],den=+mwQ('mw-den').value,u=+mwQ('mw-unit').value;
+  const v={};s.f.forEach(f=>v[f[0]]=(+mwQ('mw-f-'+f[0]).value)*(s.cad?1:u));
+  const qty=Math.max(1,Math.floor(+mwQ('mw-qty').value||1)),kerf=+mwQ('mw-kerf').value||0,bar=+mwQ('mw-bar').value||0,rate=+mwQ('mw-rate').value||0;
+  let err=s.chk?s.chk(v):''; let area=0,L=0,Wp=0,kgm=0,desc='';
+  if(!den||den<=0) err='Enter density';
+  if(s.cad){
+    Wp=v.vol*den/1000; desc=`CAD volume ${v.vol} cm³ · ${MW_MATS[mwQ('mw-mat').value][0]}`; 
+    if(mwModeV==='l') err='Cut length needs a bar section (not CAD)';
+  } else {
+    area=s.a(v); if(!(area>0)) err=err||'Check dimensions'; kgm=area*den/1000;
+    if(mwModeV==='w'){L=(+mwQ('mw-len').value)*(+mwQ('mw-lu').value);Wp=area*L*den/1e6;}
+    else{Wp=+mwQ('mw-wt').value; L=Wp*1e6/(area*den);}
+    desc=s.f.map(f=>f[1].split(' ')[0]+' '+mwN(+mwQ('mw-f-'+f[0]).value,3)).join(' × ')+(mwQ('mw-unit').value==='1'?' mm':' in');
+    desc=s.n.split(' (')[0]+': '+desc+' · '+MW_MATS[mwQ('mw-mat').value][0];
+  }
+  mwQ('mw-err').textContent=err;
+  if(!(area<=0)||s.cad){try{mwDraw(key,v,L,mwModeV)}catch(e){}}
+  if(err||!isFinite(Wp)){mwQ('mw-big').textContent='—';mwQ('mw-sm').innerHTML='';mwLast=null;return;}
+  const tot=Wp*qty; const wf=x=>x<1?mwN(x*1000,x<.01?3:1)+' g':mwN(x,3)+' kg';
+  let html='';
+  if(mwModeV==='l'){mwQ('mw-big').textContent='Cut length '+mwN(L,1)+' mm';}
+  else {mwQ('mw-big').textContent=wf(Wp)+' / pc';}
+  {const b=mwQ('mw-big');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+  if(!s.cad) html+=`Weight per metre: <b>${mwN(kgm,3)} kg/m</b><br>`;
+  if(mwModeV==='l') html+=`Piece weight: ${wf(Wp)}<br>`;
+  else if(!s.cad) html+=`Piece length: ${mwN(L,1)} mm<br>`;
+  html+=`Total for ${qty} pcs: <b>${mwN(tot,3)} kg</b>`;
+  if(!s.cad&&bar>0&&L>0){const pitch=L+kerf; const per=Math.floor((bar+kerf)/pitch);
+    if(per<1) html+=`<br>⚠ Piece longer than stock bar`; else{const bars=Math.ceil(qty/per);html+=`<br>${per} pcs per ${mwN(bar,0)} mm bar → <b>${bars} bar(s)</b> (${mwN(bars*bar*kgm/1000,2)} kg stock)`;}}
+  if(rate>0) html+=`<br>Cost @ ₹${mwN(rate,2)}/kg: <b>₹${mwN(tot*rate,2)}</b>`;
+  mwQ('mw-sm').innerHTML=html;
+  mwLast={desc,qty,Wp,tot,L:s.cad?0:L,cost:rate>0?tot*rate:0};
+}
+function mwTab(t){mwQ('calc-app').dataset.tab=t;mwQ('mwt-calc').className=t==='calc'?'on':'';mwQ('mwt-list').className=t==='list'?'on':'';}
+function mwAdd(){if(!mwLast)return;mwItems.push(mwLast);mwSave();mwRenderList();}
+function mwSave(){try{localStorage.setItem('mw_items',JSON.stringify(mwItems))}catch(e){}}
+function mwRemove(i){mwItems.splice(i,1);mwSave();mwRenderList();}
+function mwClear(){if(mwItems.length&&confirm('Clear the whole list?')){mwItems=[];mwSave();mwRenderList();}}
+function mwRenderList(){
+  mwQ('mw-list').innerHTML=mwItems.length?mwItems.map((it,i)=>`<tr><td>${it.desc.replace(/</g,'&lt;')}</td><td class="n">${it.qty}</td><td class="n">${mwN(it.Wp,3)}</td><td class="n">${mwN(it.tot,3)}</td><td><button class="mw-btn sec" style="padding:4px 8px" onclick="mwRemove(${i})">✕</button></td></tr>`).join(''):'<tr><td colspan="5" style="color:#64748b">No items yet</td></tr>';
+  mwQ('mw-cnt').textContent=mwItems.length;
+  const t=mwItems.reduce((a,b)=>a+b.tot,0),c=mwItems.reduce((a,b)=>a+b.cost,0);
+  mwQ('mw-tot').textContent=mwItems.length?`Total: ${mwN(t,3)} kg`+(c?` · ₹${mwN(c,2)}`:''):'';
+}
+function mwCopy(){
+  const rows=['Item\tQty\tWt/pc (kg)\tLength (mm)\tTotal (kg)\tCost'].concat(mwItems.map(i=>[i.desc,i.qty,i.Wp.toFixed(3),i.L?i.L.toFixed(1):'',i.tot.toFixed(3),i.cost?i.cost.toFixed(2):''].join('\t')));
+  navigator.clipboard.writeText(rows.join('\n')).then(()=>{mwQ('mw-msg').textContent='Copied — paste in Excel';setTimeout(()=>mwQ('mw-msg').textContent='',2500);}).catch(()=>{mwQ('mw-msg').textContent='Copy blocked by browser';});
+}
+
+(function(){
+  const s=sessionStorage.getItem('tew_app') || (sessionStorage.getItem('tew_ok')==='1'?'tew':null);
+  if(s) openApp(s);
+})();
 
 // ══════════════ FIREBASE SYNC v61 ══════════════
 // Architecture: Firebase is the master database
