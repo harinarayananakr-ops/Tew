@@ -480,6 +480,68 @@ tbody tr:last-child td{border-bottom:none;}
  .mw-out{order:-1;}
  .mw-draw svg{height:170px;}
 }
+
+/* ===== PRODUCTION LOG ===== */
+#plog-app{position:fixed;inset:0;z-index:99990;background:#eef2f7;overflow:auto;display:none;color:#0f172a;font-family:'DM Sans',system-ui,sans-serif;}
+#plog-app *{box-sizing:border-box;}
+#plog-app.show{animation:appIn .6s ease both;}
+#pl-back{background:#334155!important;padding:9px 13px;}
+.pl-bar{max-width:1200px;margin:auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.pl-bar input,.pl-bar select{min-height:40px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px;font-family:inherit;background:#fff;}
+.pl-bar label{font-size:12px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;}
+.pl-bar label input{width:62px;}
+.pl-date{display:flex;gap:4px;}
+.pl-date button{min-width:40px;border:1px solid #cbd5e1;background:#fff;border-radius:6px;cursor:pointer;font-weight:700;font-family:inherit;}
+.pl-date button:hover{border-color:#e85d14;color:#e85d14;}
+.pl-sum{max-width:1200px;margin:auto;padding:12px 16px 0;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+.pl-sum div{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;animation:fadeUp .5s both;}
+.pl-sum b{display:block;font-size:20px;color:#0f172a;} .pl-sum span{font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.pl-wrap{max-width:1200px;margin:auto;padding:8px 16px 40px;}
+.pl-gh{margin:16px 0 8px;font-weight:800;font-size:13px;letter-spacing:1px;color:#1b3cae;background:#cde2fb;padding:7px 12px;border-radius:8px;}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+.pl-card{position:relative;text-align:left;background:#fff;border:2px solid #dbe3ee;border-radius:12px;padding:12px 12px 12px 14px;cursor:pointer;font-family:inherit;color:#0f172a;display:flex;flex-direction:column;gap:3px;transition:all .22s;animation:cardIn .45s both;}
+.pl-card:hover{transform:translateY(-3px);border-color:#e85d14;box-shadow:0 8px 18px rgba(232,93,20,.18);}
+.pl-card:active{transform:scale(.97);}
+.pl-card b{font-size:14px;padding-right:26px;} .pl-card small{color:#64748b;font-size:12px;}
+.pl-no{position:absolute;top:10px;right:10px;background:#0f172a;color:#fff;border-radius:99px;font-size:11px;font-weight:700;min-width:24px;text-align:center;padding:2px 6px;}
+.pl-card::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:5px;border-radius:0 4px 4px 0;background:#cbd5e1;}
+.pl-card.good::before{background:#16a34a;} .pl-card.bad::before{background:#dc2626;} .pl-card.warn::before{background:#f59e0b;}
+.pl-ent{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;animation:rowIn .35s both;}
+.pl-eh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;}
+.pl-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 12px;font-size:12px;}
+.pl-kv span{color:#64748b;display:block;font-size:10.5px;text-transform:uppercase;font-weight:600;} .pl-kv b{font-size:14px;}
+.pl-chip{font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;background:#e2e8f0;color:#334155;white-space:nowrap;}
+.pl-chip.good{background:#dcfce7;color:#15803d;} .pl-chip.bad{background:#fee2e2;color:#b91c1c;}
+.pl-form{background:#fff;border:2px solid #e85d14;border-radius:12px;padding:14px;margin-top:14px;}
+.pl-form h3{margin:0 0 8px;font-size:15px;}
+.pl-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 12px;}
+.pl-form label{display:block;font-size:12px;font-weight:600;color:#475569;margin:9px 0 4px;}
+.pl-form input{width:100%;min-height:42px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;font-family:inherit;}
+.pl-form input:focus{outline:none;border-color:#e85d14;box-shadow:0 0 0 3px rgba(232,93,20,.2);}
+.pl-prev{background:#0f172a;color:#fff;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;}
+.pl-prev b{color:#fbbf24;font-size:16px;}
+.pl-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+#pl-msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:6;display:none;}
+@media(max-width:800px){.pl-sum{grid-template-columns:repeat(3,1fr);} .pl-grid{grid-template-columns:1fr 1fr;} .pl-bar label input{width:52px;}}
+@media(max-width:420px){.pl-grid{grid-template-columns:1fr;}}
+.pcard:nth-child(3){animation-delay:.65s}
+
+.pl-big{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 10px;}
+.pl-big>div{border-radius:12px;padding:14px 6px;text-align:center;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12);animation:pop .35s ease;}
+.pl-big b{display:block;font-size:32px;line-height:1.1;font-weight:800;}
+.pl-big span{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.6px;opacity:.92;}
+.bg-tg{background:#1b3cae;}.bg-ok{background:#0891b2;}.bg-g{background:#16a34a;}.bg-w{background:#f59e0b;color:#1f2937!important;}.bg-r{background:#dc2626;}.bg-n{background:#64748b;}
+.pl-prev{background:none!important;color:inherit!important;padding:0!important;display:block!important;margin-top:12px;}
+.pl-prev b{color:inherit!important;font-size:32px!important;}
+.pl-stline{font-size:13px;font-weight:700;}
+.pl-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.pl-chips button{border:2px solid #cbd5e1;background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;transition:all .15s;}
+.pl-chips button:hover{border-color:#e85d14;color:#e85d14;transform:translateY(-2px);}
+.pl-chips button:active{transform:scale(.95);}
+.pl-sum div.bg-g,.pl-sum div.bg-r,.pl-sum div.bg-w{border:none;}
+.pl-sum div.bg-g b,.pl-sum div.bg-g span,.pl-sum div.bg-r b,.pl-sum div.bg-r span{color:#fff;}
+.pl-sum b{font-size:26px;}.pl-sum div.bg-g{background:#16a34a;}.pl-sum div.bg-r{background:#dc2626;}.pl-sum div.bg-w{background:#f59e0b;}.pl-sum div.bg-w b,.pl-sum div.bg-w span{color:#1f2937;}
+@media(max-width:600px){.pl-big{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
@@ -495,6 +557,7 @@ tbody tr:last-child td{border-bottom:none;}
       <div class="portal-cards">
         <button class="pcard" onclick="pickApp('tew')"><span class="pi">🏭</span><span><div class="pt">TEW Production Management System</div><div class="ps">Orders, execution, stock, reports</div></span></button>
         <button class="pcard" onclick="pickApp('calc')"><span class="pi">⚖️</span><span><div class="pt">Material Weight Calculator</div><div class="ps">Bar, pipe, plate, billet weight &amp; cut length</div></span></button>
+        <button class="pcard" onclick="pickApp('plog')"><span class="pi">📋</span><span><div class="pt">Production Log</div><div class="ps">Machine-wise daily production monitoring</div></span></button>
       </div>
     </div>
     <div id="portal-pad" style="display:none;">
@@ -554,6 +617,24 @@ tbody tr:last-child td{border-bottom:none;}
     </div>
   </div>
   <div class="mw-tabs"><button id="mwt-calc" class="on" onclick="mwTab('calc')"><span>🧮</span>Calculator</button><button id="mwt-list" onclick="mwTab('list')"><span>📋</span>List <b id="mw-cnt">0</b></button></div>
+</div>
+
+<div id="plog-app">
+  <div class="mw-top"><button id="pl-back" style="display:none" onclick="plBack()">←</button><div class="mw-logo">📋</div><h1>Production Log<small>Daily Production Monitoring · TE/R/PR/04</small></h1>
+    <button onclick="lockAll()">🔒 Lock</button></div>
+  <div class="pl-bar">
+    <div class="pl-date"><button onclick="plShiftDay(-1)">‹</button><input type="date" id="pl-date" onchange="plSetDate(this.value)"><button onclick="plShiftDay(1)">›</button><button onclick="plSetDate(plToday())" style="padding:0 10px">Today</button></div>
+    <select id="pl-shift" onchange="plSetS()"><option>DAY</option><option>NIGHT</option></select>
+    <label>Min achieved % <input id="pl-minach" type="number" onchange="plSetS()"></label>
+    <label>Max rejection % <input id="pl-maxrej" type="number" step="0.1" onchange="plSetS()"></label>
+    <div style="flex:1"></div>
+    <button class="mw-btn" onclick="plExportDay()">⬇ Export Day (Excel)</button>
+    <button class="mw-btn sec" onclick="plExportAll()">⬇ Export All Dates</button>
+  </div>
+  <div class="pl-sum" id="pl-sum"></div>
+  <div id="pl-list" class="pl-wrap"></div>
+  <div id="pl-mach" class="pl-wrap" style="display:none"></div>
+  <div id="pl-msg"></div>
 </div>
 <div id="cloud-bar">
   <span class="cb-label">🔥 Live Sync</span>
@@ -8233,11 +8314,11 @@ async function refreshSlugDashboard() {
 
 // ══════════════ PORTAL + PASSCODES ══════════════
 // Change the two passcodes here (4 digits each)
-const PASS = { tew:'0183', calc:'2580' };
+const PASS = { tew:'0183', calc:'2580', plog:'1357' };
 let pe = '', target = null;
 function pickApp(t){
   target=t; pe=''; ud();
-  document.getElementById('pad-title').textContent = t==='tew' ? 'TEW Production — Enter Passcode' : 'Weight Calculator — Enter Passcode';
+  document.getElementById('pad-title').textContent = ({tew:'TEW Production — Enter Passcode',calc:'Weight Calculator — Enter Passcode',plog:'Production Log — Enter Passcode'})[t];
   document.getElementById('portal-pick').style.display='none';
   const pd=document.getElementById('portal-pad');pd.style.display='block';pd.classList.remove('anim-in');void pd.offsetWidth;pd.classList.add('anim-in');
 }
@@ -8267,8 +8348,12 @@ function openApp(t){
   ca.style.display = t==='calc' ? 'block' : 'none';
   if(t==='calc'){ca.classList.remove('show');void ca.offsetWidth;ca.classList.add('show');}
   document.body.classList.toggle('tew-in',t==='tew');
-  document.body.style.overflow = t==='calc' ? 'hidden' : '';
+  const pa=document.getElementById('plog-app');
+  pa.style.display = t==='plog' ? 'block' : 'none';
+  if(t==='plog'){pa.classList.remove('show');void pa.offsetWidth;pa.classList.add('show');}
+  document.body.style.overflow = (t==='calc'||t==='plog') ? 'hidden' : '';
   if(t==='calc') mwInit();
+  if(t==='plog') plInit();
 }
 function cp(){
   if(target && pe===PASS[target]){
@@ -8408,6 +8493,210 @@ function mwRenderList(){
 function mwCopy(){
   const rows=['Item\tQty\tWt/pc (kg)\tLength (mm)\tTotal (kg)\tCost'].concat(mwItems.map(i=>[i.desc,i.qty,i.Wp.toFixed(3),i.L?i.L.toFixed(1):'',i.tot.toFixed(3),i.cost?i.cost.toFixed(2):''].join('\t')));
   navigator.clipboard.writeText(rows.join('\n')).then(()=>{mwQ('mw-msg').textContent='Copied — paste in Excel';setTimeout(()=>mwQ('mw-msg').textContent='',2500);}).catch(()=>{mwQ('mw-msg').textContent='Copy blocked by browser';});
+}
+
+
+// ══════════════ PRODUCTION LOG ══════════════
+const PL_GROUPS=[["FORGE SHOP",["ITL Circular Saw","Band Saw 1 (Auto)","Band Saw 2 (Manual)","Induction Coil Furnace","FSP-01 Screw Press 350T","FSP-02 Trimming Press 200T","Bench Grinder (Deburring)","Oil Heating Furnace","FSP-03 Screw Press 250T","FSP-04 Trimming Press 200T","Bench Grinder (Deburring)"]],["MACHINE SHOP",["CNC 1","CNC 2","CNC 3","VMC 1","VMC 2","VMC 3","VMC 4","Drilling"]]];
+const PL_MACH=[];(function(){let n=0;PL_GROUPS.forEach(g=>g[1].forEach(nm=>PL_MACH.push({n:++n,name:nm,grp:g[0]})));})();
+const PL_COLS=["S.NO","MACHINE","PART NAME","PART NUMBER","PROGRAM NO","STAGE","CYCLE TIME (MIN.SEC)","LOADING & UNLOADING TIME","PART RUNNING HOURS","TARGET","PRODUCED QTY","OK QTY","ACHIEVED %","REJECTED QTY","REJECTION %","DOWNTIME (MIN)","REASON FOR DOWNTIME","STATUS"];
+let plDate='',plData=[],plCur=null,plEditId=null,plUnsub=null,plInited=false,plMsgT=null;
+let plS={minAch:90,maxRej:2,shift:'DAY'};
+try{Object.assign(plS,JSON.parse(localStorage.getItem('pl_set')||'{}'))}catch(e){}
+const plQ=id=>document.getElementById(id);
+const plEsc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plN=(x,d=0)=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:d});
+function plToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function plFmt(d){const p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function plMin(x){x=+x||0;const m=Math.floor(x+1e-9);return m+Math.round((x-m)*100)/60;}
+function plCalc(e){
+  const den=plMin(e.cycle)+plMin(e.load),avail=(+e.hrs||0)*60-(+e.down||0);
+  const target=den>0&&avail>0?Math.floor(avail/den+1e-9):0;
+  const prod=+e.produced||0,rej=+e.rejected||0,ok=Math.max(0,prod-rej);
+  const ach=target>0?ok/target:0,rejp=prod>0?rej/prod:0;let st='';
+  if(prod>0){const lo=target>0&&ach*100<plS.minAch,hi=rejp*100>plS.maxRej;st=lo&&hi?'LOW OUTPUT + HIGH REJECTION':hi?'HIGH REJECTION':lo?'LOW OUTPUT':'OK';}
+  return {target,prod,rej,ok,ach,rejp,st};
+}
+function plMsg(t){const m=plQ('pl-msg');if(!t){m.style.display='none';return;}m.textContent=t;m.style.display='block';clearTimeout(plMsgT);plMsgT=setTimeout(()=>m.style.display='none',2600);}
+function plSetS(){plS.shift=plQ('pl-shift').value;plS.minAch=+plQ('pl-minach').value||90;plS.maxRej=+plQ('pl-maxrej').value||0;
+  try{localStorage.setItem('pl_set',JSON.stringify(plS))}catch(e){} plRender();}
+function plInit(){
+  if(!plInited){plInited=true;plQ('pl-shift').value=plS.shift;plQ('pl-minach').value=plS.minAch;plQ('pl-maxrej').value=plS.maxRej;}
+  if(!plDate)plDate=plToday();
+  plQ('pl-date').value=plDate;plSub();
+}
+function plDb(){if(typeof firebase==='undefined'||!firebase.apps||!firebase.apps.length)return null;return firebase.firestore();}
+function plSub(){
+  if(plUnsub){try{plUnsub()}catch(e){}plUnsub=null;}
+  const db=plDb();
+  if(!db){setTimeout(()=>{if(plQ('plog-app').style.display!=='none')plSub();},400);return;}
+  plUnsub=db.collection('prodlog').where('date','==',plDate).onSnapshot(s=>{plData=s.docs.map(d=>Object.assign({id:d.id},d.data()));plRender();},err=>plMsg('⚠ '+err.message));
+}
+function plSetDate(d){if(!d)return;plDate=d;plQ('pl-date').value=d;plData=[];plEditId=null;plSub();plRender();}
+function plShiftDay(n){const t=new Date(plDate+'T12:00:00');t.setDate(t.getDate()+n);plSetDate(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'));}
+function plRender(){plRenderSum();if(plCur)plRenderEnt();else plRenderList();}
+function plRenderSum(){
+  const c=plData.map(plCalc);const sum=k=>c.reduce((a,b)=>a+b[k],0);const tg=sum('target'),ok=sum('ok');
+  const dn=plData.reduce((a,e)=>a+(+e.down||0),0),mset=new Set(plData.map(e=>e.mid)).size;
+  plQ('pl-sum').innerHTML=[['Machines logged',mset+' / '+PL_MACH.length],['Produced',plN(sum('prod'))],['OK qty',plN(ok)],['Rejected',plN(sum('rej'))],['Achieved',tg?plN(ok/tg*100,1)+'%':'—',tg?(ok/tg*100>=plS.minAch?'bg-g':ok/tg*100>=plS.minAch-20?'bg-w':'bg-r'):''],['Downtime (min)',plN(dn)]].map(x=>`<div class="${x[2]||''}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+}
+function plMachStat(n){
+  const es=plData.filter(e=>e.mid===n),c=es.map(plCalc);
+  const tg=c.reduce((a,b)=>a+b.target,0),ok=c.reduce((a,b)=>a+b.ok,0),pr=c.reduce((a,b)=>a+b.prod,0);
+  const cls=!es.length?'':c.some(x=>x.st&&x.st!=='OK')?'bad':'good';
+  return {es,tg,ok,pr,cls,ach:tg?ok/tg:0};
+}
+function plRenderList(){
+  let h='',i=0;
+  PL_GROUPS.forEach(g=>{h+=`<div class="pl-gh">${g[0]}</div><div class="pl-grid">`;
+    PL_MACH.filter(m=>m.grp===g[0]).forEach(m=>{const s=plMachStat(m.n);
+      h+=`<button class="pl-card ${s.cls}" style="animation-delay:${(i++)*0.03}s" onclick="plOpenMach(${m.n})"><span class="pl-no">${m.n}</span><b>${plEsc(m.name)}</b><small>${s.es.length?s.es.length+' part'+(s.es.length>1?'s':'')+' · '+plN(s.pr)+' pcs · '+(s.tg?plN(s.ach*100,1)+'%':'—'):'Tap to add entry'}</small></button>`;});
+    h+='</div>';});
+  plQ('pl-list').innerHTML=h;
+}
+function plOpenMach(n){
+  plCur=n;plEditId=null;const m=PL_MACH.find(x=>x.n===n);
+  plQ('pl-list').style.display='none';plQ('pl-mach').style.display='block';plQ('pl-back').style.display='';
+  plQ('pl-mach').innerHTML=`<div class="pl-gh" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span>${m.n}. ${plEsc(m.name)} — ${plFmt(plDate)}</span><button class="mw-btn sec" style="padding:5px 12px;font-size:12px" onclick="plExportMach()">⬇ Export this machine</button></div>
+  <div id="pl-ents"></div>
+  <div class="pl-form" id="pl-form"><h3 id="pf-title">＋ Add part</h3>
+   <div class="pl-fg">
+    <div><label>Part name *</label><input id="pf-part" oninput="plPrev()"></div>
+    <div><label>Part number</label><input id="pf-partno"></div>
+    <div><label>Program no</label><input id="pf-prog"></div>
+    <div><label>Stage</label><input id="pf-stage" list="pl-stages" placeholder="1ST OP / 2ND OP / MILLING"><datalist id="pl-stages"><option>1ST OP</option><option>2ND OP</option><option>3RD OP</option><option>MILLING</option><option>DRILLING</option><option>TURNING</option><option>CUTTING</option><option>FORGING</option><option>TRIMMING</option><option>DEBURRING</option></datalist></div>
+    <div><label>Cycle time (min.sec, 3.36 = 3m 36s)</label><input id="pf-cycle" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
+    <div><label>Loading &amp; unloading (min.sec)</label><input id="pf-load" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
+    <div><label>Part running hours</label><input id="pf-hrs" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
+    <div><label>Produced qty</label><input id="pf-prod" type="number" inputmode="numeric" oninput="plPrev()"></div>
+    <div><label>Rejected qty</label><input id="pf-rej" type="number" inputmode="numeric" oninput="plPrev()"></div>
+    <div><label>Downtime (min) · lunch 30, tea 10</label><input id="pf-down" type="number" step="any" inputmode="decimal" oninput="plPrev()"></div>
+    <div><label>Reason for downtime</label><input id="pf-reason" placeholder="LUNCH+TEA+TEA"></div>
+    <div style="grid-column:1/-1"><label>Quick downtime (adds to the minutes)</label><div class="pl-chips"><button type="button" onclick="plBrk('LUNCH',30)">🍽 Lunch +30</button><button type="button" onclick="plBrk('TEA',10)">☕ Tea +10</button><button type="button" onclick="plBrk('LUNCH+TEA+TEA',50)">Lunch + 2 Tea = 50</button><button type="button" onclick="plBrk('',0)">Clear</button></div></div>
+   </div>
+   <div class="pl-prev" id="pf-prev"></div>
+   <div class="pl-act"><button class="mw-btn" id="pf-save" onclick="plSave('next')">Save &amp; add new part</button><button class="mw-btn sec" onclick="plSave('done')">Save &amp; done</button><button class="mw-btn sec" id="pf-cancel" style="display:none" onclick="plCancelEdit()">Cancel edit</button></div>
+  </div>`;
+  plPrev();plRenderEnt();window.scrollTo&&plQ('plog-app').scrollTo({top:0});
+}
+function plBack(){plCur=null;plEditId=null;plQ('pl-mach').style.display='none';plQ('pl-list').style.display='block';plQ('pl-back').style.display='none';plRender();}
+function plRead(){const g=id=>plQ('pf-'+id).value.trim(),n=id=>+plQ('pf-'+id).value||0;
+  return {part:g('part'),partNo:g('partno'),prog:g('prog'),stage:g('stage').toUpperCase(),cycle:n('cycle'),load:n('load'),hrs:n('hrs'),produced:n('prod'),rejected:n('rej'),down:n('down'),reason:g('reason').toUpperCase()};}
+function plBrk(tok,min){const d=plQ('pf-down'),r=plQ('pf-reason');
+  if(!tok){d.value='';r.value='';}else{d.value=(+d.value||0)+min;r.value=r.value?r.value+'+'+tok:tok;}plPrev();}
+function plBig(c){const a=c.ach*100;
+  const ac=!c.target?'bg-n':a>=plS.minAch?'bg-g':a>=plS.minAch-20?'bg-w':'bg-r',rc=c.rejp*100>plS.maxRej?'bg-r':'bg-g';
+  return `<div class="pl-big"><div class="bg-tg"><b>${plN(c.target)}</b><span>Target</span></div><div class="bg-ok"><b>${plN(c.ok)}</b><span>OK qty</span></div><div class="${ac}"><b>${c.target?plN(a,1)+'%':'—'}</b><span>Achieved</span></div><div class="${rc}"><b>${plN(c.rejp*100,1)}%</b><span>Rejection</span></div></div>`;}
+function plPrev(){
+  const c=plCalc(plRead());
+  plQ('pf-prev').innerHTML=plBig(c)+`<div class="pl-stline">Status: ${c.st||'—'}</div>`;
+}
+function plClearForm(){['part','partno','prog','stage','cycle','load','hrs','prod','rej','down','reason'].forEach(i=>plQ('pf-'+i).value='');
+  plEditId=null;plQ('pf-title').textContent='＋ Add part';plQ('pf-save').textContent='Save & add new part';plQ('pf-cancel').style.display='none';plPrev();}
+function plCancelEdit(){plClearForm();}
+function plRenderEnt(){
+  const el=plQ('pl-ents');if(!el)return;
+  const es=plData.filter(e=>e.mid===plCur).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  el.innerHTML=es.length?es.map(e=>{const c=plCalc(e);const cls=c.st==='OK'?'good':c.st?'bad':'';
+    return `<div class="pl-ent"><div class="pl-eh"><b>${plEsc(e.part)}</b><span class="pl-chip ${cls}">${c.st||'—'}</span></div>
+    ${plBig(c)}<div class="pl-kv"><div><span>Part no</span><b>${plEsc(e.partNo)||'—'}</b></div><div><span>Program</span><b>${plEsc(e.prog)||'—'}</b></div><div><span>Stage</span><b>${plEsc(e.stage)||'—'}</b></div><div><span>Cycle</span><b>${e.cycle||0}</b></div><div><span>Load/unload</span><b>${e.load||0}</b></div><div><span>Run hours</span><b>${e.hrs||0}</b></div><div><span>Produced</span><b>${plN(c.prod)}</b></div><div><span>Rejected</span><b>${plN(c.rej)}</b></div><div><span>Downtime</span><b>${plN(e.down||0,2)} min</b></div><div><span>Reason</span><b>${plEsc(e.reason)||'—'}</b></div></div>
+    <div class="pl-act" style="margin-top:8px"><button class="mw-btn sec" style="padding:5px 14px" onclick="plEdit('${e.id}')">✏️ Edit</button><button class="mw-btn sec" style="padding:5px 14px;color:#b91c1c" onclick="plDel('${e.id}')">🗑 Delete</button></div></div>`;}).join(''):'<p style="color:#64748b;font-size:13px">No parts entered for this machine on this date yet. Fill the form below.</p>';
+}
+function plEdit(id){const e=plData.find(x=>x.id===id);if(!e)return;plEditId=id;
+  const set={part:e.part,partno:e.partNo,prog:e.prog,stage:e.stage,cycle:e.cycle,load:e.load,hrs:e.hrs,prod:e.produced,rej:e.rejected,down:e.down,reason:e.reason};
+  for(const k in set)plQ('pf-'+k).value=set[k]==null?'':set[k];
+  plQ('pf-title').textContent='✏️ Edit part';plQ('pf-save').textContent='Update part';plQ('pf-cancel').style.display='';plPrev();plQ('pl-form').scrollIntoView({behavior:'smooth'});}
+async function plDel(id){if(!confirm('Delete this part entry?'))return;const db=plDb();if(!db)return plMsg('Not connected');try{await db.collection('prodlog').doc(id).delete();plMsg('Deleted');}catch(e){plMsg('⚠ '+e.message);}}
+async function plSave(mode){
+  const v=plRead();if(!v.part)return plMsg('Enter the part name');
+  if(v.rejected>v.produced)return plMsg('Rejected cannot exceed produced');
+  const db=plDb();if(!db)return plMsg('Not connected to cloud yet');
+  const m=PL_MACH.find(x=>x.n===plCur);const rec=Object.assign({date:plDate,mid:m.n,machine:m.name},v);
+  try{
+    if(plEditId){rec.upd=Date.now();await db.collection('prodlog').doc(plEditId).set(rec,{merge:true});}
+    else{rec.shift=plS.shift;rec.ts=Date.now();await db.collection('prodlog').add(rec);}
+  }catch(e){return plMsg('⚠ '+e.message);}
+  plClearForm();plMsg('✅ Saved');
+  if(mode==='done')plBack();else plQ('pf-part').focus();
+}
+// ---- Excel export ----
+const PL_B={top:{style:'thin',color:{rgb:'000000'}},bottom:{style:'thin',color:{rgb:'000000'}},left:{style:'thin',color:{rgb:'000000'}},right:{style:'thin',color:{rgb:'000000'}}};
+function plSt(ws,r,c,s){const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:'s',v:''};ws[a].s=s;}
+function plRowVals(e,sno,mname){const c=plCalc(e);
+  return [sno,mname,e.part||'',e.partNo||'',e.prog||'',e.stage||'',+e.cycle||0,+e.load||0,+e.hrs||0,c.target,c.prod,c.ok,c.ach,c.rej,c.rejp,+e.down||0,e.reason||'',c.st];}
+function plDayWb(date,list){
+  const W=18,E=()=>Array(W).fill('');const aoa=[],merges=[],kinds=[];const mg=(r1,c1,r2,c2)=>merges.push({s:{r:r1,c:c1},e:{r:r2,c:c2}});
+  for(let i=0;i<4;i++){aoa.push(E());kinds.push('top');}
+  aoa[0][0]='TEW';aoa[0][2]='THIRUMALA ENGINEERING WORKS\nDAILY PRODUCTION MONITORING LOG';aoa[0][15]='DOC NO : TE/R/PR/04';aoa[2][15]='DOC REV NO & DATE : 01 & 26.12.2026';
+  mg(0,0,3,1);mg(0,2,3,14);mg(0,15,1,17);mg(2,15,3,17);
+  aoa.push(E());kinds.push('blank');mg(4,0,4,17);
+  const shifts=[...new Set(list.map(e=>e.shift).filter(Boolean))].join(' / ')||plS.shift;
+  const r=E();r[0]='DATE';r[2]=plFmt(date);r[4]='SHIFT';r[7]=shifts;r[9]='MIN. ACHIEVED';r[12]=plS.minAch+'%';r[14]='MAX. REJECTION';r[17]=plS.maxRej+'%';aoa.push(r);kinds.push('info');
+  mg(5,0,5,1);mg(5,2,5,3);mg(5,4,5,6);mg(5,7,5,8);mg(5,9,5,11);mg(5,12,5,13);mg(5,14,5,16);
+  aoa.push(E());kinds.push('blank');mg(6,0,6,17);
+  aoa.push(PL_COLS.slice());kinds.push('hdr');
+  PL_GROUPS.forEach(g=>{const b=E();b[0]=g[0];aoa.push(b);kinds.push('band');mg(aoa.length-1,0,aoa.length-1,17);
+    PL_MACH.filter(m=>m.grp===g[0]).forEach(m=>{
+      const es=list.filter(e=>e.mid===m.n).sort((a,b)=>(a.ts||0)-(b.ts||0));
+      if(!es.length){const x=E();x[0]=m.n;x[1]=m.name;aoa.push(x);kinds.push('data');}
+      else es.forEach((e,i)=>{aoa.push(plRowVals(e,i?'':m.n,i?'':m.name));kinds.push('data');});});});
+  aoa.push(E());kinds.push('blank');mg(aoa.length-1,0,aoa.length-1,17);
+  aoa.push(E());kinds.push('blank');mg(aoa.length-1,0,aoa.length-1,17);
+  const sg=E();sg[0]='PREPARED BY:';sg[6]='PRODUCTION IN-CHARGE:';sg[12]='QUALITY IN-CHARGE:';aoa.push(sg);kinds.push('sign');
+  const sr=aoa.length-1;mg(sr,0,sr,4);mg(sr,6,sr,11);mg(sr,12,sr,17);
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!merges']=merges;
+  ws['!cols']=[7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24].map(w=>({wch:w}));
+  ws['!rows']=aoa.map((_,i)=>({hpt:kinds[i]==='hdr'?34:kinds[i]==='sign'?40:kinds[i]==='top'?18:20}));
+  const ctr={horizontal:'center',vertical:'center',wrapText:true};
+  kinds.forEach((k,r)=>{for(let c=0;c<W;c++){
+    if(k==='top')plSt(ws,r,c,{alignment:ctr,font:{bold:true,sz:c===2?16:11},border:PL_B});
+    else if(k==='info')plSt(ws,r,c,{alignment:ctr,font:{bold:true},border:PL_B});
+    else if(k==='hdr')plSt(ws,r,c,{alignment:ctr,font:{bold:true},fill:{fgColor:{rgb:'C2C2C2'}},border:PL_B});
+    else if(k==='band')plSt(ws,r,c,{alignment:{horizontal:'left',vertical:'center'},font:{bold:true},fill:{fgColor:{rgb:'CDE2FB'}},border:PL_B});
+    else if(k==='sign')plSt(ws,r,c,{alignment:{horizontal:'left',vertical:'top'},font:{bold:true},border:PL_B});
+    else if(k==='data'){const st=aoa[r][17];const s={alignment:{horizontal:c===1||c===2||c===16?'left':'center',vertical:'center',wrapText:true},border:PL_B};
+      if(c===12||c===14)s.numFmt='0.0%';if(c===6||c===7||c===8)s.numFmt='0.00';
+      if(c===17&&st){s.font={bold:true,color:{rgb:st==='OK'?'15803D':'B91C1C'}};s.fill={fgColor:{rgb:st==='OK'?'DCFCE7':'FEE2E2'}};}
+      plSt(ws,r,c,s);}
+  }});
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Daily Log');return wb;
+}
+function plFlatWb(list,sheetTitle){
+  list=list.slice().sort((a,b)=>(a.date>b.date?1:a.date<b.date?-1:0)||a.mid-b.mid||(a.ts||0)-(b.ts||0));
+  const hdr=['DATE','SHIFT'].concat(PL_COLS);const aoa=[hdr];
+  list.forEach(e=>aoa.push([plFmt(e.date),e.shift||''].concat(plRowVals(e,e.mid,e.machine))));
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[12,8,7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24].map(w=>({wch:w}));
+  ws['!rows']=[{hpt:34}];
+  const ctr={horizontal:'center',vertical:'center',wrapText:true};
+  for(let c=0;c<hdr.length;c++)plSt(ws,0,c,{alignment:ctr,font:{bold:true},fill:{fgColor:{rgb:'C2C2C2'}},border:PL_B});
+  for(let r=1;r<aoa.length;r++)for(let c=0;c<hdr.length;c++){const s={alignment:{horizontal:c===3||c===4||c===18?'left':'center',vertical:'center'},border:PL_B};
+    if(c===14||c===16)s.numFmt='0.0%';if(c===8||c===9||c===10)s.numFmt='0.00';
+    if(c===19&&aoa[r][19]){const ok=aoa[r][19]==='OK';s.font={bold:true,color:{rgb:ok?'15803D':'B91C1C'}};s.fill={fgColor:{rgb:ok?'DCFCE7':'FEE2E2'}};}
+    plSt(ws,r,c,s);}
+  // summary by date + machine
+  const map={};list.forEach(e=>{const k=e.date+'|'+e.mid;(map[k]=map[k]||[]).push(e);});
+  const sa=[['DATE','S.NO','MACHINE','PARTS','TARGET','PRODUCED','OK QTY','REJECTED','ACHIEVED %','REJECTION %','DOWNTIME (MIN)']];
+  Object.keys(map).forEach(k=>{const es=map[k],cs=es.map(plCalc),sm=f=>cs.reduce((a,b)=>a+b[f],0),tg=sm('target'),ok=sm('ok'),pr=sm('prod'),rj=sm('rej');
+    sa.push([plFmt(es[0].date),es[0].mid,es[0].machine,es.length,tg,pr,ok,rj,tg?ok/tg:0,pr?rj/pr:0,es.reduce((a,e)=>a+(+e.down||0),0)]);});
+  const w2=XLSX.utils.aoa_to_sheet(sa);w2['!cols']=[12,7,26,8,10,11,10,10,12,12,14].map(w=>({wch:w}));
+  for(let c=0;c<11;c++)plSt(w2,0,c,{alignment:ctr,font:{bold:true},fill:{fgColor:{rgb:'C2C2C2'}},border:PL_B});
+  for(let r=1;r<sa.length;r++)for(let c=0;c<11;c++)plSt(w2,r,c,{alignment:{horizontal:c===2?'left':'center'},border:PL_B,numFmt:(c===8||c===9)?'0.0%':undefined});
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,(sheetTitle||'All Data').slice(0,31));XLSX.utils.book_append_sheet(wb,w2,'Summary');return wb;
+}
+const plSafe=s=>String(s).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+function plExportDay(){
+  if(!plData.length)return plMsg('No entries on this date to export');
+  XLSX.writeFile(plDayWb(plDate,plData),'DAILY_PRODUCTION_'+plFmt(plDate)+'.xlsx',{cellStyles:true,bookType:'xlsx'});
+}
+async function plExportAll(){
+  const db=plDb();if(!db)return plMsg('Not connected');plMsg('Preparing…');
+  try{const s=await db.collection('prodlog').get();const l=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+    if(!l.length)return plMsg('No data yet');XLSX.writeFile(plFlatWb(l,'All Production Data'),'PRODUCTION_LOG_ALL_DATA.xlsx',{cellStyles:true,bookType:'xlsx'});}catch(e){plMsg('⚠ '+e.message);}
+}
+async function plExportMach(){
+  const db=plDb();if(!db)return plMsg('Not connected');const m=PL_MACH.find(x=>x.n===plCur);plMsg('Preparing…');
+  try{const s=await db.collection('prodlog').where('mid','==',m.n).get();const l=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+    if(!l.length)return plMsg('No data for this machine yet');XLSX.writeFile(plFlatWb(l,m.name),plSafe(m.n+'_'+m.name)+'_PRODUCTION_LOG.xlsx',{cellStyles:true,bookType:'xlsx'});}catch(e){plMsg('⚠ '+e.message);}
 }
 
 (function(){
