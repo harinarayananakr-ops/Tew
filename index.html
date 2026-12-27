@@ -523,7 +523,7 @@ tbody tr:last-child td{border-bottom:none;}
 .pl-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
 #pl-msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:6;display:none;}
 @media(max-width:800px){.pl-sum{grid-template-columns:repeat(3,1fr);} .pl-grid{grid-template-columns:1fr 1fr;} .pl-bar label input{width:52px;}}
-@media(max-width:420px){.pl-grid{grid-template-columns:1fr;}}
+
 .pcard:nth-child(3){animation-delay:.65s}
 
 .pl-big{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 10px;}
@@ -542,6 +542,78 @@ tbody tr:last-child td{border-bottom:none;}
 .pl-sum div.bg-g b,.pl-sum div.bg-g span,.pl-sum div.bg-r b,.pl-sum div.bg-r span{color:#fff;}
 .pl-sum b{font-size:26px;}.pl-sum div.bg-g{background:#16a34a;}.pl-sum div.bg-r{background:#dc2626;}.pl-sum div.bg-w{background:#f59e0b;}.pl-sum div.bg-w b,.pl-sum div.bg-w span{color:#1f2937;}
 @media(max-width:600px){.pl-big{grid-template-columns:1fr 1fr;}}
+
+/* ===== CALCULATOR v2 (friendly + mobile) ===== */
+.mw-hint{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:9px 12px;font-size:13px;color:#7c2d12;margin-bottom:10px;}
+
+#calc-app{overflow-x:hidden;}.mw-wrap>*{min-width:0;}#calc-app .mw-tilebar{max-width:100%;width:100%;}.mw-inl>input{min-width:0;}
+#calc-app .mw-tilebar{padding:0 0 4px;margin:0;max-width:none;}
+.mw-mode{display:flex;gap:6px;background:#e2e8f0;border-radius:12px;padding:4px;}
+.mw-mode button{flex:1;border:none;background:none;border-radius:9px;padding:11px 6px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:#475569;transition:all .2s;}
+.mw-mode button.on{background:#e85d14;color:#fff;box-shadow:0 3px 8px rgba(232,93,20,.35);}
+.mw-step{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin:18px 0 8px;color:#0f172a;}
+.mw-step i{width:24px;height:24px;border-radius:50%;background:#0f172a;color:#fff;font-style:normal;font-size:12px;display:inline-flex;align-items:center;justify-content:center;}
+.mw-step .mw-seg{margin-left:auto;}
+.mw-seg{display:inline-flex;background:#e2e8f0;border-radius:99px;padding:3px;gap:2px;}
+.mw-seg button{border:none;background:none;border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:#475569;min-height:32px;transition:all .2s;}
+.mw-seg button.on{background:#0f172a;color:#fff;}
+.mw-inl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;} .mw-inl input{flex:1;min-width:110px;}
+.mw-qty{display:flex;gap:8px;} .mw-qty input{text-align:center;font-weight:800;font-size:20px!important;}
+.mw-qty button{width:52px;flex:none;border:2px solid #cbd5e1;background:#fff;border-radius:10px;font-size:24px;font-weight:700;cursor:pointer;color:#0f172a;transition:all .15s;}
+.mw-qty button:active{background:#e85d14;color:#fff;border-color:#e85d14;transform:scale(.94);}
+.mw-more{margin-top:16px;background:#f1f5f9;border-radius:10px;padding:10px 12px;}
+.mw-more summary{cursor:pointer;font-weight:700;font-size:13px;color:#475569;}
+#calc-app .mw-card input,#calc-app .mw-card select{min-height:48px;font-size:17px;}
+#calc-app .mw-res{margin-top:0;margin-bottom:12px;}
+#calc-app .mw-res .big{font-size:36px;}
+.mw-sticky{display:none;position:fixed;left:0;right:0;bottom:58px;background:#0f172a;color:#fff;padding:10px 14px;z-index:5;align-items:center;gap:10px;border-top:2px solid #fbbf24;box-shadow:0 -6px 16px rgba(0,0,0,.25);}
+.mw-sticky>div{flex:1;min-width:0;} .mw-sticky b{display:block;font-size:24px;color:#fbbf24;line-height:1.1;} .mw-sticky small{color:#cbd5e1;font-size:12px;}
+.mw-sticky .mw-btn{padding:13px 20px;font-size:15px;}
+#mw-toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-20px);background:#16a34a;color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;font-size:14px;z-index:8;opacity:0;pointer-events:none;transition:all .3s;}
+#mw-toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+@media(max-width:800px){
+ #calc-app{padding-bottom:160px;}
+ #calc-app[data-tab=calc] .mw-sticky{display:flex;}
+ .mw-out{order:0!important;}
+ .mw-wrap{padding:10px;gap:12px;}
+ .mw-card{padding:14px;}
+ .mw-dims{grid-template-columns:1fr 1fr;gap:0 10px;}
+ .mw-tile{width:78px;}
+ .mw-draw svg{height:160px;}
+ #calc-app .mw-res .big{font-size:30px;}
+}
+
+/* ===== PHONE POLISH ===== */
+#calc-app button,#plog-app button,.pcard,.pb{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.pl-set summary{cursor:pointer;list-style:none;border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:9px 12px;font-weight:700;font-size:13px;color:#475569;min-height:40px;display:flex;align-items:center;}
+.pl-set summary::-webkit-details-marker{display:none;}
+.pl-set{position:relative;} .pl-setbox{position:absolute;z-index:4;top:46px;left:0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px;box-shadow:0 8px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;gap:10px;min-width:230px;}
+.pl-setbox label{justify-content:space-between;} .pl-setbox input{width:80px;}
+.pl-dock{position:sticky;bottom:0;background:#fff;margin:14px -14px -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:2px solid #e85d14;border-radius:0 0 10px 10px;z-index:3;box-shadow:0 -6px 14px rgba(0,0,0,.08);}
+.pl-dock .pl-prev{margin-top:0;} .pl-dock .pl-act{margin-top:6px;}
+.pl-dock .pl-act .mw-btn{flex:1;padding:13px 10px;font-size:15px;}
+.mw-sticky{padding-bottom:calc(10px + 0px);} .mw-tabs{padding-bottom:env(safe-area-inset-bottom);}
+@media(max-width:800px){
+ .pl-bar{padding:10px 10px 0;gap:8px;}
+ .pl-date{flex:1 1 100%;} .pl-date input{flex:1;min-width:0;}
+ .pl-bar select{flex:0 0 auto;}
+ .pl-sp{display:none;}
+ .pl-bar>.mw-btn{flex:1 1 calc(50% - 4px);padding:11px 6px;font-size:13px;}
+ .pl-sum{padding:10px 10px 0;gap:8px;grid-template-columns:repeat(3,1fr);} .pl-sum div{padding:8px 10px;} .pl-sum b{font-size:20px;} .pl-sum span{font-size:10px;}
+ .pl-wrap{padding:6px 10px 30px;}
+ .pl-grid{grid-template-columns:1fr 1fr;gap:8px;}
+ .pl-card{padding:10px 10px 10px 13px;} .pl-card b{font-size:13px;padding-right:22px;line-height:1.25;} .pl-card small{font-size:11px;}
+ .pl-fg{grid-template-columns:1fr 1fr;gap:0 10px;} .pl-fg>.full{grid-column:1/-1;}
+ .pl-form{padding:12px 14px;} .pl-form label{font-size:11.5px;margin-top:10px;}
+ .pl-form input{min-height:48px;font-size:17px;}
+ .pl-dock .pl-big{margin:0 0 6px;gap:6px;} .pl-dock .pl-big>div{padding:7px 2px;border-radius:9px;} .pl-dock .pl-big b{font-size:19px;} .pl-dock .pl-big span{font-size:8.5px;letter-spacing:.3px;}
+ .pl-dock .pl-big{grid-template-columns:repeat(4,1fr);} .pl-stline{display:none;}
+ .pl-ent .pl-big b{font-size:24px;}
+ .pl-kv{grid-template-columns:1fr 1fr 1fr;}
+ #pl-msg{bottom:90px;}
+ .mw-top{padding:8px 12px;} .mw-top h1{font-size:15px;}
+}
+@media(max-width:360px){.pl-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -552,7 +624,7 @@ tbody tr:last-child td{border-bottom:none;}
 <div id="lock-screen">
   <div id="lock-box">
     <div class="ll">Thirumala Engineering Works</div>
-    <div class="ls">Select an application</div>
+    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 65 · 27 DEC 2026</div>
     <div id="portal-pick">
       <div class="portal-cards">
         <button class="pcard" onclick="pickApp('tew')"><span class="pi">🏭</span><span><div class="pt">TEW Production Management System</div><div class="ps">Orders, execution, stock, reports</div></span></button>
@@ -584,29 +656,40 @@ tbody tr:last-child td{border-bottom:none;}
 <div id="calc-app" data-tab="calc">
   <div class="mw-top"><div class="mw-logo">⚖️</div><h1>Weight Calculator<small>Thirumala Engineering Works</small></h1>
     <button onclick="lockAll()">🔒 Lock</button></div>
-  <div class="mw-tilebar" id="mw-tiles"></div>
   <div class="mw-wrap">
     <div class="mw-card mw-in" id="mw-p-in">
-      <h2>Input</h2>
-      <div class="mw-toggle"><button id="mw-m1" class="on" onclick="mwMode('w')">⚖ Find weight</button><button id="mw-m2" onclick="mwMode('l')">📏 Find cut length</button></div>
+      
+      <div class="mw-step"><i>1</i>Material</div>
+      <select id="mw-mat" onchange="mwMatChg()"></select>
+      <div class="mw-step"><i>2</i>Shape</div>
+      <div class="mw-tilebar" id="mw-tiles"></div>
       <select id="mw-shape" style="display:none" onchange="mwShapeChg(true)"></select>
-      <label>Material / Grade</label><select id="mw-mat" onchange="mwMatChg()"></select>
-      <div class="mw-row"><div><label>Density (g/cm³)</label><input id="mw-den" type="number" step="0.01" oninput="mwCalc()"></div>
-      <div><label>Dimension unit</label><select id="mw-unit" onchange="mwCalc()"><option value="1">mm</option><option value="25.4">inch</option></select></div></div>
+      <div class="mw-step"><i>3</i>Size <div class="mw-seg" data-for="mw-unit"><button data-v="1" class="on">mm</button><button data-v="25.4">inch</button></div></div>
+      <select id="mw-unit" style="display:none" onchange="mwCalc()"><option value="1">mm</option><option value="25.4">inch</option></select>
       <div id="mw-dims" class="mw-dims"></div>
-      <div id="mw-lenbox"><div class="mw-row"><div><label id="mw-lenlbl">Length of piece</label><input id="mw-len" type="number" step="any" value="100" oninput="mwCalc()"></div>
-      <div><label>Length unit</label><select id="mw-lu" onchange="mwCalc()"><option value="1">mm</option><option value="1000">m</option><option value="304.8">ft</option><option value="25.4">inch</option></select></div></div></div>
-      <div id="mw-wtbox" style="display:none"><label>Required weight per piece (kg)</label><input id="mw-wt" type="number" step="any" value="1" oninput="mwCalc()"></div>
-      <div class="mw-row"><div><label>Quantity (pcs)</label><input id="mw-qty" type="number" min="1" value="1" oninput="mwCalc()"></div>
-      <div><label>Cutting loss / cut (mm)</label><input id="mw-kerf" type="number" step="any" value="2" oninput="mwCalc()"></div></div>
-      <div class="mw-row"><div><label>Stock bar length (mm)</label><input id="mw-bar" type="number" value="3000" oninput="mwCalc()"></div>
-      <div><label>Rate ₹/kg (optional)</label><input id="mw-rate" type="number" step="any" oninput="mwCalc()"></div></div>
+      <div class="mw-step"><i>4</i><span id="mw-lenstep">Length, weight &amp; quantity</span></div>
+      <div class="mw-hint">💡 Type the <b>length</b> to get the weight, or type the <b>weight</b> to get the length. The other box fills in by itself.</div>
+      <div id="mw-lenbox">
+        <label id="mw-lenlbl">Length of one piece</label>
+        <div class="mw-inl"><input id="mw-len" type="number" step="any" inputmode="decimal" value="100" oninput="mwModeV='w';mwCalc()">
+        <div class="mw-seg" data-for="mw-lu"><button data-v="1" class="on">mm</button><button data-v="1000">m</button><button data-v="304.8">ft</button><button data-v="25.4">in</button></div></div>
+        <select id="mw-lu" style="display:none" onchange="mwCalc()"><option value="1">mm</option><option value="1000">m</option><option value="304.8">ft</option><option value="25.4">inch</option></select>
+      </div>
+      <div id="mw-wtbox"><label>Weight of one piece (kg)</label><input id="mw-wt" type="number" step="any" inputmode="decimal" oninput="mwModeV='l';mwCalc()"></div>
+      <label>Quantity (pcs)</label>
+      <div class="mw-qty"><button type="button" onclick="mwStep(-1)">−</button><input id="mw-qty" type="number" min="1" inputmode="numeric" value="1" oninput="mwCalc()"><button type="button" onclick="mwStep(1)">＋</button></div>
+      <details class="mw-more"><summary>More options · density, cutting loss, bar length, rate</summary>
+        <div class="mw-row"><div><label>Density (g/cm³)</label><input id="mw-den" type="number" step="0.01" inputmode="decimal" oninput="mwCalc()"></div>
+        <div><label>Rate ₹/kg</label><input id="mw-rate" type="number" step="any" inputmode="decimal" oninput="mwCalc()"></div></div>
+        <div class="mw-row"><div><label>Cutting loss per cut (mm)</label><input id="mw-kerf" type="number" step="any" inputmode="decimal" value="2" oninput="mwCalc()"></div>
+        <div><label>Stock bar length (mm)</label><input id="mw-bar" type="number" inputmode="numeric" value="3000" oninput="mwCalc()"></div></div>
+      </details>
       <div class="mw-bad" id="mw-err"></div>
     </div>
     <div class="mw-card mw-out" id="mw-p-out">
-      <div id="mw-draw" class="mw-draw"></div>
       <div class="mw-res"><div class="big" id="mw-big">—</div><div class="sm" id="mw-sm"></div></div>
-      <div style="display:flex;gap:8px;margin-top:12px"><button class="mw-btn" style="flex:1" onclick="mwAdd()">＋ Add to list</button></div>
+      <div id="mw-draw" class="mw-draw"></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="mw-btn" style="flex:1;padding:13px" onclick="mwAdd()">＋ Add to list</button></div>
       <p style="font-size:12px;color:#64748b;margin:10px 0 0">Theoretical weight from nominal size &amp; standard density. Forging flash/scale loss not included.</p>
     </div>
     <div class="mw-card mw-lst" id="mw-p-list"><h2>Cutting list</h2>
@@ -616,18 +699,19 @@ tbody tr:last-child td{border-bottom:none;}
       <div id="mw-msg" style="font-size:12px;color:#15803d;margin-top:6px"></div>
     </div>
   </div>
+  <div class="mw-sticky" id="mw-sticky"><div><b id="mw-sbig">—</b><small id="mw-ssub"></small></div><button class="mw-btn" onclick="mwAdd()">＋ Add</button></div>
+  <div id="mw-toast"></div>
   <div class="mw-tabs"><button id="mwt-calc" class="on" onclick="mwTab('calc')"><span>🧮</span>Calculator</button><button id="mwt-list" onclick="mwTab('list')"><span>📋</span>List <b id="mw-cnt">0</b></button></div>
 </div>
-
 <div id="plog-app">
   <div class="mw-top"><button id="pl-back" style="display:none" onclick="plBack()">←</button><div class="mw-logo">📋</div><h1>Production Log<small>Daily Production Monitoring · TE/R/PR/04</small></h1>
     <button onclick="lockAll()">🔒 Lock</button></div>
   <div class="pl-bar">
     <div class="pl-date"><button onclick="plShiftDay(-1)">‹</button><input type="date" id="pl-date" onchange="plSetDate(this.value)"><button onclick="plShiftDay(1)">›</button><button onclick="plSetDate(plToday())" style="padding:0 10px">Today</button></div>
     <select id="pl-shift" onchange="plSetS()"><option>DAY</option><option>NIGHT</option></select>
-    <label>Min achieved % <input id="pl-minach" type="number" onchange="plSetS()"></label>
-    <label>Max rejection % <input id="pl-maxrej" type="number" step="0.1" onchange="plSetS()"></label>
-    <div style="flex:1"></div>
+    <details class="pl-set"><summary>⚙ Limits</summary><div class="pl-setbox"><label>Min achieved % <input id="pl-minach" type="number" inputmode="decimal" onchange="plSetS()"></label>
+    <label>Max rejection % <input id="pl-maxrej" type="number" step="0.1" inputmode="decimal" onchange="plSetS()"></label></div></details>
+    <div class="pl-sp" style="flex:1"></div>
     <button class="mw-btn" onclick="plExportDay()">⬇ Export Day (Excel)</button>
     <button class="mw-btn sec" onclick="plExportAll()">⬇ Export All Dates</button>
   </div>
@@ -8314,7 +8398,7 @@ async function refreshSlugDashboard() {
 
 // ══════════════ PORTAL + PASSCODES ══════════════
 // Change the two passcodes here (4 digits each)
-const PASS = { tew:'0183', calc:'2580', plog:'1357' };
+const PASS = { tew:'0183', calc:'2580', plog:'0152' };
 let pe = '', target = null;
 function pickApp(t){
   target=t; pe=''; ud();
@@ -8400,7 +8484,8 @@ const mwQ=id=>document.getElementById(id);
 const mwN=(x,d=2)=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:d});
 function mwInit(){
   if(mwInited){mwCalc();return;} mwInited=true;
-  mwQ('mw-mat').innerHTML=MW_MATS.map((m,i)=>`<option value="${i}">${m[0]} — ${m[1]}</option>`).join('');
+  {const G=[[0,7,'Carbon & alloy steel'],[8,11,'Stainless steel'],[12,14,'Tool steel & cast iron'],[15,17,'Aluminium'],[18,21,'Copper alloys'],[22,24,'Titanium & Inconel'],[25,25,'Other']];
+  mwQ('mw-mat').innerHTML=G.map(g=>`<optgroup label="${g[2]}">`+MW_MATS.map((m,i)=>i>=g[0]&&i<=g[1]?`<option value="${i}">${m[0]} — ${m[1]} g/cm³</option>`:'').join('')+'</optgroup>').join('');}
   mwQ('mw-shape').innerHTML=Object.keys(MW_SH).map(k=>`<option value="${k}">${MW_SH[k].n}</option>`).join('');
   mwQ('mw-tiles').innerHTML=Object.keys(MW_SH).map((k,i)=>`<button class="mw-tile" id="tile-${k}" style="animation-delay:${i*0.06}s" onclick="mwPick('${k}')"><svg viewBox="0 0 44 44">${MW_ICON[k]}</svg>${MW_SH[k].t}</button>`).join('');
   mwQ('mw-den').value=MW_MATS[0][1]; mwShapeChg(true); mwRenderList();
@@ -8436,8 +8521,7 @@ function mwDraw(key,v,L,mode){
   mwQ('mw-draw').innerHTML=`<svg class="dr${an}" viewBox="0 0 ${W} 205">${g}${lab}${bar}</svg>`;
   mwAnim=false;
 }
-function mwMode(m){mwModeV=m;mwQ('mw-m1').className=m==='w'?'on':'';mwQ('mw-m2').className=m==='l'?'on':'';
-  mwQ('mw-lenbox').style.display=m==='w'?'block':'none';mwQ('mw-wtbox').style.display=m==='l'?'block':'none';mwCalc();}
+function mwMode(m){mwModeV=m;mwCalc();}
 function mwMatChg(){mwQ('mw-den').value=MW_MATS[mwQ('mw-mat').value][1];mwCalc();}
 function mwPick(k){mwQ('mw-shape').value=k;mwShapeChg(true);}
 function mwShapeChg(an){mwAnim=an===true||an===undefined;
@@ -8446,6 +8530,9 @@ function mwShapeChg(an){mwAnim=an===true||an===undefined;
   mwQ('mw-unit').disabled=!!s.cad; mwCalc();}
 function mwCalc(){
   if(!mwInited) return;
+  try{mwCalc0();}finally{mwSticky();}
+}
+function mwCalc0(){
   const key=mwQ('mw-shape').value,s=MW_SH[key],den=+mwQ('mw-den').value,u=+mwQ('mw-unit').value;
   const v={};s.f.forEach(f=>v[f[0]]=(+mwQ('mw-f-'+f[0]).value)*(s.cad?1:u));
   const qty=Math.max(1,Math.floor(+mwQ('mw-qty').value||1)),kerf=+mwQ('mw-kerf').value||0,bar=+mwQ('mw-bar').value||0,rate=+mwQ('mw-rate').value||0;
@@ -8453,7 +8540,7 @@ function mwCalc(){
   if(!den||den<=0) err='Enter density';
   if(s.cad){
     Wp=v.vol*den/1000; desc=`CAD volume ${v.vol} cm³ · ${MW_MATS[mwQ('mw-mat').value][0]}`; 
-    if(mwModeV==='l') err='Cut length needs a bar section (not CAD)';
+    if(mwModeV==='l'){mwModeV='w';}
   } else {
     area=s.a(v); if(!(area>0)) err=err||'Check dimensions'; kgm=area*den/1000;
     if(mwModeV==='w'){L=(+mwQ('mw-len').value)*(+mwQ('mw-lu').value);Wp=area*L*den/1e6;}
@@ -8464,9 +8551,12 @@ function mwCalc(){
   mwQ('mw-err').textContent=err;
   if(!(area<=0)||s.cad){try{mwDraw(key,v,L,mwModeV)}catch(e){}}
   if(err||!isFinite(Wp)){mwQ('mw-big').textContent='—';mwQ('mw-sm').innerHTML='';mwLast=null;return;}
+  if(!s.cad){ if(mwModeV==='w'){ if(document.activeElement!==mwQ('mw-wt')) mwQ('mw-wt').value=+Wp.toFixed(4); }
+    else if(document.activeElement!==mwQ('mw-len')) mwQ('mw-len').value=+(L/(+mwQ('mw-lu').value)).toFixed(3); }
+  else if(document.activeElement!==mwQ('mw-wt')) mwQ('mw-wt').value=+Wp.toFixed(4);
   const tot=Wp*qty; const wf=x=>x<1?mwN(x*1000,x<.01?3:1)+' g':mwN(x,3)+' kg';
   let html='';
-  if(mwModeV==='l'){mwQ('mw-big').textContent='Cut length '+mwN(L,1)+' mm';}
+  if(mwModeV==='l'){mwQ('mw-big').textContent='Length '+mwN(L,1)+' mm'+(L>=1000?' ('+mwN(L/1000,3)+' m)':'');}
   else {mwQ('mw-big').textContent=wf(Wp)+' / pc';}
   {const b=mwQ('mw-big');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
   if(!s.cad) html+=`Weight per metre: <b>${mwN(kgm,3)} kg/m</b><br>`;
@@ -8480,7 +8570,12 @@ function mwCalc(){
   mwLast={desc,qty,Wp,tot,L:s.cad?0:L,cost:rate>0?tot*rate:0};
 }
 function mwTab(t){mwQ('calc-app').dataset.tab=t;mwQ('mwt-calc').className=t==='calc'?'on':'';mwQ('mwt-list').className=t==='list'?'on':'';}
-function mwAdd(){if(!mwLast)return;mwItems.push(mwLast);mwSave();mwRenderList();}
+function mwToast(t){const e=mwQ('mw-toast');e.textContent=t;e.classList.add('on');clearTimeout(mwToast.t);mwToast.t=setTimeout(()=>e.classList.remove('on'),1600);}
+function mwStep(n){const q=mwQ('mw-qty');q.value=Math.max(1,(Math.floor(+q.value)||1)+n);mwCalc();}
+function mwSticky(){const b=mwQ('mw-big').textContent;mwQ('mw-sbig').textContent=b;mwQ('mw-ssub').textContent=mwLast?(mwLast.qty+' pcs · total '+mwN(mwLast.tot,3)+' kg'):mwQ('mw-err').textContent;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mw-seg button');if(!b)return;const w=b.parentNode;
+  w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));mwQ(w.dataset.for).value=b.dataset.v;mwCalc();});
+function mwAdd(){if(!mwLast){mwToast('Enter the size first');return;}mwItems.push(mwLast);mwSave();mwRenderList();mwToast('✓ Added to list ('+mwItems.length+')');}
 function mwSave(){try{localStorage.setItem('mw_items',JSON.stringify(mwItems))}catch(e){}}
 function mwRemove(i){mwItems.splice(i,1);mwSave();mwRenderList();}
 function mwClear(){if(mwItems.length&&confirm('Clear the whole list?')){mwItems=[];mwSave();mwRenderList();}}
@@ -8561,21 +8656,21 @@ function plOpenMach(n){
   <div id="pl-ents"></div>
   <div class="pl-form" id="pl-form"><h3 id="pf-title">＋ Add part</h3>
    <div class="pl-fg">
-    <div><label>Part name *</label><input id="pf-part" oninput="plPrev()"></div>
+    <div class="full"><label>Part name *</label><input id="pf-part" oninput="plPrev()"></div>
     <div><label>Part number</label><input id="pf-partno"></div>
     <div><label>Program no</label><input id="pf-prog"></div>
-    <div><label>Stage</label><input id="pf-stage" list="pl-stages" placeholder="1ST OP / 2ND OP / MILLING"><datalist id="pl-stages"><option>1ST OP</option><option>2ND OP</option><option>3RD OP</option><option>MILLING</option><option>DRILLING</option><option>TURNING</option><option>CUTTING</option><option>FORGING</option><option>TRIMMING</option><option>DEBURRING</option></datalist></div>
+    <div class="full"><label>Stage</label><input id="pf-stage" list="pl-stages" placeholder="1ST OP / 2ND OP / MILLING"><datalist id="pl-stages"><option>1ST OP</option><option>2ND OP</option><option>3RD OP</option><option>MILLING</option><option>DRILLING</option><option>TURNING</option><option>CUTTING</option><option>FORGING</option><option>TRIMMING</option><option>DEBURRING</option></datalist></div>
     <div><label>Cycle time (min.sec, 3.36 = 3m 36s)</label><input id="pf-cycle" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
     <div><label>Loading &amp; unloading (min.sec)</label><input id="pf-load" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
     <div><label>Part running hours</label><input id="pf-hrs" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
     <div><label>Produced qty</label><input id="pf-prod" type="number" inputmode="numeric" oninput="plPrev()"></div>
     <div><label>Rejected qty</label><input id="pf-rej" type="number" inputmode="numeric" oninput="plPrev()"></div>
     <div><label>Downtime (min) · lunch 30, tea 10</label><input id="pf-down" type="number" step="any" inputmode="decimal" oninput="plPrev()"></div>
-    <div><label>Reason for downtime</label><input id="pf-reason" placeholder="LUNCH+TEA+TEA"></div>
-    <div style="grid-column:1/-1"><label>Quick downtime (adds to the minutes)</label><div class="pl-chips"><button type="button" onclick="plBrk('LUNCH',30)">🍽 Lunch +30</button><button type="button" onclick="plBrk('TEA',10)">☕ Tea +10</button><button type="button" onclick="plBrk('LUNCH+TEA+TEA',50)">Lunch + 2 Tea = 50</button><button type="button" onclick="plBrk('',0)">Clear</button></div></div>
+    <div class="full"><label>Reason for downtime</label><input id="pf-reason" placeholder="LUNCH+TEA+TEA"></div>
+    <div class="full"><label>Quick downtime (adds to the minutes)</label><div class="pl-chips"><button type="button" onclick="plBrk('LUNCH',30)">🍽 Lunch +30</button><button type="button" onclick="plBrk('TEA',10)">☕ Tea +10</button><button type="button" onclick="plBrk('LUNCH+TEA+TEA',50)">Lunch + 2 Tea = 50</button><button type="button" onclick="plBrk('',0)">Clear</button></div></div>
    </div>
-   <div class="pl-prev" id="pf-prev"></div>
-   <div class="pl-act"><button class="mw-btn" id="pf-save" onclick="plSave('next')">Save &amp; add new part</button><button class="mw-btn sec" onclick="plSave('done')">Save &amp; done</button><button class="mw-btn sec" id="pf-cancel" style="display:none" onclick="plCancelEdit()">Cancel edit</button></div>
+   <div class="pl-dock"><div class="pl-prev" id="pf-prev"></div>
+   <div class="pl-act"><button class="mw-btn" id="pf-save" onclick="plSave('next')">Save &amp; add new part</button><button class="mw-btn sec" onclick="plSave('done')">Save &amp; done</button><button class="mw-btn sec" id="pf-cancel" style="display:none" onclick="plCancelEdit()">Cancel edit</button></div></div>
   </div>`;
   plPrev();plRenderEnt();window.scrollTo&&plQ('plog-app').scrollTo({top:0});
 }
@@ -8592,7 +8687,7 @@ function plPrev(){
   plQ('pf-prev').innerHTML=plBig(c)+`<div class="pl-stline">Status: ${c.st||'—'}</div>`;
 }
 function plClearForm(){['part','partno','prog','stage','cycle','load','hrs','prod','rej','down','reason'].forEach(i=>plQ('pf-'+i).value='');
-  plEditId=null;plQ('pf-title').textContent='＋ Add part';plQ('pf-save').textContent='Save & add new part';plQ('pf-cancel').style.display='none';plPrev();}
+  plEditId=null;plQ('pf-title').textContent='＋ Add part';plQ('pf-save').textContent='Save + next part';plQ('pf-cancel').style.display='none';plPrev();}
 function plCancelEdit(){plClearForm();}
 function plRenderEnt(){
   const el=plQ('pl-ents');if(!el)return;
