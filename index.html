@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0f172a">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TEW – Production Management System v61</title>
-<script src="https://unpkg.com/dexie/dist/dexie.js"></script>
+<script src="https://unpkg.com/dexie@4.4.7/dist/dexie.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -727,6 +727,11 @@ tbody tr:last-child td{border-bottom:none;}
 .ac-btns{display:flex;gap:8px;flex-wrap:wrap;} .ac-btns button{padding:10px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;}
 .ac-ok{background:#16a34a;color:#fff;} .ac-no{background:#fee2e2;color:#b91c1c;} .ac-gr{background:#e2e8f0;color:#334155;}
 .ac-sw{position:relative;width:58px;height:30px;border-radius:99px;background:#cbd5e1;border:0;cursor:pointer;flex:none;transition:.2s;} .ac-sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;} .ac-sw.on{background:#16a34a;} .ac-sw.on::after{left:31px;}
+
+.pl-seg{display:flex;gap:8px;} .pl-seg button{flex:1;padding:12px;border:2px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;color:#475569;} .pl-seg button.on{background:#0f172a;color:#fff;border-color:#0f172a;}
+#sh-NIGHT.on{background:#1e1b4b;border-color:#1e1b4b;} #sh-DAY.on{background:#f59e0b;border-color:#f59e0b;color:#fff;}
+#tew-home:hover{background:#c2410c!important;}
+#pl-back{display:none!important;}
 </style>
 </head>
 <body>
@@ -737,18 +742,14 @@ tbody tr:last-child td{border-bottom:none;}
 <div id="lock-screen">
   <div id="lock-box">
     <div class="ll">Thirumala Engineering Works</div>
-    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 75 · 2 JAN 2027</div>
+    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 76 · 2 JAN 2027</div>
     <div id="portal-wait" style="color:#94a3b8;padding:30px 0;font-size:14px">Checking sign-in…</div>
     <div id="portal-login" style="display:none">
       <div style="font-size:40px;margin-bottom:6px">🔐</div>
       <h2 id="lg-title" style="color:#fff;margin:0 0 14px;font-size:20px">Sign in</h2>
       <input id="lg-name" placeholder="Your full name" autocomplete="name" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box;display:none">
       <input id="lg-email" type="email" autocomplete="username" inputmode="email" placeholder="Email" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box">
-      <style>#lg-pass::-ms-reveal,#lg-pass::-ms-clear{display:none}</style>
-      <div style="position:relative;margin-bottom:10px">
-        <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')tewLogin()" style="width:100%;padding:13px 52px 13px 13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin:0;box-sizing:border-box">
-        <button type="button" id="lg-eye" onclick="tewEye()" aria-label="Show password" title="Show password" style="position:absolute;right:2px;top:0;bottom:0;width:46px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#94a3b8;cursor:pointer"><svg id="lg-eye-show" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg id="lg-eye-hide" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></button>
-      </div>
+      <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Password" onkeydown="if(event.key==='Enter')tewLogin()" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box">
       <button id="lg-btn" onclick="tewLogin()" style="width:100%;padding:14px;border:0;border-radius:8px;background:#e85d14;color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit">Sign in</button>
       <div id="lg-err" style="color:#f87171;min-height:20px;margin-top:10px;font-size:13px"></div>
       <a id="lg-sw" onclick="tewMode(TEW_MODE==='in'?'up':'in')" style="display:block;color:#fbbf24;font-size:14px;cursor:pointer;margin-bottom:8px;font-weight:700">New here? Create account</a>
@@ -770,7 +771,7 @@ tbody tr:last-child td{border-bottom:none;}
 </div>
 
 <div id="calc-app" data-tab="calc">
-  <div class="mw-top"><div class="mw-logo">⚖️</div><h1>Weight Calculator<small>Thirumala Engineering Works</small></h1>
+  <div class="mw-top"><button onclick="appHome()" style="margin-right:8px">←</button><div class="mw-logo">⚖️</div><h1>Weight Calculator<small>Thirumala Engineering Works</small></h1>
     <button onclick="lockAll()">🔒 Lock</button></div>
   <div class="mw-wrap">
     <div class="mw-card mw-in" id="mw-p-in">
@@ -820,7 +821,7 @@ tbody tr:last-child td{border-bottom:none;}
   <div class="mw-tabs"><button id="mwt-calc" class="on" onclick="mwTab('calc')"><span>🧮</span>Calculator</button><button id="mwt-list" onclick="mwTab('list')"><span>📋</span>List <b id="mw-cnt">0</b></button></div>
 </div>
 <div id="plog-app">
-  <div class="mw-top"><button id="pl-back" style="display:none" onclick="plBack()">←</button><div class="mw-logo">📋</div><h1>Production Log<small>Daily Production Monitoring · TE/R/PR/04</small></h1>
+  <div class="mw-top"><button id="pl-home" onclick="plNav()" style="margin-right:8px">←</button><button id="pl-back" onclick="plBack()">←</button><div class="mw-logo">📋</div><h1>Production Log<small>Daily Production Monitoring · TE/R/PR/04</small></h1>
     <button onclick="lockAll()">🔒 Lock</button></div>
   <div class="pl-tabs"><button id="plv-m" class="on" onclick="plView('m')">🏭 Machines</button><button id="plv-d" onclick="plView('d')">📊 Dashboard</button></div>
   <div class="pl-bar">
@@ -855,6 +856,7 @@ tbody tr:last-child td{border-bottom:none;}
 <!-- HEADER -->
 <div class="header">
   <div class="header-logo">
+    <button id="tew-home" onclick="appHome()" title="Back to menu" style="background:#e85d14;color:#fff;border:0;border-radius:10px;width:44px;height:44px;font-size:22px;font-weight:800;cursor:pointer;margin-right:12px;flex:none">←</button>
     <div class="header-tew-badge">TEW</div>
     <div class="header-brand">
       <h1>Thirumala Engineering Works</h1>
@@ -2603,7 +2605,9 @@ function goPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('page-' + id).classList.add('active');
-  event.currentTarget && event.currentTarget.classList.add('active');
+  const ev=(typeof event!=='undefined')?event:null;
+  const nav=(ev&&ev.currentTarget&&ev.currentTarget.classList&&ev.currentTarget.classList.contains('nav-item'))?ev.currentTarget:[...document.querySelectorAll('.nav-item')].find(n=>(n.getAttribute('onclick')||'').includes("goPage('"+id+"')"));
+  if(nav)nav.classList.add('active');
   if (id === 'dashboard') refreshDashboard();
   if (id === 'companies') loadCompanies();
   if (id === 'components') { loadComponentCompanySelect(); loadComponents(); }
@@ -8080,10 +8084,10 @@ function setEndBit(pct) {
     b.style.fontWeight = 'normal';
     b.style.color = '#374151';
   });
-  event.target.style.border = '2px solid #e85d14';
+  if(typeof event!=='undefined'&&event&&event.target){event.target.style.border = '2px solid #e85d14';
   event.target.style.background = '#fff5f0';
   event.target.style.fontWeight = '700';
-  event.target.style.color = '#e85d14';
+  event.target.style.color = '#e85d14';}
 }
 
 // Show kg + tons when total loss entered
@@ -8537,6 +8541,14 @@ function openApp(t){
   if(t==='calc') mwInit();
   if(t==='plog') plInit();
 }
+function appHome(){
+  if(!TEW_USER)return lockAll();
+  sessionStorage.removeItem('tew_app');
+  ['calc-app','plog-app','ac-app'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});
+  document.body.classList.remove('tew-in');document.body.style.overflow='';
+  const ls=document.getElementById('lock-screen');ls.classList.remove('unlock');ls.style.display='flex';tewShow('portal-pick');
+}
+function plNav(){if(plCur||plSetCur)plBack();else appHome();}
 function lockAll(){
   sessionStorage.removeItem('tew_app');
   try{firebase.auth().signOut().finally(()=>location.reload());}catch(e){location.reload();}
@@ -8568,7 +8580,7 @@ function mwInit(){
   mwQ('mw-den').value=MW_MATS[0][1]; mwShapeChg(true); mwRenderList();
 }
 
-const MW_ICON={round:'<circle cx="22" cy="22" r="14"/>',square:'<rect x="9" y="9" width="26" height="26" rx="2"/>',hex:'<polygon points="36,22 29,34 15,34 8,22 15,10 29,10"/>',flat:'<rect x="4" y="16" width="36" height="12" rx="2"/>',pipe:'<path fill-rule="evenodd" d="M22 6a16 16 0 1 0 .01 0zM22 15a7 7 0 1 1-.01 0z"/>',tube:'<path fill-rule="evenodd" d="M8 10h28v24H8zM14 16v12h16V16z"/>',angle:'<polygon points="9,8 17,8 17,27 36,27 36,35 9,35"/>',cad:'<polygon points="22,6 37,14 37,30 22,38 7,30 7,14"/><polyline points="7,14 22,22 37,14 M22,22 22,38"/>'};
+const MW_ICON={round:'<circle cx="22" cy="22" r="14"/>',square:'<rect x="9" y="9" width="26" height="26" rx="2"/>',hex:'<polygon points="36,22 29,34 15,34 8,22 15,10 29,10"/>',flat:'<rect x="4" y="16" width="36" height="12" rx="2"/>',pipe:'<path fill-rule="evenodd" d="M22 6a16 16 0 1 0 .01 0zM22 15a7 7 0 1 1-.01 0z"/>',tube:'<path fill-rule="evenodd" d="M8 10h28v24H8zM14 16v12h16V16z"/>',angle:'<polygon points="9,8 17,8 17,27 36,27 36,35 9,35"/>',cad:'<polygon points="22,6 37,14 37,30 22,38 7,30 7,14"/><polyline points="7,14 22,22 37,14"/><line x1="22" y1="22" x2="22" y2="38"/>'};
 function mwDraw(key,v,L,mode){
   const s=MW_SH[key],W=260,cx=130,cy=78,M=108;let g='',lab='';
   const an=mwAnim?' anim':'';
@@ -8591,7 +8603,7 @@ function mwDraw(key,v,L,mode){
   else if(key==='angle'){const sc=Math.min(150/v.a,110/v.b),a=v.a*sc,b=v.b*sc,t=Math.max(4,v.t*sc),x0=cx-a/2,y0=cy-b/2;
     g=`<polygon ${P} points="${x0},${y0} ${x0+t},${y0} ${x0+t},${y0+b-t} ${x0+a},${y0+b-t} ${x0+a},${y0+b} ${x0},${y0+b}"/>`;
     lab=dimH(x0,x0+a,y0+b+10,f(v.a)+' × '+f(v.b)+' × '+f(v.t));}
-  else{g=`<g class="cube"><polygon ${P} points="${cx},${cy-54} ${cx+52},${cy-26} ${cx+52},${cy+30} ${cx},${cy+58} ${cx-52},${cy+30} ${cx-52},${cy-26}"/><polyline class="dm" points="${cx-52},${cy-26} ${cx},${cy} ${cx+52},${cy-26} M${cx},${cy} ${cx},${cy+58}"/></g>`;
+  else{g=`<g class="cube"><polygon ${P} points="${cx},${cy-54} ${cx+52},${cy-26} ${cx+52},${cy+30} ${cx},${cy+58} ${cx-52},${cy+30} ${cx-52},${cy-26}"/><polyline class="dm" points="${cx-52},${cy-26} ${cx},${cy} ${cx+52},${cy-26}"/><line class="dm" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+58}"/></g>`;
     lab=`<g class="lbl"><text x="${cx}" y="${cy+82}" text-anchor="middle">Volume ${mwN(v.vol,2)} cm³</text></g>`;}
   let bar='';
   if(!s.cad&&L>0){bar=`<g class="lbl"><rect class="bar" x="${cx-70}" y="192" width="140" height="8" rx="3"/><text x="${cx}" y="187" text-anchor="middle">${mode==='l'?'Cut length':'L'} = ${mwN(L/(+mwQ('mw-lu').value>1&&mode!=='l'?1:1),1)} mm</text></g>`;}
@@ -8681,6 +8693,10 @@ const PL_MACH=[];(function(){let n=0;PL_GROUPS.forEach(g=>g[1].forEach(nm=>PL_MA
 const PL_DEBURR=[7,11],PL_TOOLS=['Bench Grinder','AG4 Wheel'];
 // Cutting machines (S.NO 1 and 2): no Program No, bar loading & unloading dropdown
 const PL_CUT=[1,2];
+const PL_PROG=[12,13,14,15,16,17,18]; // Program no only on CNC 1-3 and VMC 1-4
+const PL_STAGES_BASE=['BILLET','BILLET HEATING','1ST OP','2ND OP','3RD OP','CUTTING','FORGING','TRIMMING','DEBURRING','MILLING','DRILLING','TURNING'];
+function plCustomStages(){try{return JSON.parse(localStorage.getItem('pl_stages')||'[]')}catch(e){return[]}}
+function plOps(){try{return JSON.parse(localStorage.getItem('pl_ops')||'[]')}catch(e){return[]}}
 const PL_BAR_OPTS=[30,45,50];
 // Forging sets, in process order (heating -> forging -> trimming). Edit member numbers here to change a set.
 const PL_SETS=[
@@ -8840,6 +8856,15 @@ function plChipsRender(){
   const el=plQ('pf-chips');if(!el)return;
   el.innerHTML=PL_CHIPS.map(c=>`<button type="button" onclick="plBrk('${c[0]}')">${c[1]} +${c[2]}${plBrkCnt[c[0]]?` <b class="pl-cnt">×${plBrkCnt[c[0]]}</b>`:''}</button>`).join('')+'<button type="button" onclick="plBrkLT()">Lunch + 2 Tea = 60</button><button type="button" class="pl-clr" onclick="plBrkClear()">Clear</button>';
 }
+function plStageList(){return [...new Set(PL_STAGES_BASE.concat(plCustomStages()))];}
+function plStageOpts(sel){return '<option value="">— Select stage —</option>'+plStageList().map(x=>`<option${x===sel?' selected':''}>${plEsc(x)}</option>`).join('')+'<option value="__new">＋ New stage…</option>';}
+function plSetStage(v){const el=plQ('pf-stage');if(!el)return;if(v&&![...el.options].some(o=>o.value===v)){const o=document.createElement('option');o.textContent=v;el.insertBefore(o,el.options[el.options.length-1]);}el.value=v||'';}
+function plStageChg(){const el=plQ('pf-stage');if(el.value!=='__new')return plPrev();
+  const n=(prompt('Name of the new stage (example: SHOT BLASTING)')||'').trim().toUpperCase();
+  if(!n){el.value='';return;}
+  const c=plCustomStages();if(!plStageList().includes(n)){c.push(n);try{localStorage.setItem('pl_stages',JSON.stringify(c))}catch(e){}}
+  el.innerHTML=plStageOpts(n);el.value=n;}
+function plSh(v){const h=plQ('pf-shift');if(!h)return;h.value=v;['DAY','NIGHT'].forEach(k=>{const b=plQ('sh-'+k);if(b)b.className=k===v?'on':'';});}
 function plBrk(k){const c=PL_CHIPS.find(x=>x[0]===k),d=plQ('pf-down'),r=plQ('pf-reason');
   plBrkCnt[k]++;d.value=(+d.value||0)+c[2];r.value=r.value?r.value+'+'+c[3]:c[3];plChipsRender();plPrev();}
 function plBrkLT(){plBrk('lunch');plBrk('tea');plBrk('tea');}
@@ -8854,6 +8879,7 @@ function plOpenMach(n){
   <div id="pl-ents"></div>
   <div class="pl-form" id="pl-form"><h3 id="pf-title">＋ Add part</h3>
    <div class="pl-fg">
+    <div class="full"><label>Shift</label><div class="pl-seg"><button type="button" id="sh-DAY" onclick="plSh('DAY')">☀️ Day</button><button type="button" id="sh-NIGHT" onclick="plSh('NIGHT')">🌙 Night</button></div><input type="hidden" id="pf-shift"></div>
     <div class="full"><label>Company * <small>(from Master Data)</small></label><select id="pf-co" onchange="plCoChg()"></select></div>
     <div class="full"><label>Part * <small>(all parts of the company)</small></label><select id="pf-comp" onchange="plCompChg()" disabled></select></div>
     <div class="full pl-new" id="pf-newbox" style="display:none"><b id="nb-title"></b>
@@ -8862,8 +8888,9 @@ function plOpenMach(n){
     <div><label>Part name</label><input id="pf-part" readonly oninput="plPrev()"></div>
     <div><label>Part number</label><input id="pf-partno" readonly></div>
     ${PL_DEBURR.includes(n)?`<div class="full"><label>Deburring tool * <small>(Bench Grinder and AG4 wheel are the same process)</small></label><select id="pf-tool"><option value="">— Select tool —</option>${PL_TOOLS.map(t=>`<option>${t}</option>`).join('')}</select></div>`:''}
-    ${cut?'':'<div><label>Program no</label><input id="pf-prog"></div>'}
-    <div ${cut?'class="full"':''}><label>Stage</label><input id="pf-stage" list="pl-stages" placeholder="1ST OP / 2ND OP / MILLING"><datalist id="pl-stages"><option>1ST OP</option><option>2ND OP</option><option>3RD OP</option><option>MILLING</option><option>DRILLING</option><option>TURNING</option><option>CUTTING</option><option>FORGING</option><option>TRIMMING</option><option>DEBURRING</option></datalist></div>
+    ${PL_PROG.includes(n)?'<div><label>Program no</label><input id="pf-prog"></div>':''}
+    <div ${PL_PROG.includes(n)?'':'class="full"'}><label>Stage</label><select id="pf-stage" onchange="plStageChg()">${plStageOpts('')}</select></div>
+    <div class="full"><label>Operator name</label><input id="pf-op" list="pl-ops" autocomplete="off" placeholder="Type or pick operator"><datalist id="pl-ops">${plOps().map(o=>`<option>${plEsc(o)}</option>`).join('')}</datalist></div>
     <div><label>Cycle time (min.sec, 3.36 = 3m 36s)</label><input id="pf-cycle" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
     <div><label>Loading &amp; unloading (min.sec)</label><input id="pf-load" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
     ${cut?`<div class="full"><label>Bar loading &amp; unloading time (min) <small>counted as lost time</small></label><select id="pf-bar" onchange="plPrev()"><option value="0">— none —</option>${PL_BAR_OPTS.map(x=>`<option value="${x}">${x} min</option>`).join('')}</select></div>`:''}
@@ -8878,7 +8905,7 @@ function plOpenMach(n){
    <div class="pl-dock"><div class="pl-prev" id="pf-prev"></div>
    <div class="pl-act"><button class="mw-btn" id="pf-save" onclick="plSave('next')">Save + next part</button><button class="mw-btn sec" onclick="plSave('done')">Save &amp; done</button><button class="mw-btn sec" id="pf-cancel" style="display:none" onclick="plCancelEdit()">Cancel edit</button></div></div>
   </div>`;
-  plChipsRender();plPrev();plRenderEnt();plQ('plog-app').scrollTo({top:0});
+  plChipsRender();plSh(plS.shift);plPrev();plRenderEnt();plQ('plog-app').scrollTo({top:0});
   plLoadMaster().then(()=>{
     if(!plQ('pf-co'))return;
     if(plMaster.ok){plFillCo('');plFillParts('','');plSetLinked(true);}
@@ -8889,7 +8916,7 @@ function plBack(){plCur=null;plSetCur=null;plEditId=null;plQ('pl-mach').style.di
 function plRead(){const g=id=>{const e=plQ('pf-'+id);return e?e.value.trim():''},n=id=>{const e=plQ('pf-'+id);return e?(+e.value||0):0};
   const coId=g('co'),cpId=g('comp'),co=plMaster.co.find(c=>String(c.id)===coId);
   return {companyId:coId&&coId!=='__new'?Number(coId):null,companyName:co?co.name:(plRead.keepCo||''),compId:cpId&&cpId!=='__new'?Number(cpId):null,
-    part:g('part'),partNo:g('partno'),prog:g('prog'),stage:g('stage').toUpperCase(),cycle:n('cycle'),load:n('load'),barLoad:n('bar'),tool:g('tool'),hrs:n('hrs'),produced:n('prod'),rejected:n('rej'),down:n('down'),reason:g('reason').toUpperCase()};}
+    part:g('part'),partNo:g('partno'),prog:g('prog'),stage:g('stage').toUpperCase(),cycle:n('cycle'),load:n('load'),barLoad:n('bar'),tool:g('tool'),operator:g('op'),shift:g('shift')||plS.shift,hrs:n('hrs'),produced:n('prod'),rejected:n('rej'),down:n('down'),reason:g('reason').toUpperCase()};}
 function plBig(c){const a=c.ach*100;
   const ac=!c.target?'bg-n':a>=plS.minAch?'bg-g':a>=plS.minAch-20?'bg-w':'bg-r',rc=c.rejp*100>plS.maxRej?'bg-r':'bg-g';
   return `<div class="pl-big"><div class="bg-tg"><b>${plN(c.target)}</b><span>Target</span></div><div class="bg-ok"><b>${plN(c.ok)}</b><span>OK qty</span></div><div class="${ac}"><b>${c.target?plN(a,1)+'%':'—'}</b><span>Achieved</span></div><div class="${rc}"><b>${plN(c.rejp*100,1)}%</b><span>Rejection</span></div></div>`;}
@@ -8898,7 +8925,7 @@ function plPrev(){
   el.innerHTML=plBig(c)+`<div class="pl-stline">Status: ${c.st||'—'}</div>`;
 }
 function plClearForm(){['part','partno','prog','stage','cycle','load','hrs','prod','rej','down','reason'].forEach(i=>{const e=plQ('pf-'+i);if(e)e.value='';});
-  if(plQ('pf-bar'))plQ('pf-bar').value='0';
+  if(plQ('pf-bar'))plQ('pf-bar').value='0';if(plQ('pf-tool'))plQ('pf-tool').value='';
   if(plQ('pf-co')&&plMaster.ok){plFillCo('');plFillParts('','');plSetLinked(true);}
   Object.keys(plBrkCnt).forEach(k=>plBrkCnt[k]=0);plChipsRender();plNewCancel();plRead.keepCo='';
   plEditId=null;plQ('pf-title').textContent='＋ Add part';plQ('pf-save').textContent='Save + next part';plQ('pf-cancel').style.display='none';if(plQ('pf-syncw'))plQ('pf-syncw').style.display='';plPrev();}
@@ -8915,19 +8942,19 @@ function plRenderEnt(){
   el.innerHTML=es.length?es.map(e=>{const c=plCalc(e);const cls=c.st==='OK'?'good':c.st?'bad':'';
     const co=e.companyName?`<span class="pl-co">🏢 ${plEsc(e.companyName)}</span>`:'';
     if(e.ph)return `<div class="pl-ent ph"><div class="pl-eh"><b>${plEsc(e.part)}</b><span class="pl-chip">⏳ Waiting for numbers</span></div>${co}<p class="pl-phnote">Added from the set${e.linkId?' (linked)':''}. Fill this machine's cycle time, hours and quantities.</p><div class="pl-act"><button class="mw-btn" style="padding:8px 16px" onclick="plEdit('${e.id}')">✏️ Fill numbers</button><button class="mw-btn sec" style="padding:8px 14px;color:#b91c1c" onclick="plDel('${e.id}')">🗑 Remove</button></div></div>`;
-    return `<div class="pl-ent"><div class="pl-eh"><b>${plEsc(e.part)}</b><span class="pl-chip ${cls}">${c.st||'—'}</span></div>${co}${e.linkId?'<span class="pl-co">🔗 linked</span>':''}
-    ${plBig(c)}${plFlowLine(e)}<div class="pl-kv"><div><span>Part no</span><b>${plEsc(e.partNo)||'—'}</b></div>${PL_CUT.includes(e.mid)?'':`<div><span>Program</span><b>${plEsc(e.prog)||'—'}</b></div>`}<div><span>Stage</span><b>${plEsc(e.stage)||'—'}</b></div>${e.tool?`<div><span>Tool</span><b>${plEsc(e.tool)}</b></div>`:''}<div><span>Cycle</span><b>${e.cycle||0}</b></div><div><span>Load/unload</span><b>${e.load||0}</b></div>${+e.barLoad?`<div><span>Bar load/unload</span><b>${e.barLoad} min</b></div>`:''}<div><span>Run hours</span><b>${e.hrs||0}</b></div><div><span>Produced</span><b>${plN(c.prod)}</b></div><div><span>Rejected</span><b>${plN(c.rej)}</b></div><div><span>Downtime</span><b>${plN(plDownTot(e),2)} min</b></div><div><span>Reason</span><b>${plEsc(plReasonTxt(e))||'—'}</b></div></div>
+    return `<div class="pl-ent"><div class="pl-eh"><b>${plEsc(e.part)}</b><span class="pl-chip ${cls}">${c.st||'—'}</span></div>${co}<span class="pl-co">${e.shift==='NIGHT'?'🌙 Night':'☀️ Day'}</span>${e.operator?`<span class="pl-co">👷 ${plEsc(e.operator)}</span>`:''}${e.linkId?'<span class="pl-co">🔗 linked</span>':''}
+    ${plBig(c)}${plFlowLine(e)}<div class="pl-kv"><div><span>Part no</span><b>${plEsc(e.partNo)||'—'}</b></div>${PL_PROG.includes(e.mid)?`<div><span>Program</span><b>${plEsc(e.prog)||'—'}</b></div>`:''}<div><span>Stage</span><b>${plEsc(e.stage)||'—'}</b></div>${e.tool?`<div><span>Tool</span><b>${plEsc(e.tool)}</b></div>`:''}<div><span>Cycle</span><b>${e.cycle||0}</b></div><div><span>Load/unload</span><b>${e.load||0}</b></div>${+e.barLoad?`<div><span>Bar load/unload</span><b>${e.barLoad} min</b></div>`:''}<div><span>Run hours</span><b>${e.hrs||0}</b></div><div><span>Produced</span><b>${plN(c.prod)}</b></div><div><span>Rejected</span><b>${plN(c.rej)}</b></div><div><span>Downtime</span><b>${plN(plDownTot(e),2)} min</b></div><div><span>Reason</span><b>${plEsc(plReasonTxt(e))||'—'}</b></div></div>
     <div class="pl-act" style="margin-top:8px"><button class="mw-btn sec" style="padding:5px 14px" onclick="plEdit('${e.id}')">✏️ Edit</button><button class="mw-btn sec" style="padding:5px 14px;color:#b91c1c" onclick="plDel('${e.id}')">🗑 Delete</button></div></div>`;}).join(''):'<p style="color:#64748b;font-size:13px">No parts entered for this machine on this date yet. Fill the form below.</p>';
 }
 async function plEdit(id){const e=plData.find(x=>x.id===id);if(!e)return;plEditId=id;
   await plLoadMaster();
   if(plMaster.ok&&plQ('pf-co')){plFillCo(e.companyId||'');plFillParts(e.companyId||'',e.compId||'');plSetLinked(!!e.compId);}
   plRead.keepCo=e.companyName||'';
-  const set={part:e.part,partno:e.partNo,prog:e.prog,stage:e.stage,cycle:e.cycle,load:e.load,hrs:e.hrs,prod:e.ph?'':e.produced,rej:e.ph?'':e.rejected,down:e.ph?'':e.down,reason:e.reason,bar:e.barLoad||0,tool:e.tool||''};
+  plSetStage(e.stage||'');const set={part:e.part,partno:e.partNo,prog:e.prog,op:e.operator||'',cycle:e.cycle,load:e.load,hrs:e.hrs,prod:e.ph?'':e.produced,rej:e.ph?'':e.rejected,down:e.ph?'':e.down,reason:e.reason,bar:e.barLoad||0,tool:e.tool||''};
   for(const k in set){const f=plQ('pf-'+k);if(f)f.value=set[k]==null?'':set[k];}
   Object.keys(plBrkCnt).forEach(k=>plBrkCnt[k]=0);
   if(e.dt)PL_CHIPS.forEach(c=>plBrkCnt[c[0]]=Math.round((+e.dt[c[0]]||0)/c[2]));
-  plChipsRender();
+  plChipsRender();plSh(e.shift||plS.shift);
   plQ('pf-title').textContent=e.ph?'✏️ Fill numbers':'✏️ Edit part';plQ('pf-save').textContent='Update part';plQ('pf-cancel').style.display='';
   if(plQ('pf-syncw'))plQ('pf-syncw').style.display='none';
   plPrev();plQ('pl-form').scrollIntoView({behavior:'smooth'});}
@@ -8940,7 +8967,9 @@ async function plDel(id){
     plMsg('Deleted');
   }catch(er){plMsg('⚠ '+er.message);}
 }
-async function plSave(mode){
+let plSaving=false;
+async function plSave(mode){if(plSaving)return;plSaving=true;const b=plQ('pf-save');if(b)b.disabled=true;try{await plSave0(mode);}finally{plSaving=false;if(plQ('pf-save'))plQ('pf-save').disabled=false;}}
+async function plSave0(mode){
   const v=plRead();
   if(plMaster.ok&&!v.compId&&!plEditId&&plQ('pf-co'))return plMsg('Select the company and the part');
   if(!v.part)return plMsg('Select the company and the part');
@@ -8949,7 +8978,8 @@ async function plSave(mode){
   const fs=plDb();if(!fs)return plMsg('Not connected to cloud yet');
   const m=PL_MACH.find(x=>x.n===plCur),set=plSetOf(m.n),col=fs.collection('prodlog');
   const rec=Object.assign({date:plDate,mid:m.n,machine:m.name,ph:false,dt:plDtParts(v.down),by:(typeof TEW_USER!=='undefined'&&TEW_USER?TEW_USER.email:'')},v);
-  if(PL_CUT.includes(m.n))rec.prog='';
+  if(!PL_PROG.includes(m.n))rec.prog='';
+  if(v.operator){const o=plOps().filter(x=>x.toLowerCase()!==v.operator.toLowerCase());o.unshift(v.operator);try{localStorage.setItem('pl_ops',JSON.stringify(o.slice(0,30)))}catch(e){}}
   const shared=e=>({companyId:rec.companyId,companyName:rec.companyName,compId:rec.compId,part:rec.part,partNo:rec.partNo});
   try{
     let target=plEditId,linkId=null;
@@ -8962,15 +8992,15 @@ async function plSave(mode){
       rec.linkId=old.linkId||linkId||(ex&&ex.linkId)||('L'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
     }else if(old.linkId)rec.linkId=old.linkId;
     if(target){
-      rec.upd=Date.now();if(old.ph)rec.shift=old.shift||plS.shift;
+      rec.upd=Date.now();
       await col.doc(target).set(rec,{merge:true});
-    }else{rec.shift=plS.shift;rec.ts=Date.now();await col.add(rec);}
+    }else{rec.shift=v.shift||plS.shift;rec.ts=Date.now();await col.add(rec);}
     if(set&&rec.compId){
       const others=sibs(),nowTs=Date.now();let k=1;
       for(const x of set.members.filter(y=>y!==m.n)){
         const has=others.filter(e=>e.mid===x);
         if(!has.length){
-          await col.add(Object.assign({date:plDate,mid:x,machine:PL_MACH.find(y=>y.n===x).name,shift:plS.shift,ts:nowTs+k++,linkId:rec.linkId,ph:true,prog:'',stage:'',cycle:0,load:0,barLoad:0,produced:0,rejected:0,hrs:rec.hrs,down:rec.down,reason:rec.reason,dt:rec.dt||{}},shared()));
+          await col.add(Object.assign({date:plDate,mid:x,machine:PL_MACH.find(y=>y.n===x).name,shift:rec.shift||plS.shift,ts:nowTs+k++,linkId:rec.linkId,ph:true,prog:'',stage:'',cycle:0,load:0,barLoad:0,produced:0,rejected:0,hrs:rec.hrs,down:rec.down,reason:rec.reason,dt:rec.dt||{}},shared()));
         }else for(const e of has){
           const up=Object.assign({linkId:rec.linkId},shared());
           if(e.ph)Object.assign(up,{hrs:rec.hrs,down:rec.down,reason:rec.reason,dt:rec.dt||{}});
@@ -9003,12 +9033,12 @@ function plRenderSetPage(){
   plQ('pl-mach').innerHTML=h;
 }
 
-const PL_LOGO="data:image/png;base64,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";
+const PL_LOGO="data:image/png;base64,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";
 function plReport(){
   const L=plData.filter(e=>!e.ph);if(!L.length)return plMsg('No entries on this date for a report');
   const cs=L.map(plCalc),T=k=>cs.reduce((a,b)=>a+b[k],0),tg=T('target'),ok=T('ok'),pr=T('prod'),rj=T('rej'),dn=L.reduce((a,e)=>a+plDownTot(e),0);
   const ach=tg?ok/tg*100:0,rows=PL_MACH.filter(m=>L.some(e=>e.mid===m.n)).map(m=>L.filter(e=>e.mid===m.n).map(e=>{const c=plCalc(e);
-    return `<tr><td>${m.n}</td><td>${plEsc(m.name)}</td><td>${plEsc(e.companyName||'')}</td><td>${plEsc(e.part)}<br><small>${plEsc(e.partNo||'')}${e.tool?' · '+plEsc(e.tool):''}</small></td><td>${e.cycle||0}</td><td>${e.hrs||0}</td><td class=n>${plN(c.target)}</td><td class=n>${plN(c.prod)}</td><td class=n><b>${plN(c.ok)}</b></td><td class=n>${plN(c.rej)}</td><td class=n style="color:${plColr(c.ach*100)}"><b>${c.target?plN(c.ach*100,1)+'%':'—'}</b></td><td class=n>${plN(c.rejp*100,1)}%</td><td class=n>${plN(plDownTot(e),1)}</td><td>${plEsc(plReasonTxt(e))}</td><td>${c.st||''}</td></tr>`;}).join('')).join('');
+    return `<tr><td>${m.n}</td><td>${plEsc(m.name)}</td><td>${plEsc(e.companyName||'')}</td><td>${plEsc(e.part)}<br><small>${plEsc(e.partNo||'')}${e.tool?' · '+plEsc(e.tool):''}</small></td><td>${e.shift==='NIGHT'?'Night':'Day'}</td><td>${plEsc(e.stage||'')}</td><td>${plEsc(e.operator||'')}</td><td>${e.cycle||0}</td><td>${e.hrs||0}</td><td class=n>${plN(c.target)}</td><td class=n>${plN(c.prod)}</td><td class=n><b>${plN(c.ok)}</b></td><td class=n>${plN(c.rej)}</td><td class=n style="color:${plColr(c.ach*100)}"><b>${c.target?plN(c.ach*100,1)+'%':'—'}</b></td><td class=n>${plN(c.rejp*100,1)}%</td><td class=n>${plN(plDownTot(e),1)}</td><td>${plEsc(plReasonTxt(e))}</td><td>${c.st||''}</td></tr>`;}).join('')).join('');
   const sets=PL_SETS.map(st=>{const ents=L.filter(e=>st.members.includes(e.mid));if(!ents.length)return '';
     const keys=[...new Set(ents.map(e=>e.linkId||('s'+e.id)))];
     return `<h3>${st.name}: ${st.members.map((n,i)=>st.steps[i]).join(' &rarr; ')}</h3><table><tr><th>Part</th>${st.members.map((n,i)=>`<th>${st.steps[i]}<br><small>${plEsc(PL_MACH.find(x=>x.n===n).name)}</small></th>`).join('')}</tr>`+keys.map(k=>{const g=ents.filter(e=>(e.linkId||('s'+e.id))===k);return `<tr><td>${plEsc(g[0].part)}</td>${st.members.map(n=>{const e=g.find(x=>x.mid===n);const ee=g.filter(x=>x.mid===n&&!x.ph);return `<td class=n>${ee.length?plN(ee.reduce((a,x)=>a+plCalc(x).ok,0))+' OK'+(ee.some(x=>x.tool)?'<br><small>'+[...new Set(ee.map(x=>x.tool).filter(Boolean))].join(' + ')+'</small>':''):'—'}</td>`}).join('')}</tr>`}).join('')+'</table>';}).join('');
@@ -9018,9 +9048,9 @@ function plReport(){
   table{width:100%;border-collapse:collapse;margin:6px 0 14px}th,td{border:1px solid #cbd5e1;padding:4px 5px;text-align:left}th{background:#f1f5f9;font-size:10px;text-transform:uppercase}.n{text-align:right}h3{margin:14px 0 2px;color:#1b3cae}small{color:#64748b}
   .pb{position:fixed;right:14px;top:10px;padding:10px 18px;background:#e85d14;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}@media print{.pb{display:none}body{margin:8mm}}@page{size:A4 landscape;margin:8mm}
   </style></head><body><button class="pb" onclick="window.print()">Print / Save as PDF</button>
-  <div class="hd"><img src="${PL_LOGO}"><div><h1>Thirumala Engineering Works</h1><p>Daily Production Monitoring Report (TE/R/PR/04) &nbsp;|&nbsp; Date: <b>${plFmt(plDate)}</b> &nbsp;|&nbsp; Shift: <b>${plS.shift}</b></p></div></div>
+  <div class="hd"><img src="${PL_LOGO}"><div><h1>Thirumala Engineering Works</h1><p>Daily Production Monitoring Report (TE/R/PR/04) &nbsp;|&nbsp; Date: <b>${plFmt(plDate)}</b> &nbsp;|&nbsp; Shift: <b>${[...new Set(L.map(e=>e.shift==='NIGHT'?'Night':'Day'))].join(' + ')}</b></p></div></div>
   <div class="k"><div><b>${plN(pr)}</b><span>Produced</span></div><div style="background:#0891b2"><b>${plN(ok)}</b><span>OK qty</span></div><div style="background:${plColr(ach)}"><b>${tg?plN(ach,1)+'%':'—'}</b><span>Achieved</span></div><div style="background:${(pr?rj/pr*100:0)>plS.maxRej?'#dc2626':'#16a34a'}"><b>${plN(pr?rj/pr*100:0,1)}%</b><span>Rejection</span></div><div style="background:#64748b"><b>${plN(dn)}</b><span>Downtime min</span></div></div>
-  <table><tr><th>S.No</th><th>Machine</th><th>Company</th><th>Part</th><th>Cycle</th><th>Hrs</th><th>Target</th><th>Produced</th><th>OK</th><th>Rej</th><th>Achv</th><th>Rej %</th><th>Down</th><th>Reason</th><th>Status</th></tr>${rows}</table>${sets}
+  <table><tr><th>S.No</th><th>Machine</th><th>Company</th><th>Part</th><th>Shift</th><th>Stage</th><th>Operator</th><th>Cycle</th><th>Hrs</th><th>Target</th><th>Produced</th><th>OK</th><th>Rej</th><th>Achv</th><th>Rej %</th><th>Down</th><th>Reason</th><th>Status</th></tr>${rows}</table>${sets}
   <p style="margin-top:30px;display:flex;justify-content:space-between"><span>Prepared by: ____________</span><span>Production In-charge: ____________</span><span>Manager: ____________</span></p></body></html>`;
   const w=window.open(URL.createObjectURL(new Blob([h],{type:'text/html'})),'_blank');if(!w)plMsg('Allow pop-ups to see the report');
 }
@@ -9088,29 +9118,29 @@ function plDashRender(){
 const PL_B={top:{style:'thin',color:{rgb:'000000'}},bottom:{style:'thin',color:{rgb:'000000'}},left:{style:'thin',color:{rgb:'000000'}},right:{style:'thin',color:{rgb:'000000'}}};
 function plSt(ws,r,c,s){const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:'s',v:''};ws[a].s=s;}
 function plRowVals(e,sno,mname){const c=plCalc(e);
-  return [sno,mname,e.part||'',e.partNo||'',PL_CUT.includes(e.mid)?'':(e.prog||''),(e.stage||'')+(e.tool?((e.stage?' - ':'')+e.tool.toUpperCase()):''),+e.cycle||0,+e.load||0,+e.hrs||0,c.target,c.prod,c.ok,c.ach,c.rej,c.rejp,plDownTot(e),plReasonTxt(e),c.st];}
+  return [sno,mname,e.part||'',e.partNo||'',PL_PROG.includes(e.mid)?(e.prog||''):'',(e.stage||'')+(e.tool?((e.stage?' - ':'')+e.tool.toUpperCase()):''),+e.cycle||0,+e.load||0,+e.hrs||0,c.target,c.prod,c.ok,c.ach,c.rej,c.rejp,plDownTot(e),plReasonTxt(e),c.st];}
 function plDayWb(date,list){
-  const W=18,E=()=>Array(W).fill('');const aoa=[],merges=[],kinds=[];const mg=(r1,c1,r2,c2)=>merges.push({s:{r:r1,c:c1},e:{r:r2,c:c2}});
+  const W=20,E=()=>Array(W).fill('');const aoa=[],merges=[],kinds=[];const mg=(r1,c1,r2,c2)=>merges.push({s:{r:r1,c:c1},e:{r:r2,c:c2}});
   for(let i=0;i<4;i++){aoa.push(E());kinds.push('top');}
   aoa[0][0]='TEW';aoa[0][2]='THIRUMALA ENGINEERING WORKS\nDAILY PRODUCTION MONITORING LOG';aoa[0][15]='DOC NO : TE/R/PR/04';aoa[2][15]='DOC REV NO & DATE : 01 & 26.12.2026';
-  mg(0,0,3,1);mg(0,2,3,14);mg(0,15,1,17);mg(2,15,3,17);
-  aoa.push(E());kinds.push('blank');mg(4,0,4,17);
+  mg(0,0,3,1);mg(0,2,3,14);mg(0,15,1,19);mg(2,15,3,19);
+  aoa.push(E());kinds.push('blank');mg(4,0,4,19);
   const shifts=[...new Set(list.map(e=>e.shift).filter(Boolean))].join(' / ')||plS.shift;
   const r=E();r[0]='DATE';r[2]=plFmt(date);r[4]='SHIFT';r[7]=shifts;r[9]='MIN. ACHIEVED';r[12]=plS.minAch+'%';r[14]='MAX. REJECTION';r[17]=plS.maxRej+'%';aoa.push(r);kinds.push('info');
   mg(5,0,5,1);mg(5,2,5,3);mg(5,4,5,6);mg(5,7,5,8);mg(5,9,5,11);mg(5,12,5,13);mg(5,14,5,16);
-  aoa.push(E());kinds.push('blank');mg(6,0,6,17);
-  aoa.push(PL_COLS.slice());kinds.push('hdr');
-  PL_GROUPS.forEach(g=>{const b=E();b[0]=g[0];aoa.push(b);kinds.push('band');mg(aoa.length-1,0,aoa.length-1,17);
+  aoa.push(E());kinds.push('blank');mg(6,0,6,19);
+  aoa.push(PL_COLS.concat(['OPERATOR','SHIFT']));kinds.push('hdr');
+  PL_GROUPS.forEach(g=>{const b=E();b[0]=g[0];aoa.push(b);kinds.push('band');mg(aoa.length-1,0,aoa.length-1,19);
     PL_MACH.filter(m=>m.grp===g[0]).forEach(m=>{
       const es=list.filter(e=>e.mid===m.n).sort((a,b)=>(a.ts||0)-(b.ts||0));
       if(!es.length){const x=E();x[0]=m.n;x[1]=m.name;aoa.push(x);kinds.push('data');}
-      else es.forEach((e,i)=>{aoa.push(plRowVals(e,i?'':m.n,i?'':m.name));kinds.push('data');});});});
-  aoa.push(E());kinds.push('blank');mg(aoa.length-1,0,aoa.length-1,17);
-  aoa.push(E());kinds.push('blank');mg(aoa.length-1,0,aoa.length-1,17);
+      else es.forEach((e,i)=>{aoa.push(plRowVals(e,i?'':m.n,i?'':m.name).concat([e.operator||'',e.shift||'']));kinds.push('data');});});});
+  aoa.push(E());kinds.push('blank');mg(aoa.length-1,0,aoa.length-1,19);
+  aoa.push(E());kinds.push('blank');mg(aoa.length-1,0,aoa.length-1,19);
   const sg=E();sg[0]='PREPARED BY:';sg[6]='PRODUCTION IN-CHARGE:';sg[12]='QUALITY IN-CHARGE:';aoa.push(sg);kinds.push('sign');
-  const sr=aoa.length-1;mg(sr,0,sr,4);mg(sr,6,sr,11);mg(sr,12,sr,17);
+  const sr=aoa.length-1;mg(sr,0,sr,4);mg(sr,6,sr,11);mg(sr,12,sr,19);
   const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!merges']=merges;
-  ws['!cols']=[7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24].map(w=>({wch:w}));
+  ws['!cols']=[7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24,18,9].map(w=>({wch:w}));
   ws['!rows']=aoa.map((_,i)=>({hpt:kinds[i]==='hdr'?34:kinds[i]==='sign'?40:kinds[i]==='top'?18:20}));
   const ctr={horizontal:'center',vertical:'center',wrapText:true};
   kinds.forEach((k,r)=>{for(let c=0;c<W;c++){
@@ -9128,9 +9158,9 @@ function plDayWb(date,list){
 }
 function plFlatWb(list,sheetTitle){
   list=list.slice().sort((a,b)=>(a.date>b.date?1:a.date<b.date?-1:0)||a.mid-b.mid||(a.ts||0)-(b.ts||0));
-  const hdr=['DATE','SHIFT'].concat(PL_COLS,['COMPANY']);const aoa=[hdr];
-  list.forEach(e=>aoa.push([plFmt(e.date),e.shift||''].concat(plRowVals(e,e.mid,e.machine),[e.companyName||''])));
-  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[12,8,7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24,24].map(w=>({wch:w}));
+  const hdr=['DATE','SHIFT'].concat(PL_COLS,['COMPANY','OPERATOR']);const aoa=[hdr];
+  list.forEach(e=>aoa.push([plFmt(e.date),e.shift||''].concat(plRowVals(e,e.mid,e.machine),[e.companyName||'',e.operator||''])));
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[12,8,7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24,24,18].map(w=>({wch:w}));
   ws['!rows']=[{hpt:34}];
   const ctr={horizontal:'center',vertical:'center',wrapText:true};
   for(let c=0;c<hdr.length;c++)plSt(ws,0,c,{alignment:ctr,font:{bold:true},fill:{fgColor:{rgb:'C2C2C2'}},border:PL_B});
@@ -9188,15 +9218,7 @@ function tewShow(id){['portal-wait','portal-login','portal-msg','portal-pick'].f
 function tewIdleReset(){clearTimeout(TEW_IDLE);if(TEW_USER)TEW_IDLE=setTimeout(()=>{lockAll();},TEW_IDLE_MIN*60000);}
 ['click','keydown','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,tewIdleReset,{passive:true}));
 function tewErr(m){const e=document.getElementById('lg-err');if(e)e.textContent=m||'';}
-function tewEye(force){
-  const p=document.getElementById('lg-pass'),b=document.getElementById('lg-eye');if(!p||!b)return;
-  const show=typeof force==='boolean'?force:p.type==='password';
-  p.type=show?'text':'password';
-  document.getElementById('lg-eye-show').style.display=show?'none':'block';
-  document.getElementById('lg-eye-hide').style.display=show?'block':'none';
-  const t=show?'Hide password':'Show password';b.setAttribute('aria-label',t);b.title=t;b.style.color=show?'#fbbf24':'#94a3b8';
-  if(force===undefined)p.focus();}
-function tewMode(m){TEW_MODE=m;tewEye(false);const up=m==='up';
+function tewMode(m){TEW_MODE=m;const up=m==='up';
   document.getElementById('lg-name').style.display=up?'block':'none';
   document.getElementById('lg-title').textContent=up?'Create account':'Sign in';
   document.getElementById('lg-btn').textContent=up?'Request access':'Sign in';
@@ -9210,7 +9232,6 @@ function tewDevice(){return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent
 async function tewLogin(){
   const em=document.getElementById('lg-email').value.trim(),pw=document.getElementById('lg-pass').value,nm=document.getElementById('lg-name').value.trim();
   if(!em||!pw)return tewErr('Enter email and password');
-  tewEye(false);
   const b=document.getElementById('lg-btn');b.disabled=true;tewErr('');
   try{
     if(TEW_MODE==='up'){
@@ -9250,13 +9271,13 @@ function tewApply(u,snap){
     tewMsg('⚠️','No access record','This account is not registered in the system. Sign out and use "Create account" to request access.',[['Sign out','lockAll()']]);return;}
   const d=snap.data(),wasIn=TEW_READY;
   if(d.status==='pending'){TEW_USER=null;TEW_READY=false;
-    tewMsg('⏳','Waiting for owner approval','Hello '+(d.name||'')+'. Your request was sent to the owner. You will see the apps here as soon as it is approved. You do not need to do anything else.',[['Sign out','lockAll()']]);return;}
+    tewMsg('⏳','Waiting for owner approval','Hello '+acEsc(d.name||'')+'. Your request was sent to the owner. You will see the apps here as soon as it is approved. You do not need to do anything else.',[['Sign out','lockAll()']]);return;}
   if(d.enabled!==true||d.status!=='approved'){
     if(wasIn){sessionStorage.removeItem('tew_app');location.reload();return;}
     TEW_USER=null;tewMsg('⛔','Access is switched off','The owner has turned off your access. Please contact the owner.',[['Sign out','lockAll()']]);return;}
   TEW_OWNER=d.role==='owner';
   if(!TEW_OWNER&&!u.emailVerified){TEW_USER=null;
-    tewMsg('✉️','Verify your email','We sent a link to <b>'+u.email+'</b>. Open it (check spam too), then tap the button below.',[['I have verified my email','tewRecheck()',true],['Send the email again','tewResend()'],['Sign out','lockAll()']]);return;}
+    tewMsg('✉️','Verify your email','We sent a link to <b>'+acEsc(u.email)+'</b>. Open it (check spam too), then tap the button below.',[['I have verified my email','tewRecheck()',true],['Send the email again','tewResend()'],['Sign out','lockAll()']]);return;}
   const apps=Array.isArray(d.apps)?d.apps:[];
   const openApp_=sessionStorage.getItem('tew_app');
   if(wasIn&&openApp_&&openApp_!=='ac'&&!apps.includes(openApp_)){sessionStorage.removeItem('tew_app');location.reload();return;}
@@ -9301,7 +9322,7 @@ function acRender(){
   h+=pend.length?pend.map(u=>`<div class="ac-c pend"><div class="ac-n">${acEsc(u.name)}</div><div class="ac-e">${acEsc(u.email)}</div><div class="ac-m">Asked for access ${u.createdAt&&u.createdAt.toMillis?acAgo(u.createdAt.toMillis()):''} · only approve people you know</div>${acAppBoxes(u,true)}<div class="ac-btns"><button class="ac-ok" onclick="acApprove('${u.uid}')">✅ Approve</button><button class="ac-no" onclick="acReject('${u.uid}')">Reject</button></div></div>`).join(''):'<div class="ac-c" style="color:#64748b">No new requests.</div>';
   h+='<div class="ac-h">👥 People ('+rest.length+')</div>';
   h+=rest.map(u=>{const seen=u.lastSeen&&u.lastSeen.toMillis?u.lastSeen.toMillis():0,on=seen&&Date.now()-seen<240000,me=TEW_USER&&u.uid===TEW_USER.uid,own=u.role==='owner';
-    return `<div class="ac-c ${u.enabled?'':'off'}"><div class="ac-top"><div><div class="ac-n"><span class="ac-dot ${on?'on':''}"></span>${acEsc(u.name)}${own?' · Owner':''}${u.status==='rejected'?' · Rejected':''}</div><div class="ac-e">${acEsc(u.email)}</div></div>${me||own?'':`<button class="ac-sw ${u.enabled?'on':''}" title="${u.enabled?'ON':'OFF'}" onclick="acToggle('${u.uid}',${!u.enabled})"></button>`}</div><div class="ac-m">${on?'🟢 Online now':'Last seen '+acAgo(seen)}${u.device?' · '+(u.device==='Phone'?'📱 Phone':'💻 Computer'):''}${u.emailVerified===false&&!own?' · ✉️ email not verified':''}</div>${own?'':acAppBoxes(u,false)}${me||own?'':`<div class="ac-btns"><button class="ac-gr" onclick="acRemove('${u.uid}','${acEsc(u.name).replace(/'/g,'')}')">Remove person</button></div>`}</div>`;}).join('');
+    return `<div class="ac-c ${u.enabled?'':'off'}"><div class="ac-top"><div><div class="ac-n"><span class="ac-dot ${on?'on':''}"></span>${acEsc(u.name)}${own?' · Owner':''}${u.status==='rejected'?' · Rejected':''}</div><div class="ac-e">${acEsc(u.email)}</div></div>${me||own?'':`<button class="ac-sw ${u.enabled?'on':''}" title="${u.enabled?'ON':'OFF'}" onclick="acToggle('${u.uid}',${!u.enabled})"></button>`}</div><div class="ac-m">${on?'🟢 Online now':'Last seen '+acAgo(seen)}${u.device?' · '+(u.device==='Phone'?'📱 Phone':'💻 Computer'):''}${u.emailVerified===false&&!own?' · ✉️ email not verified':''}</div>${own?'':acAppBoxes(u,false)}${me||own?'':`<div class="ac-btns"><button class="ac-gr" onclick="acRemove('${u.uid}')">Remove person</button></div>`}</div>`;}).join('');
   if(el.__h!==h){const keep=[...el.querySelectorAll('.pend input:checked')].map(i=>i.dataset.uid+'|'+i.dataset.app);const sc=document.getElementById('ac-app').scrollTop;el.innerHTML=h;el.__h=h;keep.forEach(k=>{const[u,a]=k.split('|');const i=el.querySelector(`.pend input[data-uid="${u}"][data-app="${a}"]`);if(i)i.checked=true;});document.getElementById('ac-app').scrollTop=sc;}
 }
 function acChecked(uid){return [...document.querySelectorAll(`#ac-body input[data-uid="${uid}"]:checked`)].map(x=>x.dataset.app);}
@@ -9310,7 +9331,7 @@ async function acApprove(uid){const apps=acChecked(uid);if(!apps.length)return a
 async function acReject(uid){if(!confirm('Reject this request?'))return;try{await fdb.collection('users').doc(uid).update({status:'rejected',enabled:false,apps:[]});}catch(e){alert('Failed: '+e.code);}}
 async function acToggle(uid,on){try{await fdb.collection('users').doc(uid).update({enabled:on,status:on?'approved':'approved'});}catch(e){alert('Failed: '+e.code);}}
 async function acSaveApps(uid){try{await fdb.collection('users').doc(uid).update({apps:acChecked(uid)});}catch(e){alert('Failed: '+e.code);}}
-async function acRemove(uid,n){if(!confirm('Remove '+n+'? They lose all access. (Their login stays, but it does nothing.)'))return;try{await fdb.collection('users').doc(uid).delete();}catch(e){alert('Failed: '+e.code);}}
+async function acRemove(uid){const uu=(window.__acUsers||[]).find(x=>x.uid===uid),n=uu?uu.name:'this person';if(!confirm('Remove '+n+'? They lose all access. (Their login stays, but it does nothing.)'))return;try{await fdb.collection('users').doc(uid).delete();}catch(e){alert('Failed: '+e.code);}}
 const TBLS = ['companies','components','machines','rawmats','rmtxns','orders','missions','executions'];
 let FROM_CLOUD = false; // true when loading from cloud — stops echo
 
