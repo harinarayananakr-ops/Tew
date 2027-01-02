@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e85d14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEW">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="mobile-web-app-capable" content="yes">
@@ -741,6 +749,72 @@ body:not(.tew-in) .header,body:not(.tew-in) .layout,body:not(.tew-in) #tew-foot{
 @keyframes unlock{to{opacity:0;}}
 #calc-app.show,#plog-app.show{animation-duration:.2s!important;}
 .pl-card{animation-duration:.25s!important;}
+
+#portal-login,#portal-msg{text-align:center;}
+.lg-in{width:100%;padding:14px;border-radius:10px;border:1.5px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none;}
+.lg-in:focus{border-color:#e85d14;box-shadow:0 0 0 3px rgba(232,93,20,.3);}
+.lg-in::placeholder{color:#64748b;}
+.lg-in:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 1000px #0f172a inset;caret-color:#fff;}
+.lg-pw{position:relative;} .lg-pw .lg-in{padding-right:52px;letter-spacing:.5px;}
+#lg-eye{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#94a3b8;font-size:20px;cursor:pointer;border-radius:8px;}
+#lg-eye.on{color:#e85d14;}
+
+/* ===== v80 portal redesign ===== */
+#lock-screen #lock-box{display:grid;grid-template-columns:minmax(300px,42%) 1fr;max-width:980px;width:94vw;padding:0;border:0;border-radius:22px;overflow:hidden;text-align:left;background:#1e293b;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:none;margin:auto;}
+.lb-brand{background:linear-gradient(160deg,#e85d14,#b8430a 60%,#7c2d12);color:#fff;padding:40px 34px;display:flex;flex-direction:column;}
+.lb-logo{width:84px;height:auto;image-rendering:auto;background:#fff;border-radius:12px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.3);align-self:flex-start;margin-bottom:18px;}
+.lb-brand .ll{font-family:'Playfair Display',serif;font-size:26px;line-height:1.2;color:#fff;margin:0 0 8px;animation:none;}
+.lb-tag{font-size:13px;color:#ffe4d1;line-height:1.5;margin-bottom:22px;}
+.lb-feat{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:13.5px;color:#fff;}
+.lb-feat li{display:flex;gap:10px;align-items:flex-start;line-height:1.4;} .lb-feat b{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.lb-ver{margin-top:auto;padding-top:24px;font-size:11px;font-weight:700;letter-spacing:.6px;color:#ffd2b3;}
+.lb-main{padding:38px 36px;min-width:0;display:flex;flex-direction:column;justify-content:center;}
+#lock-box .ls{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#e85d14;margin:0 0 6px;animation:none;}
+#portal-wait{color:#94a3b8;padding:40px 0;font-size:14px;text-align:center;}
+.lb-spin{width:30px;height:30px;border:3px solid #334155;border-top-color:#e85d14;border-radius:50%;margin:auto;animation:sp .8s linear infinite;}
+#portal-login h2,#lock-box #portal-login h2{color:#fff;font-size:26px;margin:0 0 4px;font-weight:800;}
+.lb-sub{color:#94a3b8;font-size:14px;margin:0 0 18px;}
+.lg-l{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin:0 0 6px 2px;letter-spacing:.3px;}
+#portal-login .lg-in{margin-bottom:14px;}
+#lg-caps{color:#fbbf24;font-size:12px;margin:-6px 0 10px 2px;}
+#lg-err{color:#f87171;font-size:13px;min-height:18px;margin:2px 0 8px;font-weight:600;}
+#lg-btn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(180deg,#f06a22,#e85d14);color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(232,93,20,.35);transition:transform .1s,filter .15s;}
+#lg-btn:hover{filter:brightness(1.07);} #lg-btn:active{transform:scale(.98);} #lg-btn:disabled{opacity:.6;cursor:wait;}
+.lg-links{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap;} .lg-links a{color:#fbbf24;font-size:14px;font-weight:700;cursor:pointer;} .lg-links a:last-child{color:#94a3b8;font-weight:500;text-decoration:underline;font-size:13px;}
+.lb-note{margin:18px 0 0;font-size:12px;color:#64748b;line-height:1.5;}
+#portal-msg{color:#e2e8f0;text-align:left;}
+.pk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px;}
+.pk-hello{font-size:24px;font-weight:800;color:#fff;} .pk-who{font-size:12.5px;color:#94a3b8;margin-top:3px;}
+.pk-net{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:#7f1d1d;color:#fecaca;white-space:nowrap;} .pk-net.on{background:#14532d;color:#bbf7d0;}
+#portal-pick .portal-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+#portal-pick .pcard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border:1.5px solid #334155;border-radius:16px;background:#0f172a;min-height:150px;position:relative;opacity:1;animation:none;}
+#portal-pick .pcard .pi{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;animation:none;}
+.c-tew .pi{background:#7c2d12;} .c-plog .pi{background:#1e3a8a;} .c-calc .pi{background:#064e3b;} .c-ac .pi{background:#4c1d95;}
+#portal-pick .pcard .pt{font-size:16px;font-weight:800;} #portal-pick .pcard .ps{font-size:12.5px;line-height:1.4;}
+#portal-pick .pcard .pbody{flex:1;min-width:0;} #portal-pick .pcard .pa{position:absolute;right:16px;top:18px;color:#64748b;font-size:20px;transition:transform .15s,color .15s;}
+#portal-pick .pcard:hover{border-color:#e85d14;transform:translateY(-3px);} #portal-pick .pcard:hover .pa{color:#e85d14;transform:translateX(3px);}
+#portal-pick .pcard.last::before{content:"Last used";position:absolute;right:14px;bottom:12px;font-size:10.5px;font-weight:800;color:#fbbf24;letter-spacing:.4px;text-transform:uppercase;}
+#ac-badge{background:#e85d14;color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;display:none;margin-left:6px;}
+#pwa-install{display:none;margin-top:16px;width:100%;background:#16a34a;border:0;color:#fff;border-radius:12px;padding:14px;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;}
+#pwa-ios{display:none;margin-top:14px;color:#94a3b8;font-size:12.5px;line-height:1.5;}
+.pk-out{margin-top:16px;background:none;border:1px solid #475569;color:#94a3b8;border-radius:10px;padding:10px 18px;cursor:pointer;font-family:inherit;font-weight:600;align-self:flex-start;} .pk-out:hover{color:#fff;border-color:#94a3b8;}
+#lock-screen{padding:16px 0;}
+@media(max-width:820px){
+ #lock-screen #lock-box{grid-template-columns:1fr;width:100%;max-width:520px;border-radius:0;min-height:100vh;margin:0;box-shadow:none;}
+ #lock-screen{padding:0;align-items:stretch;}
+ .lb-brand{padding:22px 22px 18px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 14px;}
+ .lb-logo{width:52px;margin:0;padding:4px;} .lb-brand .ll{font-size:19px;flex:1;min-width:0;margin:0;}
+ .lb-tag{width:100%;margin:10px 0 0;font-size:12px;} .lb-feat,.lb-ver{display:none;}
+ .lb-main{padding:24px 20px 40px;justify-content:flex-start;}
+ #portal-pick .portal-cards{grid-template-columns:1fr;gap:10px;}
+ #portal-pick .pcard{flex-direction:row;align-items:center;min-height:0;padding:14px;gap:14px;} #portal-pick .pcard .pa{position:static;}
+ #portal-pick .pcard.last::before{right:44px;bottom:8px;}
+ .pk-hello{font-size:21px;}
+}
+body:not(.tew-in) #cloud-bar{display:none!important;}
+#lock-box .lb-brand .ll{color:#fff;font-size:26px;}
+#portal-login,#portal-msg{text-align:left!important;}
+@media(max-width:820px){#lock-box .lb-brand .ll{font-size:19px;}.lb-tag{margin-top:6px!important;}}
 </style>
 </head>
 <body>
@@ -750,34 +824,44 @@ body:not(.tew-in) .header,body:not(.tew-in) .layout,body:not(.tew-in) #tew-foot{
 
 <div id="lock-screen">
   <div id="lock-box">
+  <aside class="lb-brand">
+    <img class="lb-logo" alt="TEW" src="data:image/png;base64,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">
     <div class="ll">Thirumala Engineering Works</div>
-    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 77 · 2 JAN 2027</div>
-    <div id="portal-wait" style="color:#94a3b8;padding:30px 0;font-size:14px">Checking sign-in…</div>
+  </aside>
+  <main class="lb-main">
+    <div class="ls">Loading…</div>
+    <div id="portal-wait"><div class="lb-spin"></div><div style="margin-top:10px">Checking sign-in…</div></div>
     <div id="portal-login" style="display:none">
-      <div style="font-size:40px;margin-bottom:6px">🔐</div>
-      <h2 id="lg-title" style="color:#fff;margin:0 0 14px;font-size:20px">Sign in</h2>
-      <input id="lg-name" placeholder="Your full name" autocomplete="name" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box;display:none">
-      <input id="lg-email" type="email" autocomplete="username" inputmode="email" placeholder="Email" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box">
-      <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Password" onkeydown="if(event.key==='Enter')tewLogin()" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box">
-      <button id="lg-btn" onclick="tewLogin()" style="width:100%;padding:14px;border:0;border-radius:8px;background:#e85d14;color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit">Sign in</button>
-      <div id="lg-err" style="color:#f87171;min-height:20px;margin-top:10px;font-size:13px"></div>
-      <a id="lg-sw" onclick="tewMode(TEW_MODE==='in'?'up':'in')" style="display:block;color:#fbbf24;font-size:14px;cursor:pointer;margin-bottom:8px;font-weight:700">New here? Create account</a>
-      <a onclick="tewReset()" style="color:#94a3b8;font-size:12px;cursor:pointer;text-decoration:underline">Forgot password? Email me a reset link</a>
+      <h2 id="lg-title">Sign in</h2>
+      <p id="lg-sub" class="lb-sub">Welcome back. Enter your details to continue.</p>
+      <label class="lg-l" id="lg-name-l" style="display:none">Full name</label>
+      <input id="lg-name" class="lg-in" placeholder="Your full name" autocomplete="name" enterkeyhint="next" style="display:none">
+      <label class="lg-l">Email</label>
+      <input id="lg-email" class="lg-in" type="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" enterkeyhint="next" placeholder="name@example.com" onkeydown="if(event.key==='Enter')document.getElementById('lg-pass').focus()">
+      <label class="lg-l">Password</label>
+      <div class="lg-pw"><input id="lg-pass" class="lg-in" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Password" onkeydown="if(event.key==='Enter')tewLogin()" onkeyup="tewCaps(event)"><button type="button" id="lg-eye" onclick="tewEye()" aria-label="Show password">👁</button></div>
+      <div id="lg-caps" style="display:none">⚠ Caps Lock is on</div>
+      <div id="lg-err" role="alert"></div>
+      <button id="lg-btn" onclick="tewLogin()">Sign in</button>
+      <div class="lg-links"><a id="lg-sw" onclick="tewMode(TEW_MODE==='in'?'up':'in')">New here? Create account</a><a onclick="tewReset()">Forgot password?</a></div>
+      <p class="lb-note">🔒 Your access is approved by the owner. Nobody can see your password.</p>
     </div>
-    <div id="portal-msg" style="display:none;color:#e2e8f0"></div>
+    <div id="portal-msg" style="display:none"></div>
     <div id="portal-pick" style="display:none">
-      <div id="portal-who" style="color:#94a3b8;font-size:12px;margin:-6px 0 12px"></div>
+      <div class="pk-top"><div><div id="portal-hello" class="pk-hello">Hello</div><div id="portal-who" class="pk-who"></div></div><div id="pk-net" class="pk-net on">● Online</div></div>
       <div class="portal-cards">
-        <button class="pcard" onclick="pickApp('tew')"><span class="pi">🏭</span><span><div class="pt">TEW Production Management System</div><div class="ps">Orders, execution, stock, reports</div></span></button>
-        <button class="pcard" onclick="pickApp('calc')"><span class="pi">⚖️</span><span><div class="pt">Material Weight Calculator</div><div class="ps">Bar, pipe, plate, billet weight &amp; cut length</div></span></button>
-        <button class="pcard" id="pc-ac" style="display:none" onclick="acOpen()"><span class="pi">🛡️</span><span><div class="pt">Access Control <span id="ac-badge" style="background:#e85d14;color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;display:none"></span></div><div class="ps">Approve people, switch access ON/OFF, see who is online</div></span></button>
-        <button class="pcard" onclick="pickApp('plog')"><span class="pi">📋</span><span><div class="pt">Production Log</div><div class="ps">Machine-wise daily production monitoring</div></span></button>
+        <button class="pcard c-tew" onclick="pickApp('tew')"><span class="pi">🏭</span><span class="pbody"><div class="pt">Production Management</div><div class="ps">Orders, components, execution, stock and reports</div></span><span class="pa">→</span></button>
+        <button class="pcard c-plog" onclick="pickApp('plog')"><span class="pi">📋</span><span class="pbody"><div class="pt">Production Log</div><div class="ps">Machine-wise daily log, forging sets, dashboard, Excel &amp; PDF report</div></span><span class="pa">→</span></button>
+        <button class="pcard c-calc" onclick="pickApp('calc')"><span class="pi">⚖️</span><span class="pbody"><div class="pt">Weight Calculator</div><div class="ps">Bar, pipe, plate and billet weight &amp; cut length</div></span><span class="pa">→</span></button>
+        <button class="pcard c-ac" id="pc-ac" style="display:none" onclick="acOpen()"><span class="pi">🛡️</span><span class="pbody"><div class="pt">Access Control <span id="ac-badge"></span></div><div class="ps">Approve people, switch access ON/OFF, see who is online</div></span><span class="pa">→</span></button>
       </div>
-      <button onclick="lockAll()" style="margin-top:14px;background:none;border:1px solid #475569;color:#94a3b8;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:inherit">Sign out</button>
+      <button id="pwa-install" onclick="pwaInstall()">📲 Install TEW app on this device</button>
+      <div id="pwa-ios">📲 To install: tap <b>Share</b> then <b>Add to Home Screen</b></div>
+      <button class="pk-out" onclick="lockAll()">⎋ Sign out</button>
     </div>
-
-  </div>
+  </main>
 </div>
+</div><!-- /lock-screen -->
 
 <div id="calc-app" data-tab="calc">
   <div class="mw-top"><button onclick="appHome()" style="margin-right:8px">←</button><div class="mw-logo">⚖️</div><h1>Weight Calculator<small>Thirumala Engineering Works</small></h1>
@@ -8533,7 +8617,7 @@ async function refreshSlugDashboard() {
 let target=null;
 function pickApp(t){
   if(!TEW_USER||!TEW_APPS.includes(t)){return;}
-  target=t;sessionStorage.setItem('tew_app',t);openApp(t);target=null;
+  target=t;sessionStorage.setItem('tew_app',t);try{localStorage.setItem('tew_last',t)}catch(e){}openApp(t);target=null;
 }
 function openApp(t){
   const ls=document.getElementById('lock-screen');
@@ -9217,22 +9301,44 @@ firebase.initializeApp({
   appId: "1:871156822999:web:2b3aa4a056094c34081192"
 });
 const fdb = firebase.firestore();
+
+// ══════════════ INSTALLABLE APP (PWA) ══════════════
+let _pwaEv=null;
+const _standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_pwaEv=e;if(!_standalone()){const b=document.getElementById('pwa-install');if(b)b.style.display='block';}});
+window.addEventListener('appinstalled',()=>{_pwaEv=null;const b=document.getElementById('pwa-install');if(b)b.style.display='none';});
+async function pwaInstall(){if(!_pwaEv)return;_pwaEv.prompt();try{await _pwaEv.userChoice;}catch(e){}_pwaEv=null;document.getElementById('pwa-install').style.display='none';}
+window.addEventListener('load',()=>{
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!_standalone()){const e=document.getElementById('pwa-ios');if(e)e.style.display='block';}
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+});
+
 // ══════════════ AUTH v74 (sign-up + owner approval + ON/OFF) ══════════════
 const fauth=firebase.auth();
 try{fauth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
 let TEW_USER=null,TEW_APPS=[],TEW_OWNER=false,TEW_IDLE=null,TEW_SYNC=false,TEW_UNSUB=null,TEW_BEAT=null,TEW_READY=false,TEW_MODE='in',TEW_SIGNING=false,TEW_ACUNSUB=null;
 const TEW_IDLE_MIN=20;
 const APP_NAMES={tew:'Production System',calc:'Calculator',plog:'Production Log'};
-function tewShow(id){['portal-wait','portal-login','portal-msg','portal-pick'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=x===id?'block':'none';});}
+function tewSub(id){const e=document.querySelector('#lock-screen .ls');if(e)e.textContent=id==='portal-pick'?'Select an application':id==='portal-login'?'Sign in to continue':id==='portal-msg'?'Account status':'Loading…';}
+function tewEye(){const i=document.getElementById('lg-pass'),b=document.getElementById('lg-eye'),show=i.type==='password';i.type=show?'text':'password';b.classList.toggle('on',show);b.textContent=show?'🙈':'👁';}
+function tewCaps(e){const c=document.getElementById('lg-caps');if(c&&e.getModifierState)c.style.display=e.getModifierState('CapsLock')?'block':'none';}
+function tewHello(name,owner){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const first=String(name||'').split(' ')[0].split('@')[0];
+  document.getElementById('portal-hello').textContent=g+(first?', '+first:'');
+  document.getElementById('portal-who').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(owner?' · Owner':'');
+  const last=localStorage.getItem('tew_last');document.querySelectorAll('#portal-pick .pcard').forEach(c=>{const m=(c.getAttribute('onclick')||'').match(/'(\w+)'/);c.classList.toggle('last',!!(m&&m[1]===last));});}
+function tewNet(){const e=document.getElementById('pk-net');if(!e)return;const on=navigator.onLine;e.className='pk-net'+(on?' on':'');e.textContent=on?'● Online':'● Offline';}
+window.addEventListener('online',tewNet);window.addEventListener('offline',tewNet);
+function tewShow(id){tewSub(id);['portal-wait','portal-login','portal-msg','portal-pick'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=x===id?'block':'none';});}
 function tewIdleReset(){clearTimeout(TEW_IDLE);if(TEW_USER)TEW_IDLE=setTimeout(()=>{lockAll();},TEW_IDLE_MIN*60000);}
 ['click','keydown','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,tewIdleReset,{passive:true}));
 function tewErr(m){const e=document.getElementById('lg-err');if(e)e.textContent=m||'';}
-function tewMode(m){TEW_MODE=m;const up=m==='up';
+function tewMode(m){TEW_MODE=m;const up=m==='up';{const i=document.getElementById('lg-pass');if(i&&i.type==='text')tewEye();}
   document.getElementById('lg-name').style.display=up?'block':'none';
-  document.getElementById('lg-title').textContent=up?'Create account':'Sign in';
+  document.getElementById('lg-title').textContent=up?'Create account':'Sign in';document.getElementById('lg-sub').textContent=up?'Request access. The owner must approve you before you can use the apps.':'Welcome back. Enter your details to continue.';document.getElementById('lg-name-l').style.display=up?'block':'none';
   document.getElementById('lg-btn').textContent=up?'Request access':'Sign in';
   document.getElementById('lg-sw').textContent=up?'Already have an account? Sign in':'New here? Create account';
-  document.getElementById('lg-pass').autocomplete=up?'new-password':'current-password';tewErr('');}
+  document.getElementById('lg-pass').autocomplete=up?'new-password':'current-password';document.getElementById('lg-pass').placeholder=up?'Create password (10+ characters)':'Password';tewErr('');}
 function tewMsg(icon,title,text,btns){
   const m=document.getElementById('portal-msg');
   m.innerHTML=`<div style="font-size:42px;margin-bottom:6px">${icon}</div><h2 style="color:#fff;margin:0 0 10px;font-size:20px">${title}</h2><p style="color:#cbd5e1;font-size:14px;line-height:1.5;margin:0 0 16px">${text}</p>`+(btns||[]).map(b=>`<button onclick="${b[1]}" style="display:block;width:100%;margin-bottom:8px;padding:13px;border-radius:8px;border:${b[2]?'0':'1px solid #475569'};background:${b[2]?'#e85d14':'none'};color:${b[2]?'#fff':'#cbd5e1'};font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">${b[0]}</button>`).join('');
@@ -9241,7 +9347,7 @@ function tewDevice(){return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent
 async function tewLogin(){
   const em=document.getElementById('lg-email').value.trim(),pw=document.getElementById('lg-pass').value,nm=document.getElementById('lg-name').value.trim();
   if(!em||!pw)return tewErr('Enter email and password');
-  const b=document.getElementById('lg-btn');b.disabled=true;tewErr('');
+  const b=document.getElementById('lg-btn');b.disabled=true;tewErr('');const _lbl=b.textContent;b.textContent='Please wait…';
   try{
     if(TEW_MODE==='up'){
       if(nm.length<2){tewErr('Enter your full name');b.disabled=false;return;}
@@ -9256,7 +9362,7 @@ async function tewLogin(){
   }catch(e){TEW_SIGNING=false;const c=e.code||'';
     tewErr(c==='auth/too-many-requests'?'Too many attempts. Wait a few minutes.':c==='auth/network-request-failed'?'No internet connection.':c==='auth/email-already-in-use'?'That email already has an account. Tap "Sign in".':c==='auth/weak-password'?'Choose a stronger password.':c==='auth/invalid-email'?'Enter a valid email.':TEW_MODE==='up'?'Could not create the account: '+c:'Wrong email or password.');
     document.getElementById('lg-pass').value='';}
-  b.disabled=false;
+  b.disabled=false;b.textContent=TEW_MODE==='up'?'Request access':'Sign in';try{if(TEW_USER)localStorage.setItem('tew_email',em)}catch(e){}
 }
 async function tewReset(){
   const em=document.getElementById('lg-email').value.trim();if(!em)return tewErr('Type your email first, then tap the link');
@@ -9291,7 +9397,7 @@ function tewApply(u,snap){
   const openApp_=sessionStorage.getItem('tew_app');
   if(wasIn&&openApp_&&openApp_!=='ac'&&!apps.includes(openApp_)){sessionStorage.removeItem('tew_app');location.reload();return;}
   TEW_USER=u;TEW_APPS=apps;
-  document.getElementById('portal-who').textContent='Signed in: '+(d.name||u.email)+(TEW_OWNER?' · Owner':'');
+  tewHello(d.name||u.email,TEW_OWNER);tewNet();
   document.querySelectorAll('.pcard').forEach(c=>{const m=(c.getAttribute('onclick')||'').match(/pickApp\('(\w+)'\)/);if(m)c.style.display=(apps.includes(m[1])||(TEW_OWNER&&apps.includes(m[1])))?'':'none';});
   document.getElementById('pc-ac').style.display=TEW_OWNER?'':'none';
   tewIdleReset();
@@ -9303,6 +9409,7 @@ function tewApply(u,snap){
     if(TEW_OWNER)acWatchBadge();}
   if(apps.includes('tew'))tewStartSync();
 }
+try{const _e=localStorage.getItem('tew_email');if(_e)document.getElementById('lg-email').value=_e;}catch(e){}
 fauth.onAuthStateChanged(u=>{if(TEW_SIGNING)return;tewHandle(u);});
 // ---------- Access Control (owner) ----------
 function acWatchBadge(){
