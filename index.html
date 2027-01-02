@@ -12,6 +12,7 @@
 <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -416,7 +417,7 @@ tbody tr:last-child td{border-bottom:none;}
 #lock-err{transition:opacity .2s;}
 #lock-screen.unlock{animation:unlock .55s ease forwards;}
 @keyframes unlock{to{opacity:0;transform:scale(1.15);filter:blur(6px);}}
-#calc-app.show,body.tew-in .header{animation:appIn .6s ease both;}
+#calc-app.show,body.tew-in .header{animation:appIn .6s ease backwards;}
 @keyframes appIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .mw-card{animation:fadeUp .5s both;}
 .mw-wrap>*:nth-child(2) .mw-card:first-child{animation-delay:.12s}
@@ -484,7 +485,7 @@ tbody tr:last-child td{border-bottom:none;}
 /* ===== PRODUCTION LOG ===== */
 #plog-app{position:fixed;inset:0;z-index:99990;background:#eef2f7;overflow:auto;display:none;color:#0f172a;font-family:'DM Sans',system-ui,sans-serif;}
 #plog-app *{box-sizing:border-box;}
-#plog-app.show{animation:appIn .6s ease both;}
+#plog-app.show{animation:appIn .6s ease backwards;}
 #pl-back{background:#334155!important;padding:9px 13px;}
 .pl-bar{max-width:1200px;margin:auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
 .pl-bar input,.pl-bar select{min-height:40px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px;font-family:inherit;background:#fff;}
@@ -543,6 +544,24 @@ tbody tr:last-child td{border-bottom:none;}
 .pl-sum b{font-size:26px;}.pl-sum div.bg-g{background:#16a34a;}.pl-sum div.bg-r{background:#dc2626;}.pl-sum div.bg-w{background:#f59e0b;}.pl-sum div.bg-w b,.pl-sum div.bg-w span{color:#1f2937;}
 @media(max-width:600px){.pl-big{grid-template-columns:1fr 1fr;}}
 
+
+/* ===== CALCULATOR: STATIC / NO JITTER ===== */
+.mw-draw::before{animation:none!important;}
+.dr .spin,.dr .glow,.dr .cube,.mw-logo{animation:none!important;}
+.dr .lbl{animation:none!important;}
+.dr.anim .lbl{animation:fadeUp .4s .5s both!important;}
+.mw-res .big.pop{animation:none!important;}
+#mw-p-out .big,#mw-sbig{font-variant-numeric:tabular-nums;}
+#mw-sbig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#calc-app .mw-res{min-height:128px;}
+#calc-app .mw-draw{min-height:210px;}
+@media(max-width:800px){
+ #calc-app *,#calc-app *::before,#calc-app *::after{animation:none!important;}
+ #calc-app .dr.anim .sh{stroke-dasharray:none;stroke-dashoffset:0;}
+ #calc-app .mw-draw{min-height:176px;}
+ #calc-app .mw-res{min-height:120px;}
+ #calc-app .mw-tile.on{transform:none;}
+}
 /* ===== CALCULATOR v2 (friendly + mobile) ===== */
 .mw-hint{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:9px 12px;font-size:13px;color:#7c2d12;margin-bottom:10px;}
 
@@ -614,6 +633,100 @@ tbody tr:last-child td{border-bottom:none;}
  .mw-top{padding:8px 12px;} .mw-top h1{font-size:15px;}
 }
 @media(max-width:360px){.pl-grid{grid-template-columns:1fr;}}
+
+/* ===== PRODUCTION LOG v2: tabs, sets, dashboard ===== */
+.pl-tabs{max-width:1200px;margin:auto;padding:10px 16px 0;display:flex;gap:8px;}
+.pl-tabs button{flex:1;padding:11px 8px;border:2px solid #cbd5e1;background:#fff;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;color:#475569;transition:all .2s;}
+.pl-tabs button.on{background:#0f172a;color:#fff;border-color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,.25);}
+.pl-gh.sub{background:#e2e8f0;color:#334155;font-size:12px;}
+.pl-fset{background:#fff;border:2px solid #1b3cae;border-radius:14px;padding:10px 12px 12px;margin:10px 0;}
+.pl-seth{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.pl-seth b{display:block;font-size:15px;color:#1b3cae;} .pl-seth small{color:#64748b;font-size:12px;}
+.pl-seth .mw-btn{padding:8px 14px;font-size:13px;}
+.pl-flow{display:flex;align-items:stretch;gap:8px;} .pl-flow .pl-card{flex:1;min-width:0;}
+.pl-arrow{align-self:center;font-size:22px;color:#1b3cae;font-weight:800;}
+.pl-step{position:absolute;left:14px;top:-9px;background:#1b3cae;color:#fff;font-style:normal;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.5px;}
+.pl-flow .pl-card{margin-top:8px;} .pl-card.warn::before{background:#f59e0b;}
+.pl-banner{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#1e3a8a;}
+.pl-banner u{font-weight:800;text-decoration:none;background:#1b3cae;color:#fff;padding:1px 6px;border-radius:4px;}
+.pl-co{display:inline-block;font-size:12px;font-weight:700;color:#475569;background:#f1f5f9;border-radius:99px;padding:3px 10px;margin:0 6px 4px 0;}
+.pl-ent.ph{border:2px dashed #f59e0b;background:#fffbeb;} .pl-phnote{font-size:13px;color:#92400e;margin:4px 0 10px;}
+.pl-flowline{background:#f0f9ff;border-left:4px solid #0891b2;padding:7px 10px;font-size:12.5px;margin:6px 0 10px;border-radius:0 8px 8px 0;}
+.pl-new{background:#fff7ed;border:2px dashed #e85d14;border-radius:10px;padding:10px 12px;margin-top:10px;} .pl-new>b{display:block;font-size:13px;color:#9a3412;}
+.pl-chk{display:flex!important;align-items:center;gap:10px;font-size:13px!important;background:#eff6ff;border-radius:10px;padding:11px 12px;cursor:pointer;color:#1e3a8a!important;}
+.pl-chk input{width:22px!important;min-height:22px!important;flex:none;accent-color:#1b3cae;}
+.pl-form select{width:100%;min-height:46px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;font-family:inherit;background:#fff;color:#0f172a;}
+.pl-form select:disabled{background:#f1f5f9;color:#94a3b8;}
+.pl-form input[readonly]{background:#f1f5f9;color:#334155;}
+.pl-cnt{background:#e85d14;color:#fff;border-radius:99px;padding:0 6px;font-size:11px;}
+.pl-chips .pl-clr{color:#b91c1c;}
+.pl-tbl{width:100%;border-collapse:collapse;font-size:13px;} .pl-tbl th,.pl-tbl td{padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap;} .pl-tbl th{background:#f1f5f9;font-size:11px;text-transform:uppercase;color:#64748b;} .pl-tbl .n{text-align:right;}
+.pd-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;} .pd-head b{font-size:18px;display:block;} .pd-head small{color:#64748b;font-size:12px;}
+.pd-rng{display:flex;gap:6px;} .pd-rng button{padding:8px 14px;border:2px solid #cbd5e1;background:#fff;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:#475569;} .pd-rng button.on{background:#e85d14;color:#fff;border-color:#e85d14;}
+.pd-kpi{grid-template-columns:repeat(6,1fr);} .pd-kpi b{font-size:26px!important;}
+.pd-oee{font-size:13px;color:#475569;margin:0 0 12px;}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;} .pd-card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px;animation:fadeUp .5s both;min-width:0;} .pd-card.wide{grid-column:1/-1;}
+.pd-card h3{margin:0 0 10px;font-size:14px;} .pd-card h3 small{font-weight:500;color:#64748b;font-size:11.5px;margin-left:6px;}
+.pd-row{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:8px;align-items:center;margin:7px 0;font-size:12.5px;} .pd-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}
+.pd-t{position:relative;height:14px;background:#e2e8f0;border-radius:99px;overflow:hidden;} .pd-f{height:100%;border-radius:99px;transition:width .5s;} .pd-mk{position:absolute;top:-2px;bottom:-2px;width:2px;background:#0f172a;}
+.pd-v{white-space:nowrap;font-size:12px;} .pd-note{font-size:12px;color:#64748b;margin:8px 0 0;}
+.pd-sets{display:grid;grid-template-columns:1fr 1fr;gap:12px;} .pd-set{border:2px solid #1b3cae;border-radius:12px;padding:10px;} .pd-set>b{color:#1b3cae;}
+.pd-flow{display:flex;align-items:center;gap:6px;margin-top:8px;} .pd-flow>div{flex:1;background:#f1f5f9;border-radius:10px;padding:8px 4px;text-align:center;min-width:0;} .pd-flow small{display:block;font-size:10px;text-transform:uppercase;font-weight:700;color:#64748b;} .pd-flow b{font-size:20px;display:block;} .pd-flow em{font-style:normal;font-size:10px;color:#64748b;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .pd-flow>span{color:#1b3cae;font-weight:800;}
+@media(max-width:800px){
+ .pl-tabs{padding:8px 10px 0;}
+ .pl-flow{flex-direction:column;} .pl-arrow{transform:rotate(90deg);align-self:center;font-size:20px;line-height:1;}
+ .pd-kpi{grid-template-columns:repeat(3,1fr)!important;} .pd-kpi b{font-size:20px!important;}
+ .pd-grid,.pd-sets{grid-template-columns:1fr;} .pd-row{grid-template-columns:minmax(80px,30%) 1fr auto;}
+ .pd-flow b{font-size:16px;}
+}
+
+/* ===== calculator results v70: dimensional tiles ===== */
+#calc-app .mw-res .sm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;line-height:1.2;}
+#calc-app .rt{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;min-width:0;}
+#calc-app .rt span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;font-weight:700;margin-bottom:4px;}
+#calc-app .rt b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums;}
+#calc-app .rt i{font-style:normal;font-size:12px;color:#94a3b8;margin-left:4px;font-weight:600;}
+#calc-app .rt.hi{background:#92400e;border-color:#fbbf24;} #calc-app .rt.hi b{color:#fde68a;}
+#calc-app .rt.hi2{background:#14532d;border-color:#4ade80;} #calc-app .rt.hi2 b{color:#bbf7d0;} #calc-app .rt.hi2{grid-column:1/-1;}
+#calc-app .rt.wide{grid-column:1/-1;} #calc-app .rt.warn{background:#7f1d1d;border-color:#f87171;} #calc-app .rt.warn b{font-size:15px;}
+#calc-app .rbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:4px 0 8px;}
+#calc-app .rb3 b{display:block;font-size:22px;color:#38bdf8;} #calc-app .rb3 i{display:block;margin:2px 0 0;font-size:10.5px;}
+#calc-app .rtrack{height:8px;background:#334155;border-radius:99px;overflow:hidden;} #calc-app .rtrack div{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e);border-radius:99px;}
+#calc-app .rt small{display:block;margin-top:5px;font-size:11px;color:#94a3b8;}
+#calc-app .mw-res{min-height:0!important;}
+
+/* ===== calculator mobile v72: compact, result pinned on top ===== */
+@media(max-width:800px){
+ #calc-app .mw-top{padding:8px 12px;} #calc-app .mw-top h1{font-size:15px;} #calc-app .mw-top .mw-logo{width:34px;height:34px;font-size:18px;}
+ #calc-app .mw-sticky{top:var(--mwtop,56px)!important;bottom:auto!important;border-top:0;border-bottom:3px solid #fbbf24;box-shadow:0 6px 14px rgba(0,0,0,.3);padding:8px 12px;z-index:4;}
+ #calc-app .mw-sticky b{font-size:24px;} #calc-app .mw-sticky small{font-size:12px;} #calc-app .mw-sticky .mw-btn{padding:10px 16px;}
+ #calc-app[data-tab=calc] .mw-wrap{padding-top:64px!important;}
+ #calc-app .mw-card{padding:12px!important;border-radius:12px;}
+ #calc-app .mw-step{margin:12px 0 6px!important;font-size:14px!important;} #calc-app .mw-step i{width:22px;height:22px;font-size:12px;}
+ #calc-app .mw-tilebar{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:0;}
+ #calc-app .mw-tile{width:auto!important;padding:6px 2px 4px;border-radius:10px;font-size:10.5px;} #calc-app .mw-tile svg{width:30px;height:30px;margin-bottom:2px;}
+ #calc-app .mw-tile.on{transform:none;}
+ #calc-app .mw-hint{font-size:12px;padding:7px 10px;margin:4px 0 8px;}
+ #calc-app label{font-size:12px;margin-top:8px;} #calc-app input,#calc-app select{min-height:44px;font-size:16px;}
+ #calc-app .mw-dims{display:grid;grid-template-columns:1fr 1fr;gap:8px;} #calc-app .mw-dims>div{min-width:0;}
+ #calc-app .mw-more summary{font-size:13px;padding:10px 12px;}
+ #calc-app .mw-res{padding:12px!important;} #calc-app .mw-res .big{font-size:26px!important;}
+ #calc-app .rt{padding:8px 10px;} #calc-app .rt b{font-size:19px;}
+}
+
+#ac-app{position:fixed;inset:0;z-index:99990;background:#eef2f7;overflow:auto;display:none;color:#0f172a;font-family:'DM Sans',system-ui,sans-serif;}
+#ac-app *{box-sizing:border-box;}
+.ac-wrap{max-width:820px;margin:auto;padding:14px 14px 60px;}
+.ac-h{font-weight:800;margin:18px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:#475569;}
+.ac-c{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+.ac-c.pend{border:2px solid #e85d14;background:#fff7ed;} .ac-c.off{opacity:.7;background:#f1f5f9;}
+.ac-top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;}
+.ac-n{font-weight:800;font-size:15px;} .ac-e{font-size:12.5px;color:#475569;word-break:break-all;} .ac-m{font-size:12px;color:#64748b;margin-top:3px;}
+.ac-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#94a3b8;margin-right:6px;} .ac-dot.on{background:#16a34a;box-shadow:0 0 0 3px #bbf7d0;}
+.ac-apps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;} .ac-apps label{display:flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;} .ac-apps input{width:20px;height:20px;accent-color:#1b3cae;}
+.ac-btns{display:flex;gap:8px;flex-wrap:wrap;} .ac-btns button{padding:10px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;}
+.ac-ok{background:#16a34a;color:#fff;} .ac-no{background:#fee2e2;color:#b91c1c;} .ac-gr{background:#e2e8f0;color:#334155;}
+.ac-sw{position:relative;width:58px;height:30px;border-radius:99px;background:#cbd5e1;border:0;cursor:pointer;flex:none;transition:.2s;} .ac-sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;} .ac-sw.on{background:#16a34a;} .ac-sw.on::after{left:31px;}
 </style>
 </head>
 <body>
@@ -624,32 +737,31 @@ tbody tr:last-child td{border-bottom:none;}
 <div id="lock-screen">
   <div id="lock-box">
     <div class="ll">Thirumala Engineering Works</div>
-    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 65 · 27 DEC 2026</div>
-    <div id="portal-pick">
+    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 74 · 2 JAN 2027</div>
+    <div id="portal-wait" style="color:#94a3b8;padding:30px 0;font-size:14px">Checking sign-in…</div>
+    <div id="portal-login" style="display:none">
+      <div style="font-size:40px;margin-bottom:6px">🔐</div>
+      <h2 id="lg-title" style="color:#fff;margin:0 0 14px;font-size:20px">Sign in</h2>
+      <input id="lg-name" placeholder="Your full name" autocomplete="name" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box;display:none">
+      <input id="lg-email" type="email" autocomplete="username" inputmode="email" placeholder="Email" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box">
+      <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Password" onkeydown="if(event.key==='Enter')tewLogin()" style="width:100%;padding:13px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin-bottom:10px;box-sizing:border-box">
+      <button id="lg-btn" onclick="tewLogin()" style="width:100%;padding:14px;border:0;border-radius:8px;background:#e85d14;color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit">Sign in</button>
+      <div id="lg-err" style="color:#f87171;min-height:20px;margin-top:10px;font-size:13px"></div>
+      <a id="lg-sw" onclick="tewMode(TEW_MODE==='in'?'up':'in')" style="display:block;color:#fbbf24;font-size:14px;cursor:pointer;margin-bottom:8px;font-weight:700">New here? Create account</a>
+      <a onclick="tewReset()" style="color:#94a3b8;font-size:12px;cursor:pointer;text-decoration:underline">Forgot password? Email me a reset link</a>
+    </div>
+    <div id="portal-msg" style="display:none;color:#e2e8f0"></div>
+    <div id="portal-pick" style="display:none">
+      <div id="portal-who" style="color:#94a3b8;font-size:12px;margin:-6px 0 12px"></div>
       <div class="portal-cards">
         <button class="pcard" onclick="pickApp('tew')"><span class="pi">🏭</span><span><div class="pt">TEW Production Management System</div><div class="ps">Orders, execution, stock, reports</div></span></button>
         <button class="pcard" onclick="pickApp('calc')"><span class="pi">⚖️</span><span><div class="pt">Material Weight Calculator</div><div class="ps">Bar, pipe, plate, billet weight &amp; cut length</div></span></button>
+        <button class="pcard" id="pc-ac" style="display:none" onclick="acOpen()"><span class="pi">🛡️</span><span><div class="pt">Access Control <span id="ac-badge" style="background:#e85d14;color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;display:none"></span></div><div class="ps">Approve people, switch access ON/OFF, see who is online</div></span></button>
         <button class="pcard" onclick="pickApp('plog')"><span class="pi">📋</span><span><div class="pt">Production Log</div><div class="ps">Machine-wise daily production monitoring</div></span></button>
       </div>
+      <button onclick="lockAll()" style="margin-top:14px;background:none;border:1px solid #475569;color:#94a3b8;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:inherit">Sign out</button>
     </div>
-    <div id="portal-pad" style="display:none;">
-      <div style="font-size:42px;margin-bottom:8px;">🔒</div>
-      <h2 id="pad-title">Enter Passcode</h2>
-      <div id="pin-dots">
-        <div class="pd" id="d0"></div><div class="pd" id="d1"></div>
-        <div class="pd" id="d2"></div><div class="pd" id="d3"></div>
-      </div>
-      <div id="pin-grid">
-        <button class="pb" onclick="pp('1')">1</button><button class="pb" onclick="pp('2')">2</button><button class="pb" onclick="pp('3')">3</button>
-        <button class="pb" onclick="pp('4')">4</button><button class="pb" onclick="pp('5')">5</button><button class="pb" onclick="pp('6')">6</button>
-        <button class="pb" onclick="pp('7')">7</button><button class="pb" onclick="pp('8')">8</button><button class="pb" onclick="pp('9')">9</button>
-        <button class="pb" onclick="pp('c')" style="font-size:13px;">CLR</button>
-        <button class="pb" onclick="pp('0')">0</button>
-        <button class="pb" onclick="pp('d')" style="font-size:18px;">⌫</button>
-      </div>
-      <div id="lock-err"></div>
-      <button class="pback" onclick="backToPick()">← Back</button>
-    </div>
+
   </div>
 </div>
 
@@ -706,6 +818,7 @@ tbody tr:last-child td{border-bottom:none;}
 <div id="plog-app">
   <div class="mw-top"><button id="pl-back" style="display:none" onclick="plBack()">←</button><div class="mw-logo">📋</div><h1>Production Log<small>Daily Production Monitoring · TE/R/PR/04</small></h1>
     <button onclick="lockAll()">🔒 Lock</button></div>
+  <div class="pl-tabs"><button id="plv-m" class="on" onclick="plView('m')">🏭 Machines</button><button id="plv-d" onclick="plView('d')">📊 Dashboard</button></div>
   <div class="pl-bar">
     <div class="pl-date"><button onclick="plShiftDay(-1)">‹</button><input type="date" id="pl-date" onchange="plSetDate(this.value)"><button onclick="plShiftDay(1)">›</button><button onclick="plSetDate(plToday())" style="padding:0 10px">Today</button></div>
     <select id="pl-shift" onchange="plSetS()"><option>DAY</option><option>NIGHT</option></select>
@@ -714,12 +827,15 @@ tbody tr:last-child td{border-bottom:none;}
     <div class="pl-sp" style="flex:1"></div>
     <button class="mw-btn" onclick="plExportDay()">⬇ Export Day (Excel)</button>
     <button class="mw-btn sec" onclick="plExportAll()">⬇ Export All Dates</button>
+    <button class="mw-btn sec" onclick="plReport()">🖨 Report (PDF)</button>
   </div>
   <div class="pl-sum" id="pl-sum"></div>
   <div id="pl-list" class="pl-wrap"></div>
   <div id="pl-mach" class="pl-wrap" style="display:none"></div>
+  <div id="pl-dash" class="pl-wrap" style="display:none"></div>
   <div id="pl-msg"></div>
 </div>
+<div id="ac-app"><div class="mw-top" style="position:sticky;top:0"><button onclick="acClose()" style="margin-right:8px">←</button><div class="mw-logo">🛡️</div><h1>Access Control<small>Owner only · live</small></h1><button onclick="lockAll()">Sign out</button></div><div id="ac-body" class="ac-wrap"></div></div>
 <div id="cloud-bar">
   <span class="cb-label">🔥 Live Sync</span>
   <span id="cloud-status">Connecting…</span>
@@ -8396,33 +8512,11 @@ async function refreshSlugDashboard() {
 }
 
 
-// ══════════════ PORTAL + PASSCODES ══════════════
-// Change the two passcodes here (4 digits each)
-const PASS = { tew:'0183', calc:'2580', plog:'0152' };
-let pe = '', target = null;
+// ══════════════ PORTAL (secure sign-in; no passcodes stored in this file) ══════════════
+let target=null;
 function pickApp(t){
-  target=t; pe=''; ud();
-  document.getElementById('pad-title').textContent = ({tew:'TEW Production — Enter Passcode',calc:'Weight Calculator — Enter Passcode',plog:'Production Log — Enter Passcode'})[t];
-  document.getElementById('portal-pick').style.display='none';
-  const pd=document.getElementById('portal-pad');pd.style.display='block';pd.classList.remove('anim-in');void pd.offsetWidth;pd.classList.add('anim-in');
-}
-function backToPick(){
-  target=null; pe=''; ud();
-  document.getElementById('portal-pad').style.display='none';
-  const pk=document.getElementById('portal-pick');pk.style.display='block';pk.classList.remove('anim-back');void pk.offsetWidth;pk.classList.add('anim-back');
-}
-function pp(v) {
-  if(!target) return;
-  if(v==='c'){pe='';ud();return;}
-  if(v==='d'){pe=pe.slice(0,-1);ud();return;}
-  if(pe.length>=4) return;
-  pe+=v; ud();
-  if(pe.length===4) setTimeout(cp,150);
-}
-function ud(){
-  ['d0','d1','d2','d3'].forEach((id,i)=>{
-    document.getElementById(id).className='pd'+(i<pe.length?' on':'');
-  });
+  if(!TEW_USER||!TEW_APPS.includes(t)){return;}
+  target=t;sessionStorage.setItem('tew_app',t);openApp(t);target=null;
 }
 function openApp(t){
   const ls=document.getElementById('lock-screen');
@@ -8439,32 +8533,11 @@ function openApp(t){
   if(t==='calc') mwInit();
   if(t==='plog') plInit();
 }
-function cp(){
-  if(target && pe===PASS[target]){
-    sessionStorage.setItem('tew_app',target);
-    const t=target; pe=''; ud();
-    openApp(t);
-  } else {
-    document.getElementById('lock-err').textContent='❌ Wrong passcode!';
-    document.getElementById('lock-screen').classList.add('shake');
-    setTimeout(()=>{
-      document.getElementById('lock-screen').classList.remove('shake');
-      pe=''; ud();
-      document.getElementById('lock-err').textContent='';
-    },600);
-  }
-}
 function lockAll(){
-  sessionStorage.removeItem('tew_app'); sessionStorage.removeItem('tew_ok');
-  location.reload();
+  sessionStorage.removeItem('tew_app');
+  try{firebase.auth().signOut().finally(()=>location.reload());}catch(e){location.reload();}
+  setTimeout(()=>location.reload(),2500);
 }
-document.addEventListener('keydown',e=>{
-  const ls=document.getElementById('lock-screen');
-  if(!ls || ls.style.display==='none' || !target) return;
-  if(e.key>='0'&&e.key<='9') pp(e.key);
-  if(e.key==='Backspace') pp('d');
-  if(e.key==='Escape') pp('c');
-});
 
 // ══════════════ MATERIAL WEIGHT CALCULATOR ══════════════
 const MW_MATS=[["Mild Steel (IS 2062)",7.85],["SAE 1018",7.87],["EN8",7.85],["EN9",7.85],["EN19",7.85],["EN24",7.85],["EN31",7.81],["20MnCr5",7.85],["SS 304",7.93],["SS 316",8.0],["SS 410",7.74],["17-4 PH",7.78],["D2 Tool Steel",7.7],["H13 Tool Steel",7.8],["Cast Iron",7.2],["Aluminium (pure)",2.70],["Aluminium 6061",2.70],["Aluminium 7075",2.81],["Copper",8.96],["CuCr1",8.9],["Brass",8.5],["Bronze",8.8],["Titanium Gr2",4.51],["Inconel 625",8.44],["Inconel 718",8.19],["Custom density",7.85]];
@@ -8528,8 +8601,10 @@ function mwShapeChg(an){mwAnim=an===true||an===undefined;
   document.querySelectorAll('.mw-tile').forEach(t=>t.classList.toggle('on',t.id==='tile-'+mwQ('mw-shape').value));const s=MW_SH[mwQ('mw-shape').value];
   mwQ('mw-dims').innerHTML=s.f.map(f=>`<div><label>${f[1]}</label><input id="mw-f-${f[0]}" type="number" step="any" value="${f[2]}" oninput="mwCalc()"></div>`).join('');
   mwQ('mw-unit').disabled=!!s.cad; mwCalc();}
+function mwTop(){try{document.documentElement.style.setProperty('--mwtop',document.querySelector('#calc-app .mw-top').offsetHeight+'px')}catch(e){}}
+window.addEventListener('resize',mwTop);
 function mwCalc(){
-  if(!mwInited) return;
+  if(!mwInited) return;mwTop();
   try{mwCalc0();}finally{mwSticky();}
 }
 function mwCalc0(){
@@ -8555,17 +8630,22 @@ function mwCalc0(){
     else if(document.activeElement!==mwQ('mw-len')) mwQ('mw-len').value=+(L/(+mwQ('mw-lu').value)).toFixed(3); }
   else if(document.activeElement!==mwQ('mw-wt')) mwQ('mw-wt').value=+Wp.toFixed(4);
   const tot=Wp*qty; const wf=x=>x<1?mwN(x*1000,x<.01?3:1)+' g':mwN(x,3)+' kg';
+  const T=(l,v,u,c)=>`<div class="rt ${c||''}"><span>${l}</span><b>${v}</b>${u?`<i>${u}</i>`:''}</div>`;
   let html='';
   if(mwModeV==='l'){mwQ('mw-big').textContent='Length '+mwN(L,1)+' mm'+(L>=1000?' ('+mwN(L/1000,3)+' m)':'');}
   else {mwQ('mw-big').textContent=wf(Wp)+' / pc';}
   {const b=mwQ('mw-big');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
-  if(!s.cad) html+=`Weight per metre: <b>${mwN(kgm,3)} kg/m</b><br>`;
-  if(mwModeV==='l') html+=`Piece weight: ${wf(Wp)}<br>`;
-  else if(!s.cad) html+=`Piece length: ${mwN(L,1)} mm<br>`;
-  html+=`Total for ${qty} pcs: <b>${mwN(tot,3)} kg</b>`;
-  if(!s.cad&&bar>0&&L>0){const pitch=L+kerf; const per=Math.floor((bar+kerf)/pitch);
-    if(per<1) html+=`<br>⚠ Piece longer than stock bar`; else{const bars=Math.ceil(qty/per);html+=`<br>${per} pcs per ${mwN(bar,0)} mm bar → <b>${bars} bar(s)</b> (${mwN(bars*bar*kgm/1000,2)} kg stock)`;}}
-  if(rate>0) html+=`<br>Cost @ ₹${mwN(rate,2)}/kg: <b>₹${mwN(tot*rate,2)}</b>`;
+  const wv=x=>x<1?[mwN(x*1000,x<.01?3:1),'g']:[mwN(x,3),'kg'];
+  if(mwModeV==='l'){const w=wv(Wp);html+=T('Piece weight',w[0],w[1]);}
+  else if(!s.cad)html+=T('Piece length',mwN(L,1),'mm');
+  if(!s.cad)html+=T('Weight / metre',mwN(kgm,3),'kg/m');
+  html+=T('Quantity',qty,'pcs');
+  html+=T('Total weight',mwN(tot,3),'kg','hi');
+  if(rate>0)html+=T('Cost @ ₹'+mwN(rate,2)+'/kg','₹'+mwN(tot*rate,2),'','hi2');
+  if(!s.cad&&bar>0&&L>0){const pitch=L+kerf;const per=Math.floor((bar+kerf)/pitch);
+    if(per<1)html+=`<div class="rt wide warn"><span>Cutting</span><b>⚠ Piece longer than stock bar</b></div>`;
+    else{const bars=Math.ceil(qty/per),used=Math.min(100,per*pitch/(bar+kerf)*100);
+      html+=`<div class="rt wide"><span>Bar cutting · ${mwN(bar,0)} mm bar</span><div class="rbar"><div class="rb3"><b>${per}</b><i>pcs / bar</i></div><div class="rb3"><b>${bars}</b><i>bar${bars>1?'s':''} needed</i></div><div class="rb3"><b>${mwN(bars*bar*kgm/1000,2)}</b><i>kg stock</i></div></div><div class="rtrack"><div style="width:${used.toFixed(0)}%"></div></div><small>${used.toFixed(0)}% of one bar used per cut cycle</small></div>`;}}
   mwQ('mw-sm').innerHTML=html;
   mwLast={desc,qty,Wp,tot,L:s.cad?0:L,cost:rate>0?tot*rate:0};
 }
@@ -8592,133 +8672,419 @@ function mwCopy(){
 
 
 // ══════════════ PRODUCTION LOG ══════════════
-const PL_GROUPS=[["FORGE SHOP",["ITL Circular Saw","Band Saw 1 (Auto)","Band Saw 2 (Manual)","Induction Coil Furnace","FSP-01 Screw Press 350T","FSP-02 Trimming Press 200T","Bench Grinder (Deburring)","Oil Heating Furnace","FSP-03 Screw Press 250T","FSP-04 Trimming Press 200T","Bench Grinder (Deburring)"]],["MACHINE SHOP",["CNC 1","CNC 2","CNC 3","VMC 1","VMC 2","VMC 3","VMC 4","Drilling"]]];
+const PL_GROUPS=[["FORGE SHOP",["ITL Circular Saw","Band Saw 1 (Auto)","Band Saw 2 (Manual)","Induction Coil Furnace","FSP-01 Screw Press 350T","FSP-02 Trimming Press 200T","Deburring (Bench Grinder / AG4)","Oil Heating Furnace","FSP-03 Screw Press 250T","FSP-04 Trimming Press 200T","Deburring (Bench Grinder / AG4)"]],["MACHINE SHOP",["CNC 1","CNC 2","CNC 3","VMC 1","VMC 2","VMC 3","VMC 4","Drilling"]]];
 const PL_MACH=[];(function(){let n=0;PL_GROUPS.forEach(g=>g[1].forEach(nm=>PL_MACH.push({n:++n,name:nm,grp:g[0]})));})();
+const PL_DEBURR=[7,11],PL_TOOLS=['Bench Grinder','AG4 Wheel'];
+// Cutting machines (S.NO 1 and 2): no Program No, bar loading & unloading dropdown
+const PL_CUT=[1,2];
+const PL_BAR_OPTS=[30,45,50];
+// Forging sets, in process order (heating -> forging -> trimming). Edit member numbers here to change a set.
+const PL_SETS=[
+ {id:'S1',name:'Forging Set 1',members:[8,5,6,7],steps:['Heating','Forging','Trimming','Deburring']},
+ {id:'S2',name:'Forging Set 2',members:[4,9,10,11],steps:['Heating','Forging','Trimming','Deburring']}
+];
+const PL_CHIPS=[['lunch','🍽 Lunch',30,'LUNCH'],['tea','☕ Tea',15,'TEA'],['setting','🔧 Setting & approval',45,'SETTING & APPROVAL'],['op2','👷 Operator on 2 m/c',45,'OPERATOR ON 2 M/C'],['other','🛠 Operator other work',30,'OPERATOR OTHER WORK']];
 const PL_COLS=["S.NO","MACHINE","PART NAME","PART NUMBER","PROGRAM NO","STAGE","CYCLE TIME (MIN.SEC)","LOADING & UNLOADING TIME","PART RUNNING HOURS","TARGET","PRODUCED QTY","OK QTY","ACHIEVED %","REJECTED QTY","REJECTION %","DOWNTIME (MIN)","REASON FOR DOWNTIME","STATUS"];
-let plDate='',plData=[],plCur=null,plEditId=null,plUnsub=null,plInited=false,plMsgT=null;
+let plDate='',plData=[],plCur=null,plSetCur=null,plEditId=null,plUnsub=null,plInited=false,plMsgT=null,plViewV='m',plRange=1,plDashD={list:[]};
+let plBrkCnt={lunch:0,tea:0,setting:0,op2:0,other:0},plMaster={co:[],comp:[],ok:false},plNewMode='';
 let plS={minAch:90,maxRej:2,shift:'DAY'};
 try{Object.assign(plS,JSON.parse(localStorage.getItem('pl_set')||'{}'))}catch(e){}
 const plQ=id=>document.getElementById(id);
 const plEsc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const plN=(x,d=0)=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:d});
-function plToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const plSetOf=n=>PL_SETS.find(s=>s.members.includes(n));
+const plDownTot=e=>(+e.down||0)+(+e.barLoad||0);
+const plReasonTxt=e=>(e.reason||'')+(+e.barLoad?((e.reason?'+':'')+'BAR LOADING/UNLOADING '+e.barLoad):'');
+function plDex(){try{return (typeof db!=='undefined')?db:null}catch(e){return null}}
+function plDstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function plToday(){return plDstr(new Date());}
 function plFmt(d){const p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
 function plMin(x){x=+x||0;const m=Math.floor(x+1e-9);return m+Math.round((x-m)*100)/60;}
 function plCalc(e){
-  const den=plMin(e.cycle)+plMin(e.load),avail=(+e.hrs||0)*60-(+e.down||0);
-  const target=den>0&&avail>0?Math.floor(avail/den+1e-9):0;
+  const ideal=plMin(e.cycle)+plMin(e.load),plan=(+e.hrs||0)*60,avail=plan-plDownTot(e);
+  const target=ideal>0&&avail>0?Math.floor(avail/ideal+1e-9):0;
   const prod=+e.produced||0,rej=+e.rejected||0,ok=Math.max(0,prod-rej);
   const ach=target>0?ok/target:0,rejp=prod>0?rej/prod:0;let st='';
   if(prod>0){const lo=target>0&&ach*100<plS.minAch,hi=rejp*100>plS.maxRej;st=lo&&hi?'LOW OUTPUT + HIGH REJECTION':hi?'HIGH REJECTION':lo?'LOW OUTPUT':'OK';}
-  return {target,prod,rej,ok,ach,rejp,st};
+  return {target,prod,rej,ok,ach,rejp,st,ideal,plan,run:Math.max(0,avail)};
 }
-function plMsg(t){const m=plQ('pl-msg');if(!t){m.style.display='none';return;}m.textContent=t;m.style.display='block';clearTimeout(plMsgT);plMsgT=setTimeout(()=>m.style.display='none',2600);}
+function plMsg(t){const m=plQ('pl-msg');if(!t){m.style.display='none';return;}m.textContent=t;m.style.display='block';clearTimeout(plMsgT);plMsgT=setTimeout(()=>m.style.display='none',2800);}
 function plSetS(){plS.shift=plQ('pl-shift').value;plS.minAch=+plQ('pl-minach').value||90;plS.maxRej=+plQ('pl-maxrej').value||0;
   try{localStorage.setItem('pl_set',JSON.stringify(plS))}catch(e){} plRender();}
 function plInit(){
   if(!plInited){plInited=true;plQ('pl-shift').value=plS.shift;plQ('pl-minach').value=plS.minAch;plQ('pl-maxrej').value=plS.maxRej;}
   if(!plDate)plDate=plToday();
-  plQ('pl-date').value=plDate;plSub();
+  plQ('pl-date').value=plDate;plSub();plLoadMaster();
 }
 function plDb(){if(typeof firebase==='undefined'||!firebase.apps||!firebase.apps.length)return null;return firebase.firestore();}
 function plSub(){
   if(plUnsub){try{plUnsub()}catch(e){}plUnsub=null;}
-  const db=plDb();
-  if(!db){setTimeout(()=>{if(plQ('plog-app').style.display!=='none')plSub();},400);return;}
-  plUnsub=db.collection('prodlog').where('date','==',plDate).onSnapshot(s=>{plData=s.docs.map(d=>Object.assign({id:d.id},d.data()));plRender();},err=>plMsg('⚠ '+err.message));
+  const fs=plDb();
+  if(!fs){setTimeout(()=>{if(plQ('plog-app').style.display!=='none')plSub();},400);return;}
+  plUnsub=fs.collection('prodlog').where('date','==',plDate).onSnapshot(s=>{plData=s.docs.map(d=>Object.assign({id:d.id},d.data()));plRender();},err=>plMsg('⚠ '+err.message));
 }
-function plSetDate(d){if(!d)return;plDate=d;plQ('pl-date').value=d;plData=[];plEditId=null;plSub();plRender();}
-function plShiftDay(n){const t=new Date(plDate+'T12:00:00');t.setDate(t.getDate()+n);plSetDate(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'));}
-function plRender(){plRenderSum();if(plCur)plRenderEnt();else plRenderList();}
+function plSetDate(d){if(!d)return;plDate=d;plQ('pl-date').value=d;plData=[];plEditId=null;plSub();plRender();if(plViewV==='d')plDashLoad();}
+function plShiftDay(n){const t=new Date(plDate+'T12:00:00');t.setDate(t.getDate()+n);plSetDate(plDstr(t));}
+// ---------- master data (TEW Production Management System) ----------
+async function plLoadMaster(){
+  const d=plDex();if(!d||!d.companies||!d.components){plMaster.ok=false;return;}
+  try{
+    plMaster.co=(await d.companies.toArray()).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    plMaster.comp=(await d.components.toArray()).map(c=>({id:c.id,compNo:c.compNo,name:c.name,companyId:c.companyId,companyName:c.companyName}));
+    plMaster.ok=true;
+  }catch(e){plMaster.ok=false;}
+}
+function plFillCo(sel){
+  const s=plQ('pf-co');if(!s)return;
+  s.innerHTML='<option value="">— Select company —</option>'+plMaster.co.map(c=>`<option value="${c.id}">${plEsc(c.name)}</option>`).join('')+'<option value="__new">＋ New company (add to Master Data)…</option>';
+  s.value=sel?String(sel):'';
+}
+function plFillParts(coId,sel){
+  const s=plQ('pf-comp');if(!s)return;
+  if(!coId){s.innerHTML='<option value="">Select a company first</option>';s.disabled=true;return;}
+  s.disabled=false;
+  const list=plMaster.comp.filter(c=>String(c.companyId)===String(coId)).sort((a,b)=>String(a.compNo).localeCompare(String(b.compNo),undefined,{numeric:true}));
+  s.innerHTML='<option value="">— Select part ('+list.length+') —</option>'+list.map(c=>`<option value="${c.id}">${plEsc(c.compNo)} · ${plEsc(c.name)}</option>`).join('')+'<option value="__new">＋ Create new part in Master Data…</option>';
+  s.value=sel?String(sel):'';
+}
+function plSetLinked(on){['pf-part','pf-partno'].forEach(i=>{const e=plQ(i);if(e)e.readOnly=on;});}
+function plCoChg(){
+  const v=plQ('pf-co').value;
+  if(v==='__new'){plQ('pf-co').value='';plNewOpen('company');return;}
+  plNewCancel();plFillParts(v,'');plQ('pf-part').value='';plQ('pf-partno').value='';plSetLinked(true);plPrev();
+}
+function plCompChg(){
+  const v=plQ('pf-comp').value;
+  if(v==='__new'){plQ('pf-comp').value='';if(!plQ('pf-co').value)return plMsg('Select the company first');plNewOpen('part');return;}
+  plNewCancel();
+  const c=plMaster.comp.find(x=>String(x.id)===String(v));
+  plQ('pf-part').value=c?c.name:'';plQ('pf-partno').value=c?c.compNo:'';plSetLinked(true);plPrev();
+}
+function plNewOpen(mode){
+  plNewMode=mode;const b=plQ('pf-newbox');b.style.display='block';
+  if(mode==='company'){plQ('nb-title').textContent='New company → saved to Master Data';plQ('nb-l1').textContent='Company name *';plQ('nb-w2').style.display='none';}
+  else{plQ('nb-title').textContent='New part → saved to Master Data (complete the details later in Master Data › Components)';plQ('nb-l1').textContent='Part number *';plQ('nb-l2').textContent='Part name *';plQ('nb-w2').style.display='';}
+  plQ('nb-1').value='';plQ('nb-2').value='';plQ('nb-1').focus();
+}
+function plNewCancel(){plNewMode='';const b=plQ('pf-newbox');if(b)b.style.display='none';}
+async function plNewSave(){
+  const d=plDex();if(!d)return plMsg('Master Data is not available');
+  try{
+    if(plNewMode==='company'){
+      const name=plQ('nb-1').value.trim();if(!name)return plMsg('Enter the company name');
+      if(plMaster.co.some(c=>(c.name||'').toLowerCase()===name.toLowerCase()))return plMsg('That company already exists');
+      const id=await d.companies.add({name,contact:'',phone:'',email:'',city:'',status:'Active',notes:'Created from Production Log'});
+      await plLoadMaster();plFillCo(id);plFillParts(id,'');plNewCancel();plMsg('✅ Company added to Master Data');
+      if(typeof loadCompanies==='function')try{loadCompanies()}catch(e){}
+    }else if(plNewMode==='part'){
+      const coId=plQ('pf-co').value,no=plQ('nb-1').value.trim(),name=plQ('nb-2').value.trim();
+      if(!no||!name)return plMsg('Enter part number and part name');
+      const co=plMaster.co.find(c=>String(c.id)===String(coId));if(!co)return plMsg('Select the company first');
+      if(plMaster.comp.some(c=>String(c.companyId)===String(coId)&&String(c.compNo).toLowerCase()===no.toLowerCase()))return plMsg('That part number already exists for this company');
+      const id=await d.components.add({compNo:no,name,companyId:Number(coId),companyName:co.name,drawing:'',grade:'',family:'',wtBar:0,rmId:null,dia:0,cutLen:0,wtPiece:0,processes:[],notes:'Created from Production Log - complete details in Master Data',lossBladeMm:0,lossEndBitPct:10,lossForgeP:0,lossMachP:0,slugDrawing:null,slugDrawingName:null,finalDrawing:null,finalDrawingName:null});
+      await plLoadMaster();plFillParts(coId,id);plNewCancel();plCompChg();plMsg('✅ Part added to Master Data');
+      if(typeof loadComponents==='function')try{loadComponents()}catch(e){}
+    }
+  }catch(e){plMsg('⚠ '+e.message);}
+}
+// ---------- render ----------
+function plRender(){
+  if(plViewV==='d')return;
+  plRenderSum();
+  if(plCur)plRenderEnt();else if(plSetCur)plRenderSetPage();else plRenderList();
+}
+function plView(v){
+  plViewV=v;plQ('plv-m').className=v==='m'?'on':'';plQ('plv-d').className=v==='d'?'on':'';
+  plQ('pl-dash').style.display=v==='d'?'block':'none';
+  const inM=v==='m';
+  plQ('pl-sum').style.display=inM?'grid':'none';
+  plQ('pl-list').style.display=inM&&!plCur&&!plSetCur?'block':'none';
+  plQ('pl-mach').style.display=inM&&(plCur||plSetCur)?'block':'none';
+  plQ('pl-back').style.display=inM&&(plCur||plSetCur)?'':'none';
+  if(inM)plRender();else plDashLoad();
+}
 function plRenderSum(){
-  const c=plData.map(plCalc);const sum=k=>c.reduce((a,b)=>a+b[k],0);const tg=sum('target'),ok=sum('ok');
-  const dn=plData.reduce((a,e)=>a+(+e.down||0),0),mset=new Set(plData.map(e=>e.mid)).size;
+  const c=plData.filter(e=>!e.ph).map(plCalc);const sum=k=>c.reduce((a,b)=>a+b[k],0);const tg=sum('target'),ok=sum('ok');
+  const dn=plData.reduce((a,e)=>a+plDownTot(e),0),mset=new Set(plData.filter(e=>!e.ph).map(e=>e.mid)).size;
   plQ('pl-sum').innerHTML=[['Machines logged',mset+' / '+PL_MACH.length],['Produced',plN(sum('prod'))],['OK qty',plN(ok)],['Rejected',plN(sum('rej'))],['Achieved',tg?plN(ok/tg*100,1)+'%':'—',tg?(ok/tg*100>=plS.minAch?'bg-g':ok/tg*100>=plS.minAch-20?'bg-w':'bg-r'):''],['Downtime (min)',plN(dn)]].map(x=>`<div class="${x[2]||''}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
 }
 function plMachStat(n){
-  const es=plData.filter(e=>e.mid===n),c=es.map(plCalc);
+  const es=plData.filter(e=>e.mid===n&&!e.ph),c=es.map(plCalc),wait=plData.filter(e=>e.mid===n&&e.ph).length;
   const tg=c.reduce((a,b)=>a+b.target,0),ok=c.reduce((a,b)=>a+b.ok,0),pr=c.reduce((a,b)=>a+b.prod,0);
-  const cls=!es.length?'':c.some(x=>x.st&&x.st!=='OK')?'bad':'good';
-  return {es,tg,ok,pr,cls,ach:tg?ok/tg:0};
+  const cls=!es.length?(wait?'warn':''):c.some(x=>x.st&&x.st!=='OK')?'bad':'good';
+  return {es,tg,ok,pr,cls,wait,ach:tg?ok/tg:0};
+}
+function plCard(n,i,step){
+  const m=PL_MACH.find(x=>x.n===n),s=plMachStat(n);
+  const sub=s.es.length?s.es.length+' part'+(s.es.length>1?'s':'')+' · '+plN(s.pr)+' pcs · '+(s.tg?plN(s.ach*100,1)+'%':'—'):(s.wait?'⏳ '+s.wait+' part waiting for numbers':'Tap to add entry');
+  return `<button class="pl-card ${s.cls}" style="animation-delay:${i*0.03}s" onclick="plOpenMach(${n})"><span class="pl-no">${n}</span>${step?`<em class="pl-step">${step}</em>`:''}<b>${plEsc(m.name)}</b><small>${sub}</small></button>`;
 }
 function plRenderList(){
-  let h='',i=0;
-  PL_GROUPS.forEach(g=>{h+=`<div class="pl-gh">${g[0]}</div><div class="pl-grid">`;
-    PL_MACH.filter(m=>m.grp===g[0]).forEach(m=>{const s=plMachStat(m.n);
-      h+=`<button class="pl-card ${s.cls}" style="animation-delay:${(i++)*0.03}s" onclick="plOpenMach(${m.n})"><span class="pl-no">${m.n}</span><b>${plEsc(m.name)}</b><small>${s.es.length?s.es.length+' part'+(s.es.length>1?'s':'')+' · '+plN(s.pr)+' pcs · '+(s.tg?plN(s.ach*100,1)+'%':'—'):'Tap to add entry'}</small></button>`;});
-    h+='</div>';});
+  let h='',i=0;const inSet=new Set();PL_SETS.forEach(s=>s.members.forEach(x=>inSet.add(x)));
+  h+='<div class="pl-gh">FORGE SHOP</div>';
+  PL_SETS.forEach(st=>{
+    const ents=plData.filter(e=>st.members.includes(e.mid)&&!e.ph);const linked=new Set(plData.filter(e=>st.members.includes(e.mid)&&e.linkId).map(e=>e.linkId)).size;
+    h+=`<div class="pl-fset"><div class="pl-seth"><div><b>🔗 ${st.name}</b><small>${st.members.map(n=>PL_MACH.find(x=>x.n===n).name).join(' ➜ ')} · part details stay in sync</small></div><button class="mw-btn sec" onclick="plOpenSet('${st.id}')">View set · ${linked} part${linked===1?'':'s'}</button></div><div class="pl-flow">`+
+      st.members.map((n,k)=>(k?'<span class="pl-arrow">➜</span>':'')+plCard(n,i++,st.steps[k])).join('')+'</div></div>';
+  });
+  h+='<div class="pl-gh sub">Other forge shop machines</div><div class="pl-grid">'+PL_MACH.filter(m=>m.grp==='FORGE SHOP'&&!inSet.has(m.n)).map(m=>plCard(m.n,i++)).join('')+'</div>';
+  h+='<div class="pl-gh">MACHINE SHOP</div><div class="pl-grid">'+PL_MACH.filter(m=>m.grp==='MACHINE SHOP').map(m=>plCard(m.n,i++)).join('')+'</div>';
   plQ('pl-list').innerHTML=h;
 }
+// ---------- machine page ----------
+function plChipsRender(){
+  const el=plQ('pf-chips');if(!el)return;
+  el.innerHTML=PL_CHIPS.map(c=>`<button type="button" onclick="plBrk('${c[0]}')">${c[1]} +${c[2]}${plBrkCnt[c[0]]?` <b class="pl-cnt">×${plBrkCnt[c[0]]}</b>`:''}</button>`).join('')+'<button type="button" onclick="plBrkLT()">Lunch + 2 Tea = 60</button><button type="button" class="pl-clr" onclick="plBrkClear()">Clear</button>';
+}
+function plBrk(k){const c=PL_CHIPS.find(x=>x[0]===k),d=plQ('pf-down'),r=plQ('pf-reason');
+  plBrkCnt[k]++;d.value=(+d.value||0)+c[2];r.value=r.value?r.value+'+'+c[3]:c[3];plChipsRender();plPrev();}
+function plBrkLT(){plBrk('lunch');plBrk('tea');plBrk('tea');}
+function plBrkClear(){Object.keys(plBrkCnt).forEach(k=>plBrkCnt[k]=0);plQ('pf-down').value='';plQ('pf-reason').value='';plChipsRender();plPrev();}
+function plDtParts(down){const p={};let sum=0;PL_CHIPS.forEach(c=>{const v=plBrkCnt[c[0]]*c[2];p[c[0]]=v;sum+=v;});
+  if(sum>down){PL_CHIPS.forEach(c=>p[c[0]]=0);sum=0;}p.manual=Math.max(0,down-sum);return p;}
 function plOpenMach(n){
-  plCur=n;plEditId=null;const m=PL_MACH.find(x=>x.n===n);
+  plCur=n;plSetCur=null;plEditId=null;Object.keys(plBrkCnt).forEach(k=>plBrkCnt[k]=0);const m=PL_MACH.find(x=>x.n===n),set=plSetOf(n),cut=PL_CUT.includes(n);
   plQ('pl-list').style.display='none';plQ('pl-mach').style.display='block';plQ('pl-back').style.display='';
-  plQ('pl-mach').innerHTML=`<div class="pl-gh" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span>${m.n}. ${plEsc(m.name)} — ${plFmt(plDate)}</span><button class="mw-btn sec" style="padding:5px 12px;font-size:12px" onclick="plExportMach()">⬇ Export this machine</button></div>
+  const banner=set?`<div class="pl-banner">🔗 <b>${set.name}</b>: ${set.members.map((x,k)=>(x===n?'<u>':'')+set.steps[k]+' – '+PL_MACH.find(y=>y.n===x).name+(x===n?'</u>':'')).join(' ➜ ')}<br><small>Adding a part here also adds it to the other machines of this set, so everyone sees the same company and part.</small></div>`:'';
+  plQ('pl-mach').innerHTML=`<div class="pl-gh" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span>${m.n}. ${plEsc(m.name)} — ${plFmt(plDate)}</span><button class="mw-btn sec" style="padding:5px 12px;font-size:12px" onclick="plExportMach()">⬇ Export this machine</button></div>${banner}
   <div id="pl-ents"></div>
   <div class="pl-form" id="pl-form"><h3 id="pf-title">＋ Add part</h3>
    <div class="pl-fg">
-    <div class="full"><label>Part name *</label><input id="pf-part" oninput="plPrev()"></div>
-    <div><label>Part number</label><input id="pf-partno"></div>
-    <div><label>Program no</label><input id="pf-prog"></div>
-    <div class="full"><label>Stage</label><input id="pf-stage" list="pl-stages" placeholder="1ST OP / 2ND OP / MILLING"><datalist id="pl-stages"><option>1ST OP</option><option>2ND OP</option><option>3RD OP</option><option>MILLING</option><option>DRILLING</option><option>TURNING</option><option>CUTTING</option><option>FORGING</option><option>TRIMMING</option><option>DEBURRING</option></datalist></div>
+    <div class="full"><label>Company * <small>(from Master Data)</small></label><select id="pf-co" onchange="plCoChg()"></select></div>
+    <div class="full"><label>Part * <small>(all parts of the company)</small></label><select id="pf-comp" onchange="plCompChg()" disabled></select></div>
+    <div class="full pl-new" id="pf-newbox" style="display:none"><b id="nb-title"></b>
+      <div class="pl-fg"><div><label id="nb-l1"></label><input id="nb-1"></div><div id="nb-w2"><label id="nb-l2"></label><input id="nb-2"></div></div>
+      <div class="pl-act"><button type="button" class="mw-btn" onclick="plNewSave()">Save to Master Data</button><button type="button" class="mw-btn sec" onclick="plNewCancel()">Cancel</button></div></div>
+    <div><label>Part name</label><input id="pf-part" readonly oninput="plPrev()"></div>
+    <div><label>Part number</label><input id="pf-partno" readonly></div>
+    ${PL_DEBURR.includes(n)?`<div class="full"><label>Deburring tool * <small>(Bench Grinder and AG4 wheel are the same process)</small></label><select id="pf-tool"><option value="">— Select tool —</option>${PL_TOOLS.map(t=>`<option>${t}</option>`).join('')}</select></div>`:''}
+    ${cut?'':'<div><label>Program no</label><input id="pf-prog"></div>'}
+    <div ${cut?'class="full"':''}><label>Stage</label><input id="pf-stage" list="pl-stages" placeholder="1ST OP / 2ND OP / MILLING"><datalist id="pl-stages"><option>1ST OP</option><option>2ND OP</option><option>3RD OP</option><option>MILLING</option><option>DRILLING</option><option>TURNING</option><option>CUTTING</option><option>FORGING</option><option>TRIMMING</option><option>DEBURRING</option></datalist></div>
     <div><label>Cycle time (min.sec, 3.36 = 3m 36s)</label><input id="pf-cycle" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
     <div><label>Loading &amp; unloading (min.sec)</label><input id="pf-load" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
+    ${cut?`<div class="full"><label>Bar loading &amp; unloading time (min) <small>counted as lost time</small></label><select id="pf-bar" onchange="plPrev()"><option value="0">— none —</option>${PL_BAR_OPTS.map(x=>`<option value="${x}">${x} min</option>`).join('')}</select></div>`:''}
     <div><label>Part running hours</label><input id="pf-hrs" type="number" step="0.01" inputmode="decimal" oninput="plPrev()"></div>
     <div><label>Produced qty</label><input id="pf-prod" type="number" inputmode="numeric" oninput="plPrev()"></div>
     <div><label>Rejected qty</label><input id="pf-rej" type="number" inputmode="numeric" oninput="plPrev()"></div>
-    <div><label>Downtime (min) · lunch 30, tea 10</label><input id="pf-down" type="number" step="any" inputmode="decimal" oninput="plPrev()"></div>
+    <div><label>Downtime (min)</label><input id="pf-down" type="number" step="any" inputmode="decimal" oninput="plPrev()"></div>
     <div class="full"><label>Reason for downtime</label><input id="pf-reason" placeholder="LUNCH+TEA+TEA"></div>
-    <div class="full"><label>Quick downtime (adds to the minutes)</label><div class="pl-chips"><button type="button" onclick="plBrk('LUNCH',30)">🍽 Lunch +30</button><button type="button" onclick="plBrk('TEA',10)">☕ Tea +10</button><button type="button" onclick="plBrk('LUNCH+TEA+TEA',50)">Lunch + 2 Tea = 50</button><button type="button" onclick="plBrk('',0)">Clear</button></div></div>
+    <div class="full"><label>Quick downtime (adds to the minutes)</label><div class="pl-chips" id="pf-chips"></div></div>
+    ${set?`<div class="full" id="pf-syncw"><div class="pl-chk" style="cursor:default">🔗 Auto-synced with all machines of <b>${set.name}</b> (company, part, running hours, downtime)</div></div>`:''}
    </div>
    <div class="pl-dock"><div class="pl-prev" id="pf-prev"></div>
-   <div class="pl-act"><button class="mw-btn" id="pf-save" onclick="plSave('next')">Save &amp; add new part</button><button class="mw-btn sec" onclick="plSave('done')">Save &amp; done</button><button class="mw-btn sec" id="pf-cancel" style="display:none" onclick="plCancelEdit()">Cancel edit</button></div></div>
+   <div class="pl-act"><button class="mw-btn" id="pf-save" onclick="plSave('next')">Save + next part</button><button class="mw-btn sec" onclick="plSave('done')">Save &amp; done</button><button class="mw-btn sec" id="pf-cancel" style="display:none" onclick="plCancelEdit()">Cancel edit</button></div></div>
   </div>`;
-  plPrev();plRenderEnt();window.scrollTo&&plQ('plog-app').scrollTo({top:0});
+  plChipsRender();plPrev();plRenderEnt();plQ('plog-app').scrollTo({top:0});
+  plLoadMaster().then(()=>{
+    if(!plQ('pf-co'))return;
+    if(plMaster.ok){plFillCo('');plFillParts('','');plSetLinked(true);}
+    else{['pf-co','pf-comp'].forEach(i=>plQ(i).closest('.full').style.display='none');plSetLinked(false);}
+  });
 }
-function plBack(){plCur=null;plEditId=null;plQ('pl-mach').style.display='none';plQ('pl-list').style.display='block';plQ('pl-back').style.display='none';plRender();}
-function plRead(){const g=id=>plQ('pf-'+id).value.trim(),n=id=>+plQ('pf-'+id).value||0;
-  return {part:g('part'),partNo:g('partno'),prog:g('prog'),stage:g('stage').toUpperCase(),cycle:n('cycle'),load:n('load'),hrs:n('hrs'),produced:n('prod'),rejected:n('rej'),down:n('down'),reason:g('reason').toUpperCase()};}
-function plBrk(tok,min){const d=plQ('pf-down'),r=plQ('pf-reason');
-  if(!tok){d.value='';r.value='';}else{d.value=(+d.value||0)+min;r.value=r.value?r.value+'+'+tok:tok;}plPrev();}
+function plBack(){plCur=null;plSetCur=null;plEditId=null;plQ('pl-mach').style.display='none';plQ('pl-list').style.display='block';plQ('pl-back').style.display='none';plRender();}
+function plRead(){const g=id=>{const e=plQ('pf-'+id);return e?e.value.trim():''},n=id=>{const e=plQ('pf-'+id);return e?(+e.value||0):0};
+  const coId=g('co'),cpId=g('comp'),co=plMaster.co.find(c=>String(c.id)===coId);
+  return {companyId:coId&&coId!=='__new'?Number(coId):null,companyName:co?co.name:(plRead.keepCo||''),compId:cpId&&cpId!=='__new'?Number(cpId):null,
+    part:g('part'),partNo:g('partno'),prog:g('prog'),stage:g('stage').toUpperCase(),cycle:n('cycle'),load:n('load'),barLoad:n('bar'),tool:g('tool'),hrs:n('hrs'),produced:n('prod'),rejected:n('rej'),down:n('down'),reason:g('reason').toUpperCase()};}
 function plBig(c){const a=c.ach*100;
   const ac=!c.target?'bg-n':a>=plS.minAch?'bg-g':a>=plS.minAch-20?'bg-w':'bg-r',rc=c.rejp*100>plS.maxRej?'bg-r':'bg-g';
   return `<div class="pl-big"><div class="bg-tg"><b>${plN(c.target)}</b><span>Target</span></div><div class="bg-ok"><b>${plN(c.ok)}</b><span>OK qty</span></div><div class="${ac}"><b>${c.target?plN(a,1)+'%':'—'}</b><span>Achieved</span></div><div class="${rc}"><b>${plN(c.rejp*100,1)}%</b><span>Rejection</span></div></div>`;}
 function plPrev(){
-  const c=plCalc(plRead());
-  plQ('pf-prev').innerHTML=plBig(c)+`<div class="pl-stline">Status: ${c.st||'—'}</div>`;
+  const el=plQ('pf-prev');if(!el)return;const c=plCalc(plRead());
+  el.innerHTML=plBig(c)+`<div class="pl-stline">Status: ${c.st||'—'}</div>`;
 }
-function plClearForm(){['part','partno','prog','stage','cycle','load','hrs','prod','rej','down','reason'].forEach(i=>plQ('pf-'+i).value='');
-  plEditId=null;plQ('pf-title').textContent='＋ Add part';plQ('pf-save').textContent='Save + next part';plQ('pf-cancel').style.display='none';plPrev();}
+function plClearForm(){['part','partno','prog','stage','cycle','load','hrs','prod','rej','down','reason'].forEach(i=>{const e=plQ('pf-'+i);if(e)e.value='';});
+  if(plQ('pf-bar'))plQ('pf-bar').value='0';
+  if(plQ('pf-co')&&plMaster.ok){plFillCo('');plFillParts('','');plSetLinked(true);}
+  Object.keys(plBrkCnt).forEach(k=>plBrkCnt[k]=0);plChipsRender();plNewCancel();plRead.keepCo='';
+  plEditId=null;plQ('pf-title').textContent='＋ Add part';plQ('pf-save').textContent='Save + next part';plQ('pf-cancel').style.display='none';if(plQ('pf-syncw'))plQ('pf-syncw').style.display='';plPrev();}
 function plCancelEdit(){plClearForm();}
+function plFlowLine(e){
+  const set=plSetOf(e.mid);if(!set||!e.linkId)return '';const k=set.members.indexOf(e.mid);if(k<1)return '';
+  const prev=plData.find(x=>x.linkId===e.linkId&&x.mid===set.members[k-1]);if(!prev||prev.ph)return '';
+  const pc=plCalc(prev),c=plCalc(e);
+  return `<div class="pl-flowline">⬅ Input from <b>${plEsc(prev.machine)}</b>: ${plN(pc.ok)} OK${pc.ok&&c.prod?` · this step made ${plN(c.prod)} (${plN(c.prod/pc.ok*100,1)}%)`:''}</div>`;
+}
 function plRenderEnt(){
   const el=plQ('pl-ents');if(!el)return;
   const es=plData.filter(e=>e.mid===plCur).sort((a,b)=>(a.ts||0)-(b.ts||0));
   el.innerHTML=es.length?es.map(e=>{const c=plCalc(e);const cls=c.st==='OK'?'good':c.st?'bad':'';
-    return `<div class="pl-ent"><div class="pl-eh"><b>${plEsc(e.part)}</b><span class="pl-chip ${cls}">${c.st||'—'}</span></div>
-    ${plBig(c)}<div class="pl-kv"><div><span>Part no</span><b>${plEsc(e.partNo)||'—'}</b></div><div><span>Program</span><b>${plEsc(e.prog)||'—'}</b></div><div><span>Stage</span><b>${plEsc(e.stage)||'—'}</b></div><div><span>Cycle</span><b>${e.cycle||0}</b></div><div><span>Load/unload</span><b>${e.load||0}</b></div><div><span>Run hours</span><b>${e.hrs||0}</b></div><div><span>Produced</span><b>${plN(c.prod)}</b></div><div><span>Rejected</span><b>${plN(c.rej)}</b></div><div><span>Downtime</span><b>${plN(e.down||0,2)} min</b></div><div><span>Reason</span><b>${plEsc(e.reason)||'—'}</b></div></div>
+    const co=e.companyName?`<span class="pl-co">🏢 ${plEsc(e.companyName)}</span>`:'';
+    if(e.ph)return `<div class="pl-ent ph"><div class="pl-eh"><b>${plEsc(e.part)}</b><span class="pl-chip">⏳ Waiting for numbers</span></div>${co}<p class="pl-phnote">Added from the set${e.linkId?' (linked)':''}. Fill this machine's cycle time, hours and quantities.</p><div class="pl-act"><button class="mw-btn" style="padding:8px 16px" onclick="plEdit('${e.id}')">✏️ Fill numbers</button><button class="mw-btn sec" style="padding:8px 14px;color:#b91c1c" onclick="plDel('${e.id}')">🗑 Remove</button></div></div>`;
+    return `<div class="pl-ent"><div class="pl-eh"><b>${plEsc(e.part)}</b><span class="pl-chip ${cls}">${c.st||'—'}</span></div>${co}${e.linkId?'<span class="pl-co">🔗 linked</span>':''}
+    ${plBig(c)}${plFlowLine(e)}<div class="pl-kv"><div><span>Part no</span><b>${plEsc(e.partNo)||'—'}</b></div>${PL_CUT.includes(e.mid)?'':`<div><span>Program</span><b>${plEsc(e.prog)||'—'}</b></div>`}<div><span>Stage</span><b>${plEsc(e.stage)||'—'}</b></div>${e.tool?`<div><span>Tool</span><b>${plEsc(e.tool)}</b></div>`:''}<div><span>Cycle</span><b>${e.cycle||0}</b></div><div><span>Load/unload</span><b>${e.load||0}</b></div>${+e.barLoad?`<div><span>Bar load/unload</span><b>${e.barLoad} min</b></div>`:''}<div><span>Run hours</span><b>${e.hrs||0}</b></div><div><span>Produced</span><b>${plN(c.prod)}</b></div><div><span>Rejected</span><b>${plN(c.rej)}</b></div><div><span>Downtime</span><b>${plN(plDownTot(e),2)} min</b></div><div><span>Reason</span><b>${plEsc(plReasonTxt(e))||'—'}</b></div></div>
     <div class="pl-act" style="margin-top:8px"><button class="mw-btn sec" style="padding:5px 14px" onclick="plEdit('${e.id}')">✏️ Edit</button><button class="mw-btn sec" style="padding:5px 14px;color:#b91c1c" onclick="plDel('${e.id}')">🗑 Delete</button></div></div>`;}).join(''):'<p style="color:#64748b;font-size:13px">No parts entered for this machine on this date yet. Fill the form below.</p>';
 }
-function plEdit(id){const e=plData.find(x=>x.id===id);if(!e)return;plEditId=id;
-  const set={part:e.part,partno:e.partNo,prog:e.prog,stage:e.stage,cycle:e.cycle,load:e.load,hrs:e.hrs,prod:e.produced,rej:e.rejected,down:e.down,reason:e.reason};
-  for(const k in set)plQ('pf-'+k).value=set[k]==null?'':set[k];
-  plQ('pf-title').textContent='✏️ Edit part';plQ('pf-save').textContent='Update part';plQ('pf-cancel').style.display='';plPrev();plQ('pl-form').scrollIntoView({behavior:'smooth'});}
-async function plDel(id){if(!confirm('Delete this part entry?'))return;const db=plDb();if(!db)return plMsg('Not connected');try{await db.collection('prodlog').doc(id).delete();plMsg('Deleted');}catch(e){plMsg('⚠ '+e.message);}}
-async function plSave(mode){
-  const v=plRead();if(!v.part)return plMsg('Enter the part name');
-  if(v.rejected>v.produced)return plMsg('Rejected cannot exceed produced');
-  const db=plDb();if(!db)return plMsg('Not connected to cloud yet');
-  const m=PL_MACH.find(x=>x.n===plCur);const rec=Object.assign({date:plDate,mid:m.n,machine:m.name},v);
+async function plEdit(id){const e=plData.find(x=>x.id===id);if(!e)return;plEditId=id;
+  await plLoadMaster();
+  if(plMaster.ok&&plQ('pf-co')){plFillCo(e.companyId||'');plFillParts(e.companyId||'',e.compId||'');plSetLinked(!!e.compId);}
+  plRead.keepCo=e.companyName||'';
+  const set={part:e.part,partno:e.partNo,prog:e.prog,stage:e.stage,cycle:e.cycle,load:e.load,hrs:e.hrs,prod:e.ph?'':e.produced,rej:e.ph?'':e.rejected,down:e.ph?'':e.down,reason:e.reason,bar:e.barLoad||0,tool:e.tool||''};
+  for(const k in set){const f=plQ('pf-'+k);if(f)f.value=set[k]==null?'':set[k];}
+  Object.keys(plBrkCnt).forEach(k=>plBrkCnt[k]=0);
+  if(e.dt)PL_CHIPS.forEach(c=>plBrkCnt[c[0]]=Math.round((+e.dt[c[0]]||0)/c[2]));
+  plChipsRender();
+  plQ('pf-title').textContent=e.ph?'✏️ Fill numbers':'✏️ Edit part';plQ('pf-save').textContent='Update part';plQ('pf-cancel').style.display='';
+  if(plQ('pf-syncw'))plQ('pf-syncw').style.display='none';
+  plPrev();plQ('pl-form').scrollIntoView({behavior:'smooth'});}
+async function plDel(id){
+  const e=plData.find(x=>x.id===id);if(!confirm('Delete this part entry?'))return;const fs=plDb();if(!fs)return plMsg('Not connected');
   try{
-    if(plEditId){rec.upd=Date.now();await db.collection('prodlog').doc(plEditId).set(rec,{merge:true});}
-    else{rec.shift=plS.shift;rec.ts=Date.now();await db.collection('prodlog').add(rec);}
+    const sibs=e&&e.linkId?plData.filter(x=>x.linkId===e.linkId&&x.id!==id):[];
+    await fs.collection('prodlog').doc(id).delete();
+    if(sibs.length&&confirm('Also remove the matching entries on the other '+sibs.length+' machine(s) of this set?'))for(const s of sibs)await fs.collection('prodlog').doc(s.id).delete();
+    plMsg('Deleted');
+  }catch(er){plMsg('⚠ '+er.message);}
+}
+async function plSave(mode){
+  const v=plRead();
+  if(plMaster.ok&&!v.compId&&!plEditId&&plQ('pf-co'))return plMsg('Select the company and the part');
+  if(!v.part)return plMsg('Select the company and the part');
+  if(PL_DEBURR.includes(plCur)&&!v.tool)return plMsg('Select the deburring tool');
+  if(v.rejected>v.produced)return plMsg('Rejected cannot exceed produced');
+  const fs=plDb();if(!fs)return plMsg('Not connected to cloud yet');
+  const m=PL_MACH.find(x=>x.n===plCur),set=plSetOf(m.n),col=fs.collection('prodlog');
+  const rec=Object.assign({date:plDate,mid:m.n,machine:m.name,ph:false,dt:plDtParts(v.down),by:(typeof TEW_USER!=='undefined'&&TEW_USER?TEW_USER.email:'')},v);
+  if(PL_CUT.includes(m.n))rec.prog='';
+  const shared=e=>({companyId:rec.companyId,companyName:rec.companyName,compId:rec.compId,part:rec.part,partNo:rec.partNo});
+  try{
+    let target=plEditId,linkId=null;
+    if(!target&&set&&v.compId){const ph=plData.find(e=>e.mid===m.n&&e.ph&&e.compId===v.compId);if(ph){target=ph.id;linkId=ph.linkId||null;}}
+    const old=target?(plData.find(x=>x.id===target)||{}):{};
+    const sibs=()=>set&&rec.compId?plData.filter(e=>set.members.includes(e.mid)&&e.compId===rec.compId&&e.id!==target):[];
+    // every machine of a set always carries the same part: reuse the set's link id or make one
+    if(set&&rec.compId){
+      const ex=sibs().find(e=>e.linkId);
+      rec.linkId=old.linkId||linkId||(ex&&ex.linkId)||('L'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+    }else if(old.linkId)rec.linkId=old.linkId;
+    if(target){
+      rec.upd=Date.now();if(old.ph)rec.shift=old.shift||plS.shift;
+      await col.doc(target).set(rec,{merge:true});
+    }else{rec.shift=plS.shift;rec.ts=Date.now();await col.add(rec);}
+    if(set&&rec.compId){
+      const others=sibs(),nowTs=Date.now();let k=1;
+      for(const x of set.members.filter(y=>y!==m.n)){
+        const has=others.filter(e=>e.mid===x);
+        if(!has.length){
+          await col.add(Object.assign({date:plDate,mid:x,machine:PL_MACH.find(y=>y.n===x).name,shift:plS.shift,ts:nowTs+k++,linkId:rec.linkId,ph:true,prog:'',stage:'',cycle:0,load:0,barLoad:0,produced:0,rejected:0,hrs:rec.hrs,down:rec.down,reason:rec.reason,dt:rec.dt||{}},shared()));
+        }else for(const e of has){
+          const up=Object.assign({linkId:rec.linkId},shared());
+          if(e.ph)Object.assign(up,{hrs:rec.hrs,down:rec.down,reason:rec.reason,dt:rec.dt||{}});
+          await col.doc(e.id).set(up,{merge:true});
+        }
+      }
+    }
   }catch(e){return plMsg('⚠ '+e.message);}
   plClearForm();plMsg('✅ Saved');
-  if(mode==='done')plBack();else plQ('pf-part').focus();
+  if(mode==='done')plBack();else plQ('plog-app').scrollTo({top:0,behavior:'smooth'});
+}
+// ---------- forging set page ----------
+function plOpenSet(id){
+  plSetCur=id;plCur=null;plQ('pl-list').style.display='none';plQ('pl-mach').style.display='block';plQ('pl-back').style.display='';plRenderSetPage();plQ('plog-app').scrollTo({top:0});
+}
+function plRenderSetPage(){
+  const st=PL_SETS.find(s=>s.id===plSetCur);if(!st)return;
+  const ents=plData.filter(e=>st.members.includes(e.mid));
+  const keys=[...new Set(ents.map(e=>e.linkId||('solo-'+e.id)))];
+  let h=`<div class="pl-gh">🔗 ${st.name} — ${plFmt(plDate)}</div><div class="pl-banner">${st.members.map((n,k)=>`<b>${st.steps[k]}</b>: ${plEsc(PL_MACH.find(x=>x.n===n).name)}`).join(' ➜ ')}<div class="pl-act" style="margin-top:8px">${st.members.map((n,k)=>`<button class="mw-btn sec" style="padding:6px 12px" onclick="plOpenMach(${n})">${st.steps[k]}</button>`).join('')}<button class="mw-btn" style="padding:6px 14px" onclick="plOpenMach(${st.members[0]})">＋ Add part to set</button></div></div>`;
+  if(!keys.length)h+='<p style="color:#64748b">No parts in this set for this date yet.</p>';
+  keys.forEach(k=>{
+    const g=ents.filter(e=>(e.linkId||('solo-'+e.id))===k),f=g[0];
+    let firstProd=null,lastOk=null;
+    const rows=st.members.map((n,i)=>{const ee=g.filter(x=>x.mid===n),e=ee[0];if(!e)return `<tr><td>${st.steps[i]}</td><td>${plEsc(PL_MACH.find(x=>x.n===n).name)}</td><td colspan="5" style="color:#94a3b8">no entry</td></tr>`;
+      const cl=ee.filter(x=>!x.ph).map(plCalc),c=cl.length?{prod:cl.reduce((a,b)=>a+b.prod,0),ok:cl.reduce((a,b)=>a+b.ok,0),rej:cl.reduce((a,b)=>a+b.rej,0),ach:cl.reduce((a,b)=>a+b.ok,0)/(cl.reduce((a,b)=>a+b.target,0)||1),st:cl.every(x=>x.st==='OK')?'OK':cl.find(x=>x.st!=='OK').st}:plCalc(e);if(!e.ph){if(firstProd===null)firstProd=c.prod;lastOk=c.ok;}const tl=[...new Set(ee.map(x=>x.tool).filter(Boolean))].join(' + ');
+      return `<tr><td>${st.steps[i]}</td><td>${plEsc(PL_MACH.find(x=>x.n===n).name)}${tl?'<br><small>'+plEsc(tl)+'</small>':''}</td>${e.ph?'<td colspan="5" style="color:#b45309">⏳ waiting for numbers</td>':`<td class=n>${plN(c.prod)}</td><td class=n><b>${plN(c.ok)}</b></td><td class=n>${plN(c.rej)}</td><td class=n>${plN(c.ach*100,1)}%</td><td><span class="pl-chip ${c.st==='OK'?'good':c.st?'bad':''}">${c.st||'—'}</span></td>`}</tr>`;}).join('');
+    h+=`<div class="pl-ent"><div class="pl-eh"><b>${plEsc(f.part)}</b><span class="pl-co">🏢 ${plEsc(f.companyName||'')}</span></div><div class="t" style="overflow-x:auto"><table class="pl-tbl"><tr><th>Process</th><th>Machine</th><th class=n>Produced</th><th class=n>OK</th><th class=n>Rej</th><th class=n>Achieved</th><th>Status</th></tr>${rows}</table></div>${firstProd&&lastOk!==null?`<div class="pl-flowline">Overall: ${plN(firstProd)} started → <b>${plN(lastOk)}</b> good at the end (${plN(lastOk/firstProd*100,1)}%)</div>`:''}</div>`;
+  });
+  plQ('pl-mach').innerHTML=h;
+}
+
+const PL_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEkAAAA3CAIAAADPOfA6AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAFyklEQVRoge2ay2/URhzHvzN+7no3D8gGshRCA6SlQKvSUtTQ9lDU94keKrVSJeAv4NBLr+1fUE6ReqA9tLeq6gUJVKniUImHQhpehZIECKh5kEA2a6+9tmd+PTh2UiXxJlFQtNF+NYexZ/yb+czvN7/xWsuICBtUfL0n8Ay1kdnUpHbu3LlyubyOU1kT9fT0FIvFqD7H1tvbOzQ0tE5TWjOdPn06YdvIMdlgq0812OpTDbb6VIOtPtVgq0812OpTG5lNXaqhJ1/+sjApiNU0wRn12dZkoH3QOi2X0R+AwujMROFIU3m36RGxG26md2zL/A7HNj15t3kGAAMGKtnvx9uTJgY61TG22/QYwx3X/G60Y8VsAI402cuZKIBWVfw40XYkb7NloQHAXc9kwNtNNoDnjOqZ8UKV5oLow9bSm/nZ0bfqwQ8TbUHc2qSIT1qn2/WQCNcr2ZQhlozJYc+oCO5J5kpWESyqJ5+NAsl8yXzJqpJVJWvXgtFAmwzViuALi7NYecH0LpTykgCgqAdF3U+GbleDfRk3uew0qp2GP+/SL+ghAFvy89PNKWxL+m0i0L74Z5fCQIAgANifdb/d8YgxEPDNo+IDzwBDSEwSY6AHvn7ibpfKCIDKCWCSSBIjQGIRb4bEnobKk1Bt00KT08uWe69qRk2H8k5eFUlPg9OrljPoRa30YsaNzI372n3PWA2bBBuOB4u0RQ+S+pBn3lgQD7ZQAbzXXPpq22hIbCpUT9ztEouBJfrX19q0EMDeTOU3tACMgw7l7OgZR3BLkQBeyzm/TG2SYBzYn5116UNfTze+9nkyy0WHHmw3/HYtqGl9OF74vRlPAQCYXL4UB+SvT1qjSrfpGZwAKIy6TC+6ecvNpBtfe7YknXDA4DLDZXa2iJwiclxYXDDM7tyb7qzzC1qgcQlgsxpu1QMAT0Pl/HRzSACwWQtzXADIK7IjDp/rTloiQXqeTFHKt+gkStq04OfuQYrvcEDlRIAj+Kl7nY98A8DtikkExtCqioIaPvSVg5bTpAgAfbZ1u5IZ8YyuTDWviD0Z73FZ6zbdTWoIYEbwu665+AxircZvBKR8aE/YVIadpv+86e80/Z2mv8P0i3qwTQ+2aoERZ9z7VeNxqALIcHnAqnDQR5tKnEEQzk83e8R/LzVHpt5pKgN4q8lWGAD85ViTYQ3HrDoml9zEPG4RhHFfTcqor0VlKlTVmK0k1GtONnrqcM4paMFBywFQEsqAkwVwYSbvSwbgjZxtcXE4XwZAhCtli1ITCVYdkylKBhwPtM/u7E7uUNxIQEXMremf5fzR5hnG8HrOOZB1TU4ARn1tWigABj1zMlSLetBlVvdl3S7DB+ATu1prs+FZsM3fjK5Qglqre83JupJnFVnQgqMtM9HNm5VsVXIAvmQjVb2oB5zh/ZaSxgmALfiYr9ecx6piktJyyUo1FqgloQAwOX3cMg2ACJdtKzrxBXDVtqKexzY/iSpToVoWSk3Lq9xvcmm4+RaXswRVyScCLapH50dZ8AHHitvZJTsXDafFEdDvWNVlvJQ/g/0W5wmV0Q6zygEFBEBjRIDKwEARw4CTlWABsVsV8xWrkli45WYSWgB3XPNhVe80Z18piXC5nKuZSLA6tnRvzJ1vavjTniEW0/L/d5gI1E/vdHuSEVi/Y31emI03SbhYzs0foiKVK06u05ztMC2U/tTX/0QriEkeT4sh5QiAFvuNM1iKzCoywynDyYiLzknnZHDi8SrdqGSSzBkQW/jL5VLZEjHusGdMzfNqilbgtyqxPseKuHy55KJMhlq/nU1/iwXgCJ44ZzzQ/ig1bdF9gIXERhfkwL8rmX7bik6Qi+X8MjPZCtj67NzJwVzNbmeftpx92rJ8swAC4l+PbE/pMOIbJ4e6VmQTG/t7SYOtPtVgq0812OpTDbb6VIOtPtVgq09tZLa53zjHjx8vlUrrOJU10a5du5I6a/wXuy71Hzw6eC8d+qLGAAAAAElFTkSuQmCC";
+function plReport(){
+  const L=plData.filter(e=>!e.ph);if(!L.length)return plMsg('No entries on this date for a report');
+  const cs=L.map(plCalc),T=k=>cs.reduce((a,b)=>a+b[k],0),tg=T('target'),ok=T('ok'),pr=T('prod'),rj=T('rej'),dn=L.reduce((a,e)=>a+plDownTot(e),0);
+  const ach=tg?ok/tg*100:0,rows=PL_MACH.filter(m=>L.some(e=>e.mid===m.n)).map(m=>L.filter(e=>e.mid===m.n).map(e=>{const c=plCalc(e);
+    return `<tr><td>${m.n}</td><td>${plEsc(m.name)}</td><td>${plEsc(e.companyName||'')}</td><td>${plEsc(e.part)}<br><small>${plEsc(e.partNo||'')}${e.tool?' · '+plEsc(e.tool):''}</small></td><td>${e.cycle||0}</td><td>${e.hrs||0}</td><td class=n>${plN(c.target)}</td><td class=n>${plN(c.prod)}</td><td class=n><b>${plN(c.ok)}</b></td><td class=n>${plN(c.rej)}</td><td class=n style="color:${plColr(c.ach*100)}"><b>${c.target?plN(c.ach*100,1)+'%':'—'}</b></td><td class=n>${plN(c.rejp*100,1)}%</td><td class=n>${plN(plDownTot(e),1)}</td><td>${plEsc(plReasonTxt(e))}</td><td>${c.st||''}</td></tr>`;}).join('')).join('');
+  const sets=PL_SETS.map(st=>{const ents=L.filter(e=>st.members.includes(e.mid));if(!ents.length)return '';
+    const keys=[...new Set(ents.map(e=>e.linkId||('s'+e.id)))];
+    return `<h3>${st.name}: ${st.members.map((n,i)=>st.steps[i]).join(' &rarr; ')}</h3><table><tr><th>Part</th>${st.members.map((n,i)=>`<th>${st.steps[i]}<br><small>${plEsc(PL_MACH.find(x=>x.n===n).name)}</small></th>`).join('')}</tr>`+keys.map(k=>{const g=ents.filter(e=>(e.linkId||('s'+e.id))===k);return `<tr><td>${plEsc(g[0].part)}</td>${st.members.map(n=>{const e=g.find(x=>x.mid===n);const ee=g.filter(x=>x.mid===n&&!x.ph);return `<td class=n>${ee.length?plN(ee.reduce((a,x)=>a+plCalc(x).ok,0))+' OK'+(ee.some(x=>x.tool)?'<br><small>'+[...new Set(ee.map(x=>x.tool).filter(Boolean))].join(' + ')+'</small>':''):'—'}</td>`}).join('')}</tr>`}).join('')+'</table>';}).join('');
+  const h=`<!doctype html><html><head><meta charset="utf-8"><title>TEW Daily Production Report ${plFmt(plDate)}</title><style>
+  body{font-family:Arial,sans-serif;margin:18px;color:#0f172a;font-size:12px}.hd{display:flex;align-items:center;gap:14px;border-bottom:3px solid #e85d14;padding-bottom:8px}.hd img{height:56px}.hd h1{margin:0;font-size:20px}.hd p{margin:2px 0 0;color:#475569}
+  .k{display:flex;gap:8px;margin:12px 0}.k div{flex:1;border-radius:8px;padding:8px;text-align:center;color:#fff;background:#1b3cae}.k b{display:block;font-size:20px}.k span{font-size:10px;text-transform:uppercase}
+  table{width:100%;border-collapse:collapse;margin:6px 0 14px}th,td{border:1px solid #cbd5e1;padding:4px 5px;text-align:left}th{background:#f1f5f9;font-size:10px;text-transform:uppercase}.n{text-align:right}h3{margin:14px 0 2px;color:#1b3cae}small{color:#64748b}
+  .pb{position:fixed;right:14px;top:10px;padding:10px 18px;background:#e85d14;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}@media print{.pb{display:none}body{margin:8mm}}@page{size:A4 landscape;margin:8mm}
+  </style></head><body><button class="pb" onclick="window.print()">Print / Save as PDF</button>
+  <div class="hd"><img src="${PL_LOGO}"><div><h1>Thirumala Engineering Works</h1><p>Daily Production Monitoring Report (TE/R/PR/04) &nbsp;|&nbsp; Date: <b>${plFmt(plDate)}</b> &nbsp;|&nbsp; Shift: <b>${plS.shift}</b></p></div></div>
+  <div class="k"><div><b>${plN(pr)}</b><span>Produced</span></div><div style="background:#0891b2"><b>${plN(ok)}</b><span>OK qty</span></div><div style="background:${plColr(ach)}"><b>${tg?plN(ach,1)+'%':'—'}</b><span>Achieved</span></div><div style="background:${(pr?rj/pr*100:0)>plS.maxRej?'#dc2626':'#16a34a'}"><b>${plN(pr?rj/pr*100:0,1)}%</b><span>Rejection</span></div><div style="background:#64748b"><b>${plN(dn)}</b><span>Downtime min</span></div></div>
+  <table><tr><th>S.No</th><th>Machine</th><th>Company</th><th>Part</th><th>Cycle</th><th>Hrs</th><th>Target</th><th>Produced</th><th>OK</th><th>Rej</th><th>Achv</th><th>Rej %</th><th>Down</th><th>Reason</th><th>Status</th></tr>${rows}</table>${sets}
+  <p style="margin-top:30px;display:flex;justify-content:space-between"><span>Prepared by: ____________</span><span>Production In-charge: ____________</span><span>Manager: ____________</span></p></body></html>`;
+  const w=window.open(URL.createObjectURL(new Blob([h],{type:'text/html'})),'_blank');if(!w)plMsg('Allow pop-ups to see the report');
+}
+// ---------- dashboard ----------
+function plRangeSet(n){plRange=n;plDashLoad();}
+async function plDashLoad(){
+  const fs=plDb();if(!fs){setTimeout(()=>{if(plViewV==='d')plDashLoad()},400);return;}
+  const st=new Date(plDate+'T12:00:00');st.setDate(st.getDate()-(plRange-1));const start=plDstr(st);
+  try{const s=await fs.collection('prodlog').where('date','>=',start).where('date','<=',plDate).get();
+    plDashD={list:s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(e=>!e.ph),start,end:plDate};plDashRender();}catch(e){plMsg('⚠ '+e.message);}
+}
+const plColr=p=>p>=plS.minAch?'#16a34a':p>=plS.minAch-20?'#f59e0b':'#dc2626';
+function plBarRow(label,pct,max,color,val,mark){const w=Math.max(1.5,Math.min(100,pct/max*100));
+  return `<div class="pd-row"><span class="pd-l">${plEsc(label)}</span><div class="pd-t"><div class="pd-f" style="width:${w}%;background:${color}"></div>${mark!=null?`<i class="pd-mk" style="left:${mark/max*100}%"></i>`:''}</div><b class="pd-v">${val}</b></div>`;}
+function plGroup(list,keyf){const m={};list.forEach(e=>{const k=keyf(e);const c=plCalc(e);const g=m[k]=m[k]||{k,tg:0,ok:0,prod:0,rej:0,plan:0,run:0,ideal:0,n:0,down:0};g.tg+=c.target;g.ok+=c.ok;g.prod+=c.prod;g.rej+=c.rej;g.plan+=c.plan;g.run+=c.run;g.ideal+=c.prod*c.ideal;g.n++;g.down+=plDownTot(e);});return Object.values(m);}
+function plTrendSvg(days,byDay){
+  const n=days.length,cw=n<=10?52:n<=16?40:28,W=Math.max(300,n*cw),H=160,top=16,bot=24,ph=H-top-bot;
+  let mx=1;days.forEach(d=>{const g=byDay[d];if(g)mx=Math.max(mx,g.tg,g.ok);});
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="pd-svg"><line x1="0" y1="${top+ph}" x2="${W}" y2="${top+ph}" stroke="#cbd5e1"/>`;
+  days.forEach((d,i)=>{const g=byDay[d],x=i*cw+cw/2,bw=Math.min(13,cw/2-3);
+    if(g){const ht=g.tg/mx*ph,ho=g.ok/mx*ph,a=g.tg?g.ok/g.tg*100:0;
+      s+=`<rect x="${x-bw-1}" y="${top+ph-ht}" width="${bw}" height="${ht}" fill="#cbd5e1" rx="2"/><rect x="${x+1}" y="${top+ph-ho}" width="${bw}" height="${ho}" fill="${plColr(a)}" rx="2"/><text x="${x}" y="${top+ph-Math.max(ht,ho)-3}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${plN(a,0)}%</text>`;}
+    s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="9" fill="#64748b">${d.slice(8)}/${d.slice(5,7)}</text>`;});
+  return s+'</svg>';
+}
+function plDashRender(){
+  const L=plDashD.list,box=plQ('pl-dash');
+  const rb=n=>`<button class="${plRange===n?'on':''}" onclick="plRangeSet(${n})">${n===1?'Day':n+' days'}</button>`;
+  const head=`<div class="pd-head"><div><b>📊 Dashboard</b><small>${plDashD.start?plFmt(plDashD.start)+(plRange>1?' – '+plFmt(plDashD.end):''):''}</small></div><div class="pd-rng">${rb(1)}${rb(7)}${rb(30)}<button onclick="plDashLoad()">⟳</button></div></div>`;
+  if(!L.length){box.innerHTML=head+'<p style="color:#64748b;padding:20px 4px">No production entries in this period yet. Add entries from the Machines tab.</p>';return;}
+  const cs=L.map(plCalc),T=k=>cs.reduce((a,b)=>a+b[k],0),tg=T('target'),ok=T('ok'),pr=T('prod'),rj=T('rej'),plan=T('plan'),run=T('run');
+  const idealSum=cs.reduce((a,c)=>a+c.prod*c.ideal,0),down=L.reduce((a,e)=>a+plDownTot(e),0);
+  const A=plan?run/plan:0,P=run?idealSum/run:0,Q=pr?ok/pr:0,oee=A*P*Q,ach=tg?ok/tg*100:0;
+  const kpi=[['Produced',plN(pr),'bg-tg'],['OK qty',plN(ok),'bg-ok'],['Achieved',tg?plN(ach,1)+'%':'—',tg?(ach>=plS.minAch?'bg-g':ach>=plS.minAch-20?'bg-w':'bg-r'):'bg-n'],['Rejection',plN(pr?rj/pr*100:0,1)+'%',(pr?rj/pr*100:0)>plS.maxRej?'bg-r':'bg-g'],['OEE',plN(oee*100,1)+'%',oee*100>=65?'bg-g':oee*100>=45?'bg-w':'bg-r'],['Downtime',plN(down/60,1)+' h','bg-n']];
+  let h=head+`<div class="pl-big pd-kpi">${kpi.map(k=>`<div class="${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('')}</div><p class="pd-oee">OEE parts: availability <b>${plN(A*100,1)}%</b> · performance <b>${plN(P*100,1)}%</b> · quality <b>${plN(Q*100,1)}%</b></p><div class="pd-grid">`;
+  // machine performance
+  const mp=plGroup(L,e=>e.mid).sort((a,b)=>a.k-b.k);
+  h+=`<div class="pd-card"><h3>Machine performance <small>achieved % · line = ${plS.minAch}% target</small></h3>`+mp.map(g=>{const a=g.tg?g.ok/g.tg*100:0;return plBarRow(PL_MACH.find(x=>x.n===Number(g.k)).name,a,120,plColr(a),plN(a,1)+'%',plS.minAch);}).join('')+`<p class="pd-note">${PL_MACH.length-mp.length} machine(s) had no entries.</p></div>`;
+  // downtime
+  const dm={lunch:0,tea:0,setting:0,op2:0,other:0,bar:0,manual:0},names={lunch:'Lunch',tea:'Tea',setting:'Setting & approval',op2:'Operator on 2 machines',other:'Operator other work',bar:'Bar loading / unloading',manual:'Other / manual'};
+  L.forEach(e=>{dm.bar+=(+e.barLoad||0);if(e.dt){PL_CHIPS.forEach(c=>dm[c[0]]+=(+e.dt[c[0]]||0));dm.manual+=(+e.dt.manual||0);}else dm.manual+=(+e.down||0);});
+  const dl=Object.keys(dm).filter(k=>dm[k]>0).sort((a,b)=>dm[b]-dm[a]),dmax=dm[dl[0]]||1;
+  h+=`<div class="pd-card"><h3>Downtime by reason <small>${plN(down)} min total</small></h3>`+(dl.length?dl.map(k=>plBarRow(names[k],dm[k],dmax,'#e85d14',plN(dm[k])+' min · '+plN(dm[k]/down*100,0)+'%')).join(''):'<p class="pd-note">No downtime recorded.</p>')+'</div>';
+  // trend
+  const days=[];for(let d=new Date(plDashD.start+'T12:00:00');plDstr(d)<=plDashD.end;d.setDate(d.getDate()+1))days.push(plDstr(d));
+  const bd={};plGroup(L,e=>e.date).forEach(g=>bd[g.k]=g);
+  if(plRange>1)h+=`<div class="pd-card wide"><h3>Daily trend <small>grey = target · colour = OK qty</small></h3><div style="overflow-x:auto">${plTrendSvg(days,bd)}</div></div>`;
+  // company
+  const cg=plGroup(L,e=>e.companyName||'(not linked)').sort((a,b)=>b.ok-a.ok),cmax=cg[0]?cg[0].ok:1;
+  h+=`<div class="pd-card"><h3>By company <small>OK qty</small></h3>`+cg.map(g=>plBarRow(g.k,g.ok,cmax,'#1b3cae',plN(g.ok)+' · rej '+plN(g.prod?g.rej/g.prod*100:0,1)+'%')).join('')+'</div>';
+  // parts
+  const pg=plGroup(L,e=>(e.partNo?e.partNo+' · ':'')+e.part).sort((a,b)=>b.ok-a.ok).slice(0,8),pmax=pg[0]?pg[0].ok:1;
+  h+=`<div class="pd-card"><h3>Top parts <small>OK qty</small></h3>`+pg.map(g=>plBarRow(g.k,g.ok,pmax,'#0891b2',plN(g.ok)+' · '+plN(g.tg?g.ok/g.tg*100:0,0)+'%')).join('')+'</div>';
+  // forging sets
+  h+='<div class="pd-card wide"><h3>Forging sets <small>process flow</small></h3><div class="pd-sets">'+PL_SETS.map(st=>{
+    const steps=st.members.map((n,i)=>{const g=plGroup(L.filter(e=>e.mid===n),()=>1)[0];return {name:st.steps[i],m:PL_MACH.find(x=>x.n===n).name,g};});
+    const f=steps[0].g,l=steps[steps.length-1].g||steps[steps.length-2].g||steps[2].g,fp=steps[1].g;const yld=fp&&fp.prod&&l?l.ok/fp.prod*100:null;
+    return `<div class="pd-set"><b>🔗 ${st.name}</b><div class="pd-flow">${steps.map((s,i)=>(i?'<span>➜</span>':'')+`<div><small>${s.name}</small><b>${s.g?plN(s.g.ok):'—'}</b><em>${plEsc(s.m)}</em></div>`).join('')}</div><p class="pd-note">${yld!==null?'Forged → trimmed good yield: <b>'+plN(yld,1)+'%</b>':'No linked flow data yet.'}</p></div>`;}).join('')+'</div></div>';
+  // attention
+  const bad=L.map((e,i)=>({e,c:cs[i]})).filter(x=>x.c.st&&x.c.st!=='OK').sort((a,b)=>a.c.ach-b.c.ach).slice(0,8);
+  h+=`<div class="pd-card wide"><h3>⚠ Needs attention <small>below ${plS.minAch}% or rejection above ${plS.maxRej}%</small></h3>`+(bad.length?'<div style="overflow-x:auto"><table class="pl-tbl"><tr><th>Date</th><th>Machine</th><th>Part</th><th class=n>Achieved</th><th class=n>Rej %</th><th>Status</th></tr>'+bad.map(x=>`<tr><td>${plFmt(x.e.date)}</td><td>${plEsc(x.e.machine)}</td><td>${plEsc(x.e.part)}</td><td class=n><b style="color:${plColr(x.c.ach*100)}">${plN(x.c.ach*100,1)}%</b></td><td class=n>${plN(x.c.rejp*100,1)}%</td><td><span class="pl-chip bad">${x.c.st}</span></td></tr>`).join('')+'</table></div>':'<p class="pd-note">Everything is within limits. 👍</p>')+'</div>';
+  box.innerHTML=h+'</div>';
 }
 // ---- Excel export ----
 const PL_B={top:{style:'thin',color:{rgb:'000000'}},bottom:{style:'thin',color:{rgb:'000000'}},left:{style:'thin',color:{rgb:'000000'}},right:{style:'thin',color:{rgb:'000000'}}};
 function plSt(ws,r,c,s){const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:'s',v:''};ws[a].s=s;}
 function plRowVals(e,sno,mname){const c=plCalc(e);
-  return [sno,mname,e.part||'',e.partNo||'',e.prog||'',e.stage||'',+e.cycle||0,+e.load||0,+e.hrs||0,c.target,c.prod,c.ok,c.ach,c.rej,c.rejp,+e.down||0,e.reason||'',c.st];}
+  return [sno,mname,e.part||'',e.partNo||'',PL_CUT.includes(e.mid)?'':(e.prog||''),(e.stage||'')+(e.tool?((e.stage?' - ':'')+e.tool.toUpperCase()):''),+e.cycle||0,+e.load||0,+e.hrs||0,c.target,c.prod,c.ok,c.ach,c.rej,c.rejp,plDownTot(e),plReasonTxt(e),c.st];}
 function plDayWb(date,list){
   const W=18,E=()=>Array(W).fill('');const aoa=[],merges=[],kinds=[];const mg=(r1,c1,r2,c2)=>merges.push({s:{r:r1,c:c1},e:{r:r2,c:c2}});
   for(let i=0;i<4;i++){aoa.push(E());kinds.push('top');}
@@ -8758,13 +9124,13 @@ function plDayWb(date,list){
 }
 function plFlatWb(list,sheetTitle){
   list=list.slice().sort((a,b)=>(a.date>b.date?1:a.date<b.date?-1:0)||a.mid-b.mid||(a.ts||0)-(b.ts||0));
-  const hdr=['DATE','SHIFT'].concat(PL_COLS);const aoa=[hdr];
-  list.forEach(e=>aoa.push([plFmt(e.date),e.shift||''].concat(plRowVals(e,e.mid,e.machine))));
-  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[12,8,7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24].map(w=>({wch:w}));
+  const hdr=['DATE','SHIFT'].concat(PL_COLS,['COMPANY']);const aoa=[hdr];
+  list.forEach(e=>aoa.push([plFmt(e.date),e.shift||''].concat(plRowVals(e,e.mid,e.machine),[e.companyName||''])));
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[12,8,7,26,26,15,12,12,14,15,14,10,12,10,12,12,12,14,24,24,24].map(w=>({wch:w}));
   ws['!rows']=[{hpt:34}];
   const ctr={horizontal:'center',vertical:'center',wrapText:true};
   for(let c=0;c<hdr.length;c++)plSt(ws,0,c,{alignment:ctr,font:{bold:true},fill:{fgColor:{rgb:'C2C2C2'}},border:PL_B});
-  for(let r=1;r<aoa.length;r++)for(let c=0;c<hdr.length;c++){const s={alignment:{horizontal:c===3||c===4||c===18?'left':'center',vertical:'center'},border:PL_B};
+  for(let r=1;r<aoa.length;r++)for(let c=0;c<hdr.length;c++){const s={alignment:{horizontal:c===3||c===4||c===18||c===20?'left':'center',vertical:'center'},border:PL_B};
     if(c===14||c===16)s.numFmt='0.0%';if(c===8||c===9||c===10)s.numFmt='0.00';
     if(c===19&&aoa[r][19]){const ok=aoa[r][19]==='OK';s.font={bold:true,color:{rgb:ok?'15803D':'B91C1C'}};s.fill={fgColor:{rgb:ok?'DCFCE7':'FEE2E2'}};}
     plSt(ws,r,c,s);}
@@ -8780,24 +9146,19 @@ function plFlatWb(list,sheetTitle){
 }
 const plSafe=s=>String(s).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
 function plExportDay(){
-  if(!plData.length)return plMsg('No entries on this date to export');
-  XLSX.writeFile(plDayWb(plDate,plData),'DAILY_PRODUCTION_'+plFmt(plDate)+'.xlsx',{cellStyles:true,bookType:'xlsx'});
+  const dl=plData.filter(e=>!e.ph);if(!dl.length)return plMsg('No entries on this date to export');
+  XLSX.writeFile(plDayWb(plDate,dl),'DAILY_PRODUCTION_'+plFmt(plDate)+'.xlsx',{cellStyles:true,bookType:'xlsx'});
 }
 async function plExportAll(){
   const db=plDb();if(!db)return plMsg('Not connected');plMsg('Preparing…');
-  try{const s=await db.collection('prodlog').get();const l=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+  try{const s=await db.collection('prodlog').get();const l=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(e=>!e.ph);
     if(!l.length)return plMsg('No data yet');XLSX.writeFile(plFlatWb(l,'All Production Data'),'PRODUCTION_LOG_ALL_DATA.xlsx',{cellStyles:true,bookType:'xlsx'});}catch(e){plMsg('⚠ '+e.message);}
 }
 async function plExportMach(){
   const db=plDb();if(!db)return plMsg('Not connected');const m=PL_MACH.find(x=>x.n===plCur);plMsg('Preparing…');
-  try{const s=await db.collection('prodlog').where('mid','==',m.n).get();const l=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+  try{const s=await db.collection('prodlog').where('mid','==',m.n).get();const l=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(e=>!e.ph);
     if(!l.length)return plMsg('No data for this machine yet');XLSX.writeFile(plFlatWb(l,m.name),plSafe(m.n+'_'+m.name)+'_PRODUCTION_LOG.xlsx',{cellStyles:true,bookType:'xlsx'});}catch(e){plMsg('⚠ '+e.message);}
 }
-
-(function(){
-  const s=sessionStorage.getItem('tew_app') || (sessionStorage.getItem('tew_ok')==='1'?'tew':null);
-  if(s) openApp(s);
-})();
 
 // ══════════════ FIREBASE SYNC v61 ══════════════
 // Architecture: Firebase is the master database
@@ -8813,6 +9174,130 @@ firebase.initializeApp({
   appId: "1:871156822999:web:2b3aa4a056094c34081192"
 });
 const fdb = firebase.firestore();
+// ══════════════ AUTH v74 (sign-up + owner approval + ON/OFF) ══════════════
+const fauth=firebase.auth();
+try{fauth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
+let TEW_USER=null,TEW_APPS=[],TEW_OWNER=false,TEW_IDLE=null,TEW_SYNC=false,TEW_UNSUB=null,TEW_BEAT=null,TEW_READY=false,TEW_MODE='in',TEW_SIGNING=false,TEW_ACUNSUB=null;
+const TEW_IDLE_MIN=20;
+const APP_NAMES={tew:'Production System',calc:'Calculator',plog:'Production Log'};
+function tewShow(id){['portal-wait','portal-login','portal-msg','portal-pick'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=x===id?'block':'none';});}
+function tewIdleReset(){clearTimeout(TEW_IDLE);if(TEW_USER)TEW_IDLE=setTimeout(()=>{lockAll();},TEW_IDLE_MIN*60000);}
+['click','keydown','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,tewIdleReset,{passive:true}));
+function tewErr(m){const e=document.getElementById('lg-err');if(e)e.textContent=m||'';}
+function tewMode(m){TEW_MODE=m;const up=m==='up';
+  document.getElementById('lg-name').style.display=up?'block':'none';
+  document.getElementById('lg-title').textContent=up?'Create account':'Sign in';
+  document.getElementById('lg-btn').textContent=up?'Request access':'Sign in';
+  document.getElementById('lg-sw').textContent=up?'Already have an account? Sign in':'New here? Create account';
+  document.getElementById('lg-pass').autocomplete=up?'new-password':'current-password';tewErr('');}
+function tewMsg(icon,title,text,btns){
+  const m=document.getElementById('portal-msg');
+  m.innerHTML=`<div style="font-size:42px;margin-bottom:6px">${icon}</div><h2 style="color:#fff;margin:0 0 10px;font-size:20px">${title}</h2><p style="color:#cbd5e1;font-size:14px;line-height:1.5;margin:0 0 16px">${text}</p>`+(btns||[]).map(b=>`<button onclick="${b[1]}" style="display:block;width:100%;margin-bottom:8px;padding:13px;border-radius:8px;border:${b[2]?'0':'1px solid #475569'};background:${b[2]?'#e85d14':'none'};color:${b[2]?'#fff':'#cbd5e1'};font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">${b[0]}</button>`).join('');
+  tewShow('portal-msg');}
+function tewDevice(){return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Phone':'Computer';}
+async function tewLogin(){
+  const em=document.getElementById('lg-email').value.trim(),pw=document.getElementById('lg-pass').value,nm=document.getElementById('lg-name').value.trim();
+  if(!em||!pw)return tewErr('Enter email and password');
+  const b=document.getElementById('lg-btn');b.disabled=true;tewErr('');
+  try{
+    if(TEW_MODE==='up'){
+      if(nm.length<2){tewErr('Enter your full name');b.disabled=false;return;}
+      if(pw.length<10){tewErr('Password must be at least 10 characters');b.disabled=false;return;}
+      TEW_SIGNING=true;
+      const cr=await fauth.createUserWithEmailAndPassword(em,pw);
+      try{await cr.user.updateProfile({displayName:nm});}catch(e){}
+      await fdb.collection('users').doc(cr.user.uid).set({name:nm,email:em.toLowerCase(),status:'pending',enabled:false,apps:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      try{await cr.user.sendEmailVerification();}catch(e){}
+      TEW_SIGNING=false;tewHandle(cr.user);
+    }else await fauth.signInWithEmailAndPassword(em,pw);
+  }catch(e){TEW_SIGNING=false;const c=e.code||'';
+    tewErr(c==='auth/too-many-requests'?'Too many attempts. Wait a few minutes.':c==='auth/network-request-failed'?'No internet connection.':c==='auth/email-already-in-use'?'That email already has an account. Tap "Sign in".':c==='auth/weak-password'?'Choose a stronger password.':c==='auth/invalid-email'?'Enter a valid email.':TEW_MODE==='up'?'Could not create the account: '+c:'Wrong email or password.');
+    document.getElementById('lg-pass').value='';}
+  b.disabled=false;
+}
+async function tewReset(){
+  const em=document.getElementById('lg-email').value.trim();if(!em)return tewErr('Type your email first, then tap the link');
+  try{await fauth.sendPasswordResetEmail(em);}catch(e){}
+  tewErr('If that email has an account, a reset link has been sent.');
+}
+async function tewResend(){try{await fauth.currentUser.sendEmailVerification();alert('Verification email sent. Check your inbox and spam.');}catch(e){alert('Please wait a minute and try again.');}}
+async function tewRecheck(){try{await fauth.currentUser.reload();await fauth.currentUser.getIdToken(true);}catch(e){}tewHandle(fauth.currentUser);}
+async function tewStartSync(){
+  if(TEW_SYNC)return;TEW_SYNC=true;
+  patchDB();startListeners();await fullPull();
+}
+function tewBeat(){if(!TEW_USER)return;fdb.collection('users').doc(TEW_USER.uid).update({lastSeen:firebase.firestore.FieldValue.serverTimestamp(),device:tewDevice(),emailVerified:!!TEW_USER.emailVerified}).catch(()=>{});}
+function tewHandle(u){
+  if(TEW_UNSUB){try{TEW_UNSUB()}catch(e){}TEW_UNSUB=null;}
+  if(!u){TEW_USER=null;TEW_APPS=[];TEW_READY=false;clearInterval(TEW_BEAT);tewMode('in');tewShow('portal-login');return;}
+  TEW_UNSUB=fdb.collection('users').doc(u.uid).onSnapshot(snap=>tewApply(u,snap),err=>{tewShow('portal-login');tewErr('Could not check access ('+(err.code||err.message)+')');});
+}
+function tewApply(u,snap){
+  if(!snap.exists){if(TEW_SIGNING)return;
+    tewMsg('⚠️','No access record','This account is not registered in the system. Sign out and use "Create account" to request access.',[['Sign out','lockAll()']]);return;}
+  const d=snap.data(),wasIn=TEW_READY;
+  if(d.status==='pending'){TEW_USER=null;TEW_READY=false;
+    tewMsg('⏳','Waiting for owner approval','Hello '+(d.name||'')+'. Your request was sent to the owner. You will see the apps here as soon as it is approved. You do not need to do anything else.',[['Sign out','lockAll()']]);return;}
+  if(d.enabled!==true||d.status!=='approved'){
+    if(wasIn){sessionStorage.removeItem('tew_app');location.reload();return;}
+    TEW_USER=null;tewMsg('⛔','Access is switched off','The owner has turned off your access. Please contact the owner.',[['Sign out','lockAll()']]);return;}
+  TEW_OWNER=d.role==='owner';
+  if(!TEW_OWNER&&!u.emailVerified){TEW_USER=null;
+    tewMsg('✉️','Verify your email','We sent a link to <b>'+u.email+'</b>. Open it (check spam too), then tap the button below.',[['I have verified my email','tewRecheck()',true],['Send the email again','tewResend()'],['Sign out','lockAll()']]);return;}
+  const apps=Array.isArray(d.apps)?d.apps:[];
+  const openApp_=sessionStorage.getItem('tew_app');
+  if(wasIn&&openApp_&&openApp_!=='ac'&&!apps.includes(openApp_)){sessionStorage.removeItem('tew_app');location.reload();return;}
+  TEW_USER=u;TEW_APPS=apps;
+  document.getElementById('portal-who').textContent='Signed in: '+(d.name||u.email)+(TEW_OWNER?' · Owner':'');
+  document.querySelectorAll('.pcard').forEach(c=>{const m=(c.getAttribute('onclick')||'').match(/pickApp\('(\w+)'\)/);if(m)c.style.display=(apps.includes(m[1])||(TEW_OWNER&&apps.includes(m[1])))?'':'none';});
+  document.getElementById('pc-ac').style.display=TEW_OWNER?'':'none';
+  tewIdleReset();
+  if(!wasIn){TEW_READY=true;tewBeat();clearInterval(TEW_BEAT);TEW_BEAT=setInterval(tewBeat,90000);
+    const last=sessionStorage.getItem('tew_app');
+    if(last==='ac'&&TEW_OWNER){tewShow('portal-pick');acOpen();}
+    else if(last&&apps.includes(last)){openApp(last);}
+    else tewShow('portal-pick');
+    if(TEW_OWNER)acWatchBadge();}
+  if(apps.includes('tew'))tewStartSync();
+}
+fauth.onAuthStateChanged(u=>{if(TEW_SIGNING)return;tewHandle(u);});
+// ---------- Access Control (owner) ----------
+function acWatchBadge(){
+  fdb.collection('users').where('status','==','pending').onSnapshot(s=>{const b=document.getElementById('ac-badge');b.textContent=s.size+' new';b.style.display=s.size?'inline-block':'none';},()=>{});
+}
+function acOpen(){
+  if(!TEW_OWNER)return;sessionStorage.setItem('tew_app','ac');
+  document.getElementById('lock-screen').style.display='none';
+  const a=document.getElementById('ac-app');a.style.display='block';document.body.style.overflow='hidden';
+  if(TEW_ACUNSUB)TEW_ACUNSUB();
+  TEW_ACUNSUB=fdb.collection('users').onSnapshot(s=>{window.__acUsers=s.docs.map(d=>Object.assign({uid:d.id},d.data()));acRender();},e=>{document.getElementById('ac-body').innerHTML='<p style="color:#b91c1c">Could not load users: '+e.code+'</p>';});
+  if(!window.__acTick)window.__acTick=setInterval(()=>{if(document.getElementById('ac-app').style.display==='block')acRender();},30000);
+}
+function acClose(){
+  if(TEW_ACUNSUB){TEW_ACUNSUB();TEW_ACUNSUB=null;}sessionStorage.removeItem('tew_app');
+  document.getElementById('ac-app').style.display='none';document.body.style.overflow='';
+  document.getElementById('lock-screen').style.display='flex';tewShow('portal-pick');
+}
+function acAgo(ms){if(!ms)return 'never';const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago';}
+function acEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function acAppBoxes(u,pend){return '<div class="ac-apps">'+['tew','calc','plog'].map(k=>`<label><input type="checkbox" data-uid="${u.uid}" data-app="${k}" ${(u.apps||[]).includes(k)?'checked':''} ${pend?'':`onchange="acSaveApps('${u.uid}')"`}>${APP_NAMES[k]}</label>`).join('')+'</div>';}
+function acRender(){
+  const L=(window.__acUsers||[]).slice();const el=document.getElementById('ac-body');if(!el)return;
+  const pend=L.filter(u=>u.status==='pending'),rest=L.filter(u=>u.status!=='pending').sort((a,b)=>((b.lastSeen&&b.lastSeen.toMillis?b.lastSeen.toMillis():0)-(a.lastSeen&&a.lastSeen.toMillis?a.lastSeen.toMillis():0)));
+  let h='<div class="ac-h">⏳ Waiting for your approval ('+pend.length+')</div>';
+  h+=pend.length?pend.map(u=>`<div class="ac-c pend"><div class="ac-n">${acEsc(u.name)}</div><div class="ac-e">${acEsc(u.email)}</div><div class="ac-m">Asked for access ${u.createdAt&&u.createdAt.toMillis?acAgo(u.createdAt.toMillis()):''} · only approve people you know</div>${acAppBoxes(u,true)}<div class="ac-btns"><button class="ac-ok" onclick="acApprove('${u.uid}')">✅ Approve</button><button class="ac-no" onclick="acReject('${u.uid}')">Reject</button></div></div>`).join(''):'<div class="ac-c" style="color:#64748b">No new requests.</div>';
+  h+='<div class="ac-h">👥 People ('+rest.length+')</div>';
+  h+=rest.map(u=>{const seen=u.lastSeen&&u.lastSeen.toMillis?u.lastSeen.toMillis():0,on=seen&&Date.now()-seen<240000,me=TEW_USER&&u.uid===TEW_USER.uid,own=u.role==='owner';
+    return `<div class="ac-c ${u.enabled?'':'off'}"><div class="ac-top"><div><div class="ac-n"><span class="ac-dot ${on?'on':''}"></span>${acEsc(u.name)}${own?' · Owner':''}${u.status==='rejected'?' · Rejected':''}</div><div class="ac-e">${acEsc(u.email)}</div></div>${me||own?'':`<button class="ac-sw ${u.enabled?'on':''}" title="${u.enabled?'ON':'OFF'}" onclick="acToggle('${u.uid}',${!u.enabled})"></button>`}</div><div class="ac-m">${on?'🟢 Online now':'Last seen '+acAgo(seen)}${u.device?' · '+(u.device==='Phone'?'📱 Phone':'💻 Computer'):''}${u.emailVerified===false&&!own?' · ✉️ email not verified':''}</div>${own?'':acAppBoxes(u,false)}${me||own?'':`<div class="ac-btns"><button class="ac-gr" onclick="acRemove('${u.uid}','${acEsc(u.name).replace(/'/g,'')}')">Remove person</button></div>`}</div>`;}).join('');
+  if(el.__h!==h){const keep=[...el.querySelectorAll('.pend input:checked')].map(i=>i.dataset.uid+'|'+i.dataset.app);const sc=document.getElementById('ac-app').scrollTop;el.innerHTML=h;el.__h=h;keep.forEach(k=>{const[u,a]=k.split('|');const i=el.querySelector(`.pend input[data-uid="${u}"][data-app="${a}"]`);if(i)i.checked=true;});document.getElementById('ac-app').scrollTop=sc;}
+}
+function acChecked(uid){return [...document.querySelectorAll(`#ac-body input[data-uid="${uid}"]:checked`)].map(x=>x.dataset.app);}
+async function acApprove(uid){const apps=acChecked(uid);if(!apps.length)return alert('Tick at least one app first.');
+  try{await fdb.collection('users').doc(uid).update({status:'approved',enabled:true,apps});}catch(e){alert('Failed: '+e.code);}}
+async function acReject(uid){if(!confirm('Reject this request?'))return;try{await fdb.collection('users').doc(uid).update({status:'rejected',enabled:false,apps:[]});}catch(e){alert('Failed: '+e.code);}}
+async function acToggle(uid,on){try{await fdb.collection('users').doc(uid).update({enabled:on,status:on?'approved':'approved'});}catch(e){alert('Failed: '+e.code);}}
+async function acSaveApps(uid){try{await fdb.collection('users').doc(uid).update({apps:acChecked(uid)});}catch(e){alert('Failed: '+e.code);}}
+async function acRemove(uid,n){if(!confirm('Remove '+n+'? They lose all access. (Their login stays, but it does nothing.)'))return;try{await fdb.collection('users').doc(uid).delete();}catch(e){alert('Failed: '+e.code);}}
 const TBLS = ['companies','components','machines','rawmats','rmtxns','orders','missions','executions'];
 let FROM_CLOUD = false; // true when loading from cloud — stops echo
 
@@ -9751,12 +10236,6 @@ window.addEventListener('load', () => {
   const mon = new Date(d); mon.setDate(d.getDate() - (d.getDay()||7) + 1);
   const el = document.getElementById('plan-week-start');
   if(el) el.value = mon.toISOString().slice(0,10);
-
-  setTimeout(async () => {
-    patchDB();
-    startListeners();
-    await fullPull();
-  }, 600);
 
   // When execution page is opened, load missions panel
   const origGoPage = window.goPage;
