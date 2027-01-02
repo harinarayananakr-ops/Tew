@@ -732,6 +732,15 @@ tbody tr:last-child td{border-bottom:none;}
 #sh-NIGHT.on{background:#1e1b4b;border-color:#1e1b4b;} #sh-DAY.on{background:#f59e0b;border-color:#f59e0b;color:#fff;}
 #tew-home:hover{background:#c2410c!important;}
 #pl-back{display:none!important;}
+
+/* ===== v77 speed: only the open app is rendered; no background animations ===== */
+body:not(.tew-in) .header,body:not(.tew-in) .layout,body:not(.tew-in) #tew-foot{display:none!important;}
+#lock-screen,#lock-screen::before,#lock-screen::after,.pcard .pi,.mw-logo{animation:none!important;}
+#lock-screen::before,#lock-screen::after{display:none!important;}
+#lock-screen.unlock{animation:unlock .18s ease forwards!important;filter:none;}
+@keyframes unlock{to{opacity:0;}}
+#calc-app.show,#plog-app.show{animation-duration:.2s!important;}
+.pl-card{animation-duration:.25s!important;}
 </style>
 </head>
 <body>
@@ -742,7 +751,7 @@ tbody tr:last-child td{border-bottom:none;}
 <div id="lock-screen">
   <div id="lock-box">
     <div class="ll">Thirumala Engineering Works</div>
-    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 76 · 2 JAN 2027</div>
+    <div class="ls">Select an application</div><div style="font-size:11px;color:#e85d14;margin:-14px 0 14px;font-weight:700">VERSION 77 · 2 JAN 2027</div>
     <div id="portal-wait" style="color:#94a3b8;padding:30px 0;font-size:14px">Checking sign-in…</div>
     <div id="portal-login" style="display:none">
       <div style="font-size:40px;margin-bottom:6px">🔐</div>
@@ -8529,7 +8538,7 @@ function pickApp(t){
 function openApp(t){
   const ls=document.getElementById('lock-screen');
   const done=()=>{ls.style.display='none';ls.classList.remove('unlock');};
-  if(ls.style.display!=='none'&&(target)){ls.classList.add('unlock');setTimeout(done,520);} else done();
+  if(ls.style.display!=='none'&&(target)){ls.classList.add('unlock');setTimeout(done,180);} else done();
   const ca=document.getElementById('calc-app');
   ca.style.display = t==='calc' ? 'block' : 'none';
   if(t==='calc'){ca.classList.remove('show');void ca.offsetWidth;ca.classList.add('show');}
@@ -9404,6 +9413,8 @@ async function fullPull() {
 
 // Real-time listeners — one per table
 // When data changes on ANY device, update local DB instantly
+let _rdT=null;
+function refreshSoon(){clearTimeout(_rdT);_rdT=setTimeout(()=>{try{refreshDashboard();}catch(e){}},500);}
 function startListeners() {
   TBLS.forEach(tbl => {
     fdb.collection(tbl).onSnapshot(snap => {
@@ -9424,7 +9435,7 @@ function startListeners() {
             await db[tbl].delete(id);
           }
           FROM_CLOUD = false;
-          refreshDashboard();
+          refreshSoon();
           setSt('ok','✅ Live Synced'); setTm();
         } catch(e) {
           FROM_CLOUD = false;
@@ -10287,7 +10298,7 @@ window.addEventListener('load', () => {
   }
 });
 </script>
-<div style="background:#fff;color:#555;text-align:center;padding:10px;font-size:11px;border-top:2px solid #e85d14;box-shadow:0 -2px 8px rgba(0,0,0,0.05);">
+<div id="tew-foot" style="background:#fff;color:#555;text-align:center;padding:10px;font-size:11px;border-top:2px solid #e85d14;box-shadow:0 -2px 8px rgba(0,0,0,0.05);">
   <span style="color:#e85d14;font-weight:700;font-family:'Playfair Display',serif;">Thirumala Engineering Works</span> &nbsp;·&nbsp;
   Mfg: Forged &amp; Machined Automobile Components &nbsp;·&nbsp;
   ISO 9001:2015 &nbsp;|&nbsp; IATF 16949:2016 Certified &nbsp;·&nbsp;
